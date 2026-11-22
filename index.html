@@ -244,6 +244,43 @@
   .field input:focus, .field textarea:focus { outline: none; border-color: var(--ink); }
   .field textarea { resize: vertical; min-height: 90px; }
   .cstatus { font-family: var(--font-mono); font-size: .8rem; margin-top: 4px; min-height: 1.2em; }
+  /* contact: one question at a time -- tap an answer and it moves on */
+  .qform { border: 1px solid var(--line); border-radius: 18px; padding: 22px clamp(18px, 3vw, 28px) 18px; background: var(--surface); }
+  .qform [hidden] { display: none; }
+  .qhead { display: flex; justify-content: space-between; align-items: center; }
+  .qkicker, .qnum { font-family: var(--font-mono); font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); }
+  .qdots { display: flex; gap: 5px; }
+  .qdots i { width: 16px; height: 5px; border-radius: 3px; background: var(--line-2); transition: background .3s; }
+  .qdots i.on { background: var(--ink); }
+  .qbar { height: 2px; background: var(--line); margin: 14px 0 20px; border-radius: 2px; overflow: hidden; }
+  .qbar i { display: block; height: 100%; background: var(--ink); width: 100%; transform-origin: left; transform: scaleX(.3333); transition: transform .45s cubic-bezier(.22,1,.36,1); }
+  .qstep { border: 0; margin: 0 0 18px; padding: 0; min-width: 0; }
+  .qstep legend { padding: 0; display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+  .qq { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.25rem, 2.2vw, 1.55rem); line-height: 1.2; color: var(--ink); margin: 0; }
+  .qopts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 520px) { .qopts { grid-template-columns: 1fr; } }
+  .qopt { position: relative; display: flex; align-items: center; min-height: 56px; padding: 12px 14px; border: 1px solid var(--line-2); border-radius: 12px; cursor: pointer; font-size: .95rem; line-height: 1.3; transition: border-color .2s, background .2s, transform .2s; }
+  .qopt:hover { border-color: var(--ink); }
+  .qopt input { position: absolute; opacity: 0; pointer-events: none; }
+  .qopt:has(input:checked) { border-color: var(--ink); background: var(--bg); box-shadow: inset 0 0 0 1px var(--ink); }
+  .qopt:has(input:focus-visible) { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .qinput { width: 100%; border: 1px solid var(--line-2); border-radius: 12px; background: transparent; padding: 14px; font-family: var(--font-body); font-size: 1.05rem; color: var(--ink); margin-bottom: 14px; transition: border-color .2s; }
+  .qinput:focus { outline: none; border-color: var(--ink); }
+  .qinput::placeholder { color: var(--ink-soft); opacity: .6; }
+  .qform .btn { width: 100%; justify-content: center; }
+  .qfoot { display: flex; align-items: center; gap: 14px; min-height: 1.6em; }
+  .qback { font-family: var(--font-mono); font-size: .75rem; background: none; border: 0; color: var(--ink-soft); cursor: pointer; padding: 4px 0; }
+  .qback:hover { color: var(--ink); }
+  .qdone { text-align: center; padding: 18px 0 22px; }
+  .qdone:focus { outline: none; }
+  .qcheck { display: inline-grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--ink); color: var(--bg); margin-bottom: 14px; }
+  .qsub { color: var(--ink-soft); margin: 6px 0 0; font-size: .92rem; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  /* stepping: only when the script is running (without it, all three show) */
+  .qform.js .qstep { display: none; }
+  .qform.js .qstep.cur { display: block; animation: qIn .4s cubic-bezier(.22,1,.36,1); }
+  @keyframes qIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  :root:not(.fm) .qform.js .qstep.cur { animation: none; }
   .direct { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; color: var(--ink-soft); font-size: .92rem; }
   .direct a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-2); }
   .copybtn { font-family: var(--font-mono); font-size: .72rem; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line-2); background: none; cursor: pointer; }
@@ -588,13 +625,45 @@
             <button class="copybtn" type="button" id="copyEmail">Copy</button>
           </div>
         </div>
-        <form class="rv" id="cform" action="https://formspree.io/f/xpppboqr" method="POST" novalidate>
-          <div class="field"><label for="cName">Your name</label><input id="cName" name="name" type="text" placeholder="What should I call you?" required></div>
-          <div class="field"><label for="cEmail">Your email</label><input id="cEmail" name="email" type="email" placeholder="you@company.com" required></div>
-          <div class="field"><label for="cMsg">What needs fixing?</label><textarea id="cMsg" name="message" placeholder="Tell me about the task that eats your hours..." required></textarea></div>
-          <button class="btn" type="submit" id="cSend">Send message <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 10 10 2M4 2h6v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <form class="rv qform" id="cform" action="https://formspree.io/f/xpppboqr" method="POST" novalidate>
+          <div class="qhead">
+            <span class="qkicker">One question at a time</span>
+            <span class="qdots" aria-hidden="true"><i class="on"></i><i></i><i></i></span>
+          </div>
+          <div class="qbar" aria-hidden="true"><i></i></div>
+          <fieldset class="qstep" data-step="1">
+            <legend><span class="qnum">Step 1 of 3</span><span class="qq">What do you need done?</span></legend>
+            <div class="qopts">
+              <label class="qopt"><input type="radio" name="need" value="Automate a repetitive task" required><span>Automate a repetitive task</span></label>
+              <label class="qopt"><input type="radio" name="need" value="Build a tool for my team"><span>Build a tool for my team</span></label>
+              <label class="qopt"><input type="radio" name="need" value="Sort out records or spreadsheets"><span>Sort out records or spreadsheets</span></label>
+              <label class="qopt"><input type="radio" name="need" value="Something else"><span>Something else</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="qstep" data-step="2">
+            <legend><span class="qnum">Step 2 of 3</span><span class="qq">When do you need it?</span></legend>
+            <div class="qopts">
+              <label class="qopt"><input type="radio" name="when" value="As soon as possible" required><span>As soon as possible</span></label>
+              <label class="qopt"><input type="radio" name="when" value="This month"><span>This month</span></label>
+              <label class="qopt"><input type="radio" name="when" value="Just exploring"><span>Just exploring</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="qstep" data-step="3">
+            <legend><span class="qnum">Step 3 of 3</span><span class="qq">Where should I reply?</span></legend>
+            <label class="sr" for="cEmail">Your email</label>
+            <input id="cEmail" class="qinput" name="email" type="email" placeholder="you@company.com" autocomplete="email" required>
+            <button class="btn" type="submit" id="cSend">Send it <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </fieldset>
+          <div class="qdone" id="qDone" tabindex="-1" hidden>
+            <span class="qcheck" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none"><path d="M5 12.5 10 17 19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <p class="qq">Done. It's in my inbox.</p>
+            <p class="qsub">I'll reply at that email.</p>
+          </div>
+          <div class="qfoot">
+            <button type="button" class="qback" id="qBack" hidden>&larr; Back</button>
+            <div class="cstatus" id="cStatus" role="status" aria-live="polite"></div>
+          </div>
           <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <div class="cstatus" id="cStatus" role="status" aria-live="polite"></div>
         </form>
       </div>
     </div>
@@ -827,7 +896,7 @@
   // through one another on the same ledge. Fixed 60Hz physics.
   var boxEls = document.querySelectorAll('.gravity-box');
   if (boxEls.length) {
-    var LEDGES = '.brkt, .hero-left h1, .role, .now .label, .hero-photo, .lead, .hero-right .btn, .eyebrow, section h2, .skill-col h3, .skill-col .desc, .chip, .folder .tab, .folder .meta, .folder .desc, .tl .seg .badge, .tl .seg .when, .tl .seg h3, .field label, #cform .btn, .brandcol b, .foot-see h2, .ghost, .joke, .foot-legal';
+    var LEDGES = '.brkt, .hero-left h1, .role, .now .label, .hero-photo, .lead, .hero-right .btn, .eyebrow, section h2, .skill-col h3, .skill-col .desc, .chip, .folder .tab, .folder .meta, .folder .desc, .tl .seg .badge, .tl .seg .when, .tl .seg h3, .qform, .brandcol b, .foot-see h2, .ghost, .joke, .foot-legal';
     var TEXTY = '.brkt, h1, h2, h3, h4, .role, .lead, .eyebrow, .desc, .meta, .when, .label, label, .brandcol b, .ghost, .joke, .foot-legal';
     var ghostEl = document.querySelector('.name-wrap .ghost');
     var footEl = document.getElementById('footer');
@@ -1394,12 +1463,35 @@
     revealEls.forEach(function (el) { el.classList.add('go'); });
   }
 
-  // contact form: sends through Formspree, which forwards each message to
-  // dimariowray.dev@gmail.com (the form's action is the same endpoint, so it
-  // still sends if the script ever fails to run)
+  // contact: one question at a time. Tapping an answer moves straight on;
+  // the last step sends everything through Formspree, which forwards it to
+  // dimariowray.dev@gmail.com. Without the script all three questions show
+  // as one normal form posting to the same place.
   var form = document.getElementById('cform'), status = document.getElementById('cStatus'), sendBtn = document.getElementById('cSend');
-  // open the connection to Formspree as soon as someone starts filling the
-  // form in, so the secure handshake is already done when they hit Send
+  var steps = [].slice.call(form.querySelectorAll('.qstep')), dots = [].slice.call(form.querySelectorAll('.qdots i'));
+  var bar = form.querySelector('.qbar i'), back = document.getElementById('qBack'), done = document.getElementById('qDone');
+  var cur = 0;
+  form.classList.add('js');
+  function show(i, focus) {
+    cur = i;
+    steps.forEach(function (st, k) { st.classList.toggle('cur', k === i); });
+    dots.forEach(function (d, k) { d.classList.toggle('on', k <= i); });
+    bar.style.transform = 'scaleX(' + ((i + 1) / steps.length).toFixed(4) + ')';
+    back.hidden = i === 0;
+    status.textContent = '';
+    if (focus) {
+      var t = steps[i].querySelector('input:checked') || steps[i].querySelector('input');
+      if (t) t.focus({ preventScroll: true });
+    }
+  }
+  show(0, false);
+  steps.forEach(function (st, i) {
+    st.addEventListener('change', function (e) {
+      if (e.target.type === 'radio' && i < steps.length - 1) setTimeout(function () { show(i + 1, true); }, 220);
+    });
+  });
+  back.addEventListener('click', function () { if (cur > 0) show(cur - 1, true); });
+  // warm up the connection to Formspree as soon as they start answering
   var warmed = false;
   form.addEventListener('focusin', function () {
     if (warmed) return; warmed = true;
@@ -1408,22 +1500,26 @@
   });
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();
-    if (!form.checkValidity()) { form.reportValidity(); return; }
+    for (var i = 0; i < steps.length; i++) {
+      var missing = [].slice.call(steps[i].querySelectorAll('input')).filter(function (x) { return !x.checkValidity(); })[0];
+      if (missing) { show(i, true); status.textContent = i === steps.length - 1 ? 'Add an email I can reply to.' : 'Pick one to carry on.'; return; }
+    }
     sendBtn.disabled = true;
     status.textContent = 'Sending…';
-    // Formspree spam-checks every real message before it answers, which can
-    // take a few seconds -- say so instead of looking stuck, and give up
-    // with a clear fallback if it takes far too long
     var slow = setTimeout(function () { status.textContent = 'Still sending, this can take a few seconds…'; }, 2500);
     var ctl = window.AbortController ? new AbortController() : null;
     var cut = ctl ? setTimeout(function () { ctl.abort(); }, 20000) : 0;
     var data = new FormData(form);
-    data.append('_subject', 'New message from dimariowray.com');
+    data.append('_subject', 'New request from dimariowray.com: ' + (data.get('need') || ''));
+    data.append('_replyto', data.get('email') || '');
     fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' }, signal: ctl ? ctl.signal : undefined })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (res) {
-        if (!res.ok) throw new Error((res.j && res.j.errors && res.j.errors[0] && res.j.errors[0].message) || 'send failed');
-        status.textContent = "Thanks, your message is in. I'll reply to that email soon.";
+        if (!res.ok) throw new Error('send failed');
+        steps.forEach(function (st) { st.classList.remove('cur'); });
+        form.querySelector('.qhead').hidden = true; form.querySelector('.qbar').hidden = true;
+        back.hidden = true; status.textContent = '';
+        done.hidden = false; done.focus({ preventScroll: true });
         form.reset();
       })
       .catch(function () {
