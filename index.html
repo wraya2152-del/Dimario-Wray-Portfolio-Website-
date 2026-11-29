@@ -398,7 +398,8 @@
 
   /* hero */
   .hero .texture { opacity: .25; }
-  .intro .brkt { font-weight: 400; font-size: clamp(2.3rem, 9.4vw, 6rem); letter-spacing: -.02em; font-variation-settings: "SOFT" 100, "opsz" 144; }
+  .hero > .wrap { width: 100%; min-width: 0; }
+  .intro .brkt { max-width: 100%; flex-wrap: wrap; justify-content: center; font-weight: 400; font-size: clamp(1.9rem, 8.4vw, 6rem); letter-spacing: -.02em; font-variation-settings: "SOFT" 100, "opsz" 144; }
   .intro .brkt b { font-family: var(--font-mono); font-weight: 300; font-size: .62em; opacity: .4; }
   .intro .brkt i { font-style: italic; font-weight: 300; opacity: .55; padding: 0 .06em; }
   .hero-left h1 { font-size: clamp(2.2rem, 5vw, 3.3rem); }
@@ -474,6 +475,10 @@
   .name-wrap .joke { font-family: var(--font-display); font-style: italic; font-size: .85rem; }
   .foot-legal { font-family: var(--font-body); font-size: .76rem; }
 
+  /* the tree runs behind the writing: a soft halo of paper around the
+     letters, so a branch fades out just around the words it passes */
+  main { text-shadow: 0 0 2px var(--bg), 0 0 5px var(--bg), 0 0 9px var(--bg); }
+  main .btn, main .qform, .tl .seg .badge-goal { text-shadow: none; }
   /* chrome */
   #nav .pill { font-family: var(--font-body); font-size: .86rem; box-shadow: 0 0 0 1px var(--dark-line), 0 10px 30px rgba(0,0,0,.25); }
   #nav .brand { font-family: var(--font-display); font-style: italic; font-size: 1rem; }
@@ -996,11 +1001,11 @@
   }, { passive: true });
   onScroll();
 
-  // Scroll vines. Two of them, one in each side gutter, so they never run
-  // over the writing. The tip leads the bottom of the screen: scroll down and
-  // the stem grows to meet it, sprouting side twigs that curl into little
-  // spirals as it passes them; scroll back up and it all draws back in. At the
-  // very bottom of the page the vines reach the end of it.
+  // Scroll tree. One trunk winds down the middle of the page behind the
+  // content. The tip leads the bottom of the screen: scroll down and the trunk
+  // grows to meet it, sprouting curling tendrils and limbs that fork out to
+  // both sides; scroll back up and it all draws back in. It reaches the
+  // footer when you reach the end of the page.
   // Everything is a polyline whose length is worked out here, so growing is
   // just moving a dash -- no measuring the page while scrolling.
   var vSvg = document.getElementById('vines');
@@ -1078,62 +1083,41 @@
     }
     // one vine down a gutter band [x0, x1]; side = -1 for the left gutter
     // (twigs reach out toward the screen edge and in toward the content)
-    function buildVine(x0, x1, seed, inward) {
-      var r = vRng(seed), bw = x1 - x0, mid = x0 + bw * 0.5, amp = Math.min(bw * 0.3, 34);
-      var cp = [], y = -20, ph = r() * 6.28;
-      while (y < vH - 6) { cp.push([mid + Math.sin(ph) * amp * (0.6 + 0.4 * r()), y]); ph += 0.9 + r() * 0.8; y += 110 + r() * 90; }
-      cp.push([mid + Math.sin(ph) * amp * 0.3, vH - 4]);
-      var stem = mkPath('stem', smooth(cp, 6));
-      // how far down the page the stem has reached at each length
+    // the tree: one trunk winding down the middle of the page, behind the
+    // content, with curling tendrils along it and limbs reaching out to both
+    // sides that fork up, down and sideways as they grow
+    function buildTree(seed) {
+      var r = vRng(seed), W = vW, phone = W < 700, op = phone ? 0.7 : 1;
+      var lo = W * (phone ? 0.22 : 0.3), hi = W * (phone ? 0.78 : 0.7), mid = (lo + hi) / 2, amp = (hi - lo) / 2;
+      var cp = [], y = -20, ph = r() * 6.28, end = vFootY - 8;
+      while (y < end - 60) { cp.push([mid + Math.sin(ph) * amp * (0.55 + 0.45 * r()), y]); ph += 0.7 + r() * 0.7; y += 150 + r() * 120; }
+      cp.push([mid + Math.sin(ph) * amp * 0.4, end]);
+      var stem = mkPath('stem', smooth(cp, 6), vgb, phone ? '1.4' : '1.7', (0.62 * op).toFixed(2));
       var reach = [], m = -1e9; stem.pts.forEach(function (p) { m = Math.max(m, p[1]); reach.push(m); });
       stem.reach = reach;
       var twigs = [], dir = r() < 0.5 ? -1 : 1, i = Math.floor(14 + r() * 20);
-      var reachX = Math.max(6, Math.min(bw * 0.45, 46)), rad = vclamp(bw * 0.09, 2.2, 8);
+      // tendrils: short side shoots off the trunk that end in a curl
+      var tl = phone ? 26 : 42, rad = phone ? 4 : 6;
       while (i < stem.pts.length - 12) {
-        var b = stem.pts[i];
-        // room on this side of the stem, so a twig never leaves the gutter
-        var room = dir < 0 ? b[0] - x0 : x1 - b[0];
-        if (room > rad * 2 + 2) {
-          var len = Math.min(reachX * (0.55 + 0.45 * r()), room - rad * 2 - 1);
-          var drop = len * (0.5 + 0.5 * r());
-          var ex = b[0] + dir * len, ey = b[1] + drop;
-          var c = [b, [b[0] + dir * len * 0.45, b[1] + drop * 0.15], [ex, ey]];
-          var pts = smooth(c, 3);
-          // finish in a curl: a spiral turning back toward the stem
-          var rr = rad * (0.75 + 0.5 * r()), a0 = dir > 0 ? -Math.PI / 2 : -Math.PI / 2, turns = 1.2 + r() * 0.5;
-          var cx = ex, cy = ey + rr, n = Math.ceil(28 * turns);
-          for (var k = 1; k <= n; k++) {
-            var f = k / n, ang = a0 + dir * f * turns * 6.283, rk = rr * (1 - 0.8 * f);
-            pts.push([cx + Math.cos(ang) * rk, cy + Math.sin(ang) * rk]);
-          }
-          var tw = mkPath('twig', pts);
-          tw.at = stem.L[i]; twigs.push(tw);
-          // now and then a small leaf-twig off the other side, no curl
-          if (r() < 0.35) {
-            var room2 = dir < 0 ? x1 - b[0] : b[0] - x0;
-            if (room2 > 6) {
-              var l2 = Math.min(room2 - 3, reachX * 0.35), tp = [b, [b[0] - dir * l2 * 0.6, b[1] + l2 * 0.35], [b[0] - dir * l2, b[1] + l2 * 0.55]];
-              var t2 = mkPath('twig', smooth(tp, 3)); t2.at = stem.L[i] + 4; twigs.push(t2);
-            }
-          }
-        }
+        var bp = stem.pts[i], len = tl * (0.55 + 0.45 * r()), drop = len * (0.3 + 0.6 * r());
+        var ex = bp[0] + dir * len, ey = bp[1] + drop;
+        var pts = smooth([bp, [bp[0] + dir * len * 0.45, bp[1] + drop * 0.1], [ex, ey]], 3);
+        curl(pts, Math.atan2(drop, dir * len), rad * (0.7 + 0.5 * r()), dir, 1.2 + r() * 0.5);
+        var tw = mkPath('twig', pts, vgb, '1.1', (0.55 * op).toFixed(2)); tw.at = stem.L[i]; twigs.push(tw);
         dir = -dir;
-        i += Math.floor((90 + r() * 110) / 6);
+        i += Math.floor((110 + r() * 120) / 6);
       }
-      // the tree: limbs off the trunk every few hundred pixels, reaching in
-      // across the page toward the middle and forking as they go
-      var W = vW, phone = W < 700;
-      var lim = { x0: 4, x1: W - 4, y0: 4, y1: vFootY - 6, depth: phone ? 2 : 3, k: phone ? 0.8 : 1, op: phone ? 0.6 : 1 };
-      if (inward > 0) lim.x1 = W * (phone ? 0.7 : 0.58); else lim.x0 = W * (phone ? 0.3 : 0.42);
-      var reachIn = (phone ? 0.55 : 0.38) * W;
-      var j = Math.floor((120 + r() * 160) / 6);
+      // limbs, alternating sides
+      var lim = { x0: 6, x1: W - 6, y0: 4, y1: vFootY - 6, depth: phone ? 2 : 3, k: phone ? 0.85 : 1, op: op };
+      var j = Math.floor((90 + r() * 120) / 6), side = r() < 0.5 ? -1 : 1;
       while (j < stem.pts.length - 20) {
-        var bp = stem.pts[j];
-        if (bp[1] > vFootY - 40) break;
-        var tilt = (r() - 0.5) * 1.7; // up to ~50 degrees up or down
-        var ang = inward > 0 ? tilt : Math.PI - tilt;
-        limb(r, twigs, bp[0], bp[1], ang, reachIn * (0.6 + 0.5 * r()), 0, stem.L[j], lim);
-        j += Math.floor(((phone ? 420 : 300) + r() * 220) / 6);
+        var q = stem.pts[j];
+        var tilt = (r() - 0.5) * 1.8;
+        var ang = side > 0 ? tilt : Math.PI - tilt;
+        var room = side > 0 ? W - q[0] : q[0];
+        limb(r, twigs, q[0], q[1], ang, Math.min(room * 0.85, (phone ? 0.42 : 0.3) * W) * (0.6 + 0.5 * r()), 0, stem.L[j], lim);
+        side = -side;
+        j += Math.floor(((phone ? 230 : 170) + r() * 150) / 6);
       }
       return { stem: stem, twigs: twigs };
     }
@@ -1147,15 +1131,9 @@
       vSvg.style.height = H + 'px';
       vBack.setAttribute('width', W); vBack.setAttribute('height', H); vBack.setAttribute('viewBox', '0 0 ' + W + ' ' + H); vBack.style.height = H + 'px';
       vFootY = vFoot ? vFoot.getBoundingClientRect().top + scrollY : H;
-      // the content column: the gutters are what's either side of it
-      var wrapEl = document.querySelector('.hero .wrap') || document.querySelector('.wrap');
-      var cs = wrapEl ? getComputedStyle(wrapEl) : null, wr = wrapEl ? wrapEl.getBoundingClientRect() : null;
-      var inL = wr ? wr.left + parseFloat(cs.paddingLeft) : 20, inR = wr ? wr.right - parseFloat(cs.paddingRight) : W - 20;
       while (vg.firstChild) vg.removeChild(vg.firstChild);
       while (vgb.firstChild) vgb.removeChild(vgb.firstChild);
-      // phones only have a ~20px margin: use all of it, curls just get smaller
-      var gap = inL < 40 ? 2 : 6, edge = inL < 40 ? 2 : 3;
-      vines = [buildVine(edge, Math.max(14, inL - gap), 7, 1), buildVine(Math.min(W - 14, inR + gap), W - edge, 23, -1)];
+      vines = [buildTree(11)];
       // the footer is dark: the part of the vines over it uses the light ink
       var fy = vFootY;
       vAbove.setAttribute('width', W); vAbove.setAttribute('height', fy);

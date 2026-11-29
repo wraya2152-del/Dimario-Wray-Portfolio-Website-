@@ -5,7 +5,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'sha256-dHt0aqP7M5W8xHcZW1BA+KrpYVZQrtD6LDotvdwzh5s='; style-src 'self' 'sha256-v/Z68wmm8poS4sW6qHcRdZScqkqlLczynVOvZf7BUWY=' 'sha256-lypenVW7WbpkLxh9al1biggNV1D0ce5Jp9wvFi/3DNg=' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://formspree.io; object-src 'none'; base-uri 'none'; form-action 'self' https://formspree.io; frame-ancestors 'none'; upgrade-insecure-requests"
+          "value": "default-src 'self'; script-src 'self' 'sha256-G9RV2gfELzR3BYa/980bJc45OeXlH4j0BxD8kMjsgbo='; style-src 'self' 'sha256-mR7ljJZMPLc8vIr35QGPuEWJWVkZuUZ9sL/O7EQ2+RA=' 'sha256-lypenVW7WbpkLxh9al1biggNV1D0ce5Jp9wvFi/3DNg=' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://formspree.io; object-src 'none'; base-uri 'none'; form-action 'self' https://formspree.io; frame-ancestors 'none'; upgrade-insecure-requests"
         },
         {
           "key": "X-Frame-Options",
