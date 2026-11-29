@@ -88,6 +88,8 @@
      light, white on dark, and the footer's light ink over the dark footer. */
   #vines { position: absolute; top: 0; left: 0; width: 100%; height: 0; z-index: 4; pointer-events: none; overflow: hidden; }
   #vines .ink { color: var(--ink); }
+  /* the tree's limbs reach in behind the content, so the writing stays on top */
+  #vinesBack { position: absolute; top: 0; left: 0; width: 100%; height: 0; z-index: -1; pointer-events: none; overflow: hidden; color: var(--ink); }
   #vines .dk { color: var(--dark-ink); }
   #nav .brand { font-weight: 500; margin-right: 10px; white-space: nowrap; }
   #nav .menu { position: relative; }
@@ -414,6 +416,7 @@
   </div>
 </nav>
 <div class="scrollbar" id="scrollbar"><i></i></div>
+<svg id="vinesBack" aria-hidden="true" focusable="false"><g id="vgb"></g></svg>
 <svg id="vines" aria-hidden="true" focusable="false"><defs><clipPath id="vAbove"><rect id="vAboveR" x="0" y="0" width="0" height="0"/></clipPath><clipPath id="vBelow"><rect id="vBelowR" x="0" y="0" width="0" height="0"/></clipPath><g id="vg"></g></defs><use href="#vg" class="ink" clip-path="url(#vAbove)"/><use href="#vg" class="dk" clip-path="url(#vBelow)"/></svg>
 
 <main>
@@ -887,7 +890,8 @@
   if (vSvg) {
     var NS = 'http://www.w3.org/2000/svg';
     var vg = document.getElementById('vg'), vAbove = document.getElementById('vAboveR'), vBelow = document.getElementById('vBelowR');
-    var vFoot = document.getElementById('footer');
+    var vFoot = document.getElementById('footer'), vFootY = 0;
+    var vBack = document.getElementById('vinesBack'), vgb = document.getElementById('vgb');
     var vFirst = true, vines = [], vW = 0, vH = 0, vShown = 0, vTarget = 0, vRaf = 0;
     var vclamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
     function vRng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
@@ -908,18 +912,56 @@
       out.push(cp[cp.length - 1]);
       return out;
     }
-    function mkPath(cls, pts) {
+    function mkPath(cls, pts, grp, sw, op) {
       var el = document.createElementNS(NS, 'path'), L = lenOf(pts), tot = L[L.length - 1];
       el.setAttribute('d', dOf(pts)); el.setAttribute('fill', 'none'); el.setAttribute('stroke', 'currentColor');
-      el.setAttribute('stroke-width', cls === 'stem' ? '1.5' : '1.1'); el.setAttribute('stroke-linecap', 'round'); el.setAttribute('stroke-linejoin', 'round');
+      el.setAttribute('stroke-width', sw || (cls === 'stem' ? '1.5' : '1.1'));
+      if (op) el.setAttribute('stroke-opacity', op); el.setAttribute('stroke-linecap', 'round'); el.setAttribute('stroke-linejoin', 'round');
       el.setAttribute('stroke-dasharray', tot.toFixed(1) + ' ' + (tot + 10).toFixed(1));
       el.setAttribute('stroke-dashoffset', tot.toFixed(1));
-      vg.appendChild(el);
+      (grp || vg).appendChild(el);
       return { el: el, tot: tot, L: L, pts: pts, shown: -1 };
+    }
+    // a spiral curl at the end of a line, turning the way it was heading
+    function curl(pts, ang, rr, turn, turns) {
+      var e = pts[pts.length - 1], n = Math.ceil(26 * turns);
+      // centre sits off to the side the curl turns toward
+      var cx = e[0] + Math.cos(ang + turn * Math.PI / 2) * rr, cy = e[1] + Math.sin(ang + turn * Math.PI / 2) * rr;
+      var a0 = Math.atan2(e[1] - cy, e[0] - cx);
+      for (var k = 1; k <= n; k++) {
+        var f = k / n, a = a0 + turn * f * turns * 6.283, rk = rr * (1 - 0.8 * f);
+        pts.push([cx + Math.cos(a) * rk, cy + Math.sin(a) * rk]);
+      }
+    }
+    // a limb of the tree: wanders from (x, y) heading `ang`, curls at the
+    // end, and forks into smaller limbs heading off in new directions -- up,
+    // down, sideways. `t0` is how far the trunk has to have grown before this
+    // limb starts; it then takes `dur` more to reach full length.
+    function limb(r, out, x, y, ang, len, depth, t0, lim) {
+      var pts = [[x, y]], step = 4, n = Math.max(3, Math.round(len / step)), bend = (r() - 0.5) * 0.02, a = ang, ph = r() * 6.28, fq = 0.05 + r() * 0.05;
+      for (var k = 1; k <= n; k++) {
+        a += bend + Math.sin(k * fq + ph) * 0.03 + (r() - 0.5) * 0.05;
+        x += Math.cos(a) * step; y += Math.sin(a) * step;
+        if (x < lim.x0 || x > lim.x1 || y < lim.y0 || y > lim.y1) break;
+        pts.push([x, y]);
+      }
+      if (pts.length < 4) return;
+      var real = pts.length * step;
+      curl(pts, a, [4.6, 3.8, 3, 2.5][depth] * (0.8 + 0.5 * r()) * lim.k, r() < 0.5 ? -1 : 1, 1.1 + r() * 0.6);
+      var p = mkPath('limb', pts, vgb, ['1.4', '1.15', '.95', '.8'][depth], ['.72', '.6', '.5', '.44'][depth]);
+      p.at = t0; p.dur = real * 1.15; out.push(p);
+      if (depth >= lim.depth) return;
+      var kids = 2 + Math.floor(r() * 1.6);
+      for (var c = 0; c < kids; c++) {
+        var f = 0.25 + r() * 0.55, i = Math.min(pts.length - 1, Math.floor(f * (real / step)));
+        var q = pts[i], prev = pts[Math.max(0, i - 1)], la = Math.atan2(q[1] - prev[1], q[0] - prev[0]);
+        var na = la + (r() < 0.5 ? -1 : 1) * (0.45 + r() * 0.6);
+        limb(r, out, q[0], q[1], na, real * (1 - f) * (0.55 + r() * 0.35), depth + 1, t0 + p.dur * f, lim);
+      }
     }
     // one vine down a gutter band [x0, x1]; side = -1 for the left gutter
     // (twigs reach out toward the screen edge and in toward the content)
-    function buildVine(x0, x1, seed) {
+    function buildVine(x0, x1, seed, inward) {
       var r = vRng(seed), bw = x1 - x0, mid = x0 + bw * 0.5, amp = Math.min(bw * 0.3, 34);
       var cp = [], y = -20, ph = r() * 6.28;
       while (y < vH - 6) { cp.push([mid + Math.sin(ph) * amp * (0.6 + 0.4 * r()), y]); ph += 0.9 + r() * 0.8; y += 110 + r() * 90; }
@@ -961,6 +1003,21 @@
         dir = -dir;
         i += Math.floor((90 + r() * 110) / 6);
       }
+      // the tree: limbs off the trunk every few hundred pixels, reaching in
+      // across the page toward the middle and forking as they go
+      var W = vW, phone = W < 700;
+      var lim = { x0: 4, x1: W - 4, y0: 4, y1: vFootY - 6, depth: phone ? 2 : 3, k: phone ? 0.8 : 1 };
+      if (inward > 0) lim.x1 = W * (phone ? 0.7 : 0.58); else lim.x0 = W * (phone ? 0.3 : 0.42);
+      var reachIn = (phone ? 0.55 : 0.38) * W;
+      var j = Math.floor((120 + r() * 160) / 6);
+      while (j < stem.pts.length - 20) {
+        var bp = stem.pts[j];
+        if (bp[1] > vFootY - 40) break;
+        var tilt = (r() - 0.5) * 1.7; // up to ~50 degrees up or down
+        var ang = inward > 0 ? tilt : Math.PI - tilt;
+        limb(r, twigs, bp[0], bp[1], ang, reachIn * (0.6 + 0.5 * r()), 0, stem.L[j], lim);
+        j += Math.floor(((phone ? 420 : 300) + r() * 220) / 6);
+      }
       return { stem: stem, twigs: twigs };
     }
     function vLayout() {
@@ -971,16 +1028,19 @@
       vSvg.setAttribute('width', W); vSvg.setAttribute('height', H);
       vSvg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
       vSvg.style.height = H + 'px';
+      vBack.setAttribute('width', W); vBack.setAttribute('height', H); vBack.setAttribute('viewBox', '0 0 ' + W + ' ' + H); vBack.style.height = H + 'px';
+      vFootY = vFoot ? vFoot.getBoundingClientRect().top + scrollY : H;
       // the content column: the gutters are what's either side of it
       var wrapEl = document.querySelector('.hero .wrap') || document.querySelector('.wrap');
       var cs = wrapEl ? getComputedStyle(wrapEl) : null, wr = wrapEl ? wrapEl.getBoundingClientRect() : null;
       var inL = wr ? wr.left + parseFloat(cs.paddingLeft) : 20, inR = wr ? wr.right - parseFloat(cs.paddingRight) : W - 20;
       while (vg.firstChild) vg.removeChild(vg.firstChild);
+      while (vgb.firstChild) vgb.removeChild(vgb.firstChild);
       // phones only have a ~20px margin: use all of it, curls just get smaller
       var gap = inL < 40 ? 2 : 6, edge = inL < 40 ? 2 : 3;
-      vines = [buildVine(edge, Math.max(14, inL - gap), 7), buildVine(Math.min(W - 14, inR + gap), W - edge, 23)];
+      vines = [buildVine(edge, Math.max(14, inL - gap), 7, 1), buildVine(Math.min(W - 14, inR + gap), W - edge, 23, -1)];
       // the footer is dark: the part of the vines over it uses the light ink
-      var fy = vFoot ? vFoot.getBoundingClientRect().top + scrollY : H;
+      var fy = vFootY;
       vAbove.setAttribute('width', W); vAbove.setAttribute('height', fy);
       vBelow.setAttribute('y', fy); vBelow.setAttribute('width', W); vBelow.setAttribute('height', Math.max(0, H - fy));
       vTarget = tipLen();
@@ -1013,7 +1073,7 @@
         var sl = lenAtY(v.stem, vShown);
         setShown(v.stem, sl);
         // a twig grows once the stem is past it, over the next 140px
-        v.twigs.forEach(function (t) { setShown(t, t.tot * vclamp((sl - t.at) / 140, 0, 1)); });
+        v.twigs.forEach(function (t) { setShown(t, t.tot * vclamp((sl - t.at) / (t.dur || 140), 0, 1)); });
       });
     }
     // the tip eases toward where it should be, so a flick of the wheel reads
