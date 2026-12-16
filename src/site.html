@@ -287,10 +287,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .qform [hidden] { display: none !important; }
 @media (max-width: 520px) { .qopts { grid-template-columns: minmax(0, 1fr); } }
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
-  .reveal { opacity: 1; transform: none; }
-}
+/* animations always run, whatever the device's reduce-motion setting (his call) */
+
 </style>
 </head>
 <body>
@@ -542,7 +540,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   // and then a lightning strike that lights the sky
   (function () {
     var cv = document.getElementById('volt'), fl = document.getElementById('flash');
-    if (!cv || !cv.getContext || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!cv || !cv.getContext) return;
     var ctx = cv.getContext('2d'), W = 0, H = 0, dpr = 1, sparks = [], bolts = [], nextBolt = 0, raf = 0, last = 0;
     var CELL = 56;
     function size() {
