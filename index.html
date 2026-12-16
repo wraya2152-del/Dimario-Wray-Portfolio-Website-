@@ -347,6 +347,118 @@ html.locked, html.locked body { overflow: hidden; }
 }
 /* animations always run, whatever the device's reduce-motion setting (his call) */
 
+/* ---------- projects: a sideways track of cards; each opens a demo + breakdown ---------- */
+.track-bar { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 14px; }
+.track-hint { color: var(--soft); font-size: .9rem; display: flex; align-items: center; gap: 8px; }
+.track-hint .swipe { color: var(--blue-2); font-size: 1.1rem; animation: nudge 2.4s ease-in-out infinite; display: inline-block; }
+@keyframes nudge { 50% { transform: translateX(5px); } }
+.track-btns { display: flex; gap: 8px; }
+.track-btn { width: 46px; height: 46px; border-radius: 50%; border: 0; display: grid; place-items: center; color: var(--text); background: rgba(255,196,0,.08); box-shadow: inset 0 0 0 1px var(--glass-b); transition: background .2s, opacity .2s; }
+.track-btn:hover { background: rgba(255,196,0,.22); }
+.track-btn:disabled { opacity: .35; cursor: default; }
+.track-btn svg { width: 20px; height: 20px; transform: rotate(90deg); }
+.track-btn.next svg { transform: rotate(-90deg); }
+.track-btn:focus-visible { outline: 2px solid var(--blue-2); outline-offset: 2px; }
+.proj-track { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 2px; padding: 6px 2px 18px; scrollbar-width: thin; scrollbar-color: rgba(255,196,0,.4) transparent; overscroll-behavior-x: contain; }
+.proj-track::-webkit-scrollbar { height: 6px; }
+.proj-track::-webkit-scrollbar-thumb { background: rgba(255,196,0,.4); border-radius: 6px; }
+.proj-track:focus-visible { outline: 2px solid var(--blue-2); outline-offset: 4px; border-radius: 12px; }
+.proj-track .tile { flex: 0 0 min(400px, 84%); scroll-snap-align: start; cursor: pointer; }
+.tile .open { margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; font-family: var(--display); font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #1a1300; background: linear-gradient(135deg, #ffe14d, #ffc400 50%, #ff8a00); box-shadow: 0 0 18px -4px rgba(255,196,0,.8); position: relative; z-index: 1; transition: transform .2s, filter .2s; }
+.tile .open b { transition: transform .2s; }
+.tile:hover .open b { transform: translateX(4px); }
+.tile .open:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.proj-track .tile { display: flex; flex-direction: column; gap: 12px; min-height: 330px; }
+.track-dots { display: flex; justify-content: center; gap: 8px; margin-top: 4px; }
+.track-dots i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,196,0,.22); transition: background .3s, width .3s; }
+.track-dots i.on { background: var(--blue); width: 22px; border-radius: 6px; }
+
+/* project window */
+.pm-card { width: min(880px, 100%); }
+.pm-head .row { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; padding-right: 48px; }
+.pm-head .num { font-family: var(--display); font-weight: 900; font-size: 1.6rem; line-height: 1; }
+.pm-sum { color: var(--soft); margin-top: 8px; max-width: 640px; }
+.pm-tabs { display: flex; gap: 6px; margin: 18px 0 16px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+.pm-tabs::-webkit-scrollbar { display: none; }
+.pm-tabs button { flex: none; border: 0; border-radius: 999px; padding: 10px 15px; min-height: 42px; font-size: .86rem; font-weight: 600; color: var(--soft); background: rgba(255,196,0,.06); box-shadow: inset 0 0 0 1px rgba(255,196,0,.18); transition: background .2s, color .2s; }
+.pm-tabs button[aria-selected="true"] { color: #1a1300; background: linear-gradient(135deg, #ffe14d, #ffc400); box-shadow: 0 0 16px -4px rgba(255,196,0,.8); }
+.pm-tabs button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.pm-panel { animation: rise .35s cubic-bezier(.2,.8,.2,1); }
+.pm-panel h4 { font-family: var(--display); font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; color: var(--cyan); margin: 18px 0 8px; }
+.pm-panel h4:first-child { margin-top: 0; }
+.pm-panel p { color: var(--soft); }
+.pm-panel p + p { margin-top: 10px; }
+.pm-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 9px; }
+.pm-list li { position: relative; padding-left: 24px; color: var(--soft); }
+.pm-list li::before { content: ""; position: absolute; left: 4px; top: .62em; width: 8px; height: 8px; border-radius: 2px; background: var(--blue); box-shadow: 0 0 8px rgba(255,196,0,.7); transform: rotate(45deg); }
+.pm-list.ok li::before { content: "✓"; background: none; box-shadow: none; transform: none; top: 0; left: 0; color: var(--blue-2); font-weight: 700; width: auto; height: auto; }
+.pm-list b { color: var(--text); }
+.spec { display: grid; grid-template-columns: minmax(110px, .32fr) minmax(0, 1fr); border-radius: 12px; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(255,196,0,.18); }
+.spec dt, .spec dd { margin: 0; padding: 11px 14px; border-bottom: 1px solid rgba(255,196,0,.1); }
+.spec dt { font-family: var(--display); font-size: .66rem; letter-spacing: .14em; text-transform: uppercase; color: var(--cyan); background: rgba(255,196,0,.05); display: flex; align-items: center; }
+.spec dd { color: var(--soft); font-size: .94rem; }
+.spec dt:nth-last-of-type(1), .spec dd:last-child { border-bottom: 0; }
+.demo-note { font-size: .82rem; color: var(--dim); margin-top: 12px; }
+@media (max-width: 560px) { .spec { grid-template-columns: minmax(0, 1fr); } .spec dt { border-bottom: 0; padding-bottom: 2px; background: none; } .track-hint { font-size: .84rem; } }
+
+/* demos: small working versions of each tool */
+.demo { border-radius: 14px; background: #0c0b07; box-shadow: inset 0 0 0 1px rgba(255,196,0,.22), 0 20px 40px -20px rgba(0,0,0,.8); overflow: hidden; }
+.demo-bar { display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: rgba(255,196,0,.07); border-bottom: 1px solid rgba(255,196,0,.15); font-size: .8rem; color: var(--soft); }
+.demo-bar i { width: 9px; height: 9px; border-radius: 50%; background: rgba(255,196,0,.35); }
+.demo-bar b { color: var(--text); margin-left: 6px; font-weight: 600; }
+.demo-body { padding: 16px; }
+.d-table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+.d-table th { text-align: left; font-family: var(--display); font-size: .6rem; letter-spacing: .14em; text-transform: uppercase; color: var(--cyan); padding: 7px 8px; border-bottom: 1px solid rgba(255,196,0,.2); }
+.d-table td { padding: 8px; border-bottom: 1px solid rgba(255,196,0,.08); color: var(--soft); }
+.d-table td.n { text-align: right; font-variant-numeric: tabular-nums; }
+.d-table td.hi { color: #fff3b0; font-weight: 700; }
+.d-table tr.flash td { animation: rowFlash .9s ease-out; }
+@keyframes rowFlash { from { background: rgba(255,196,0,.25); } }
+.d-scroll { overflow-x: auto; }
+.d-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 14px; }
+.d-btn { border: 0; border-radius: 999px; min-height: 42px; padding: 0 16px; font-size: .84rem; font-weight: 700; color: #1a1300; background: linear-gradient(135deg, #ffe14d, #ffc400 55%, #ff8a00); transition: filter .2s, transform .2s; }
+.d-btn:hover { filter: brightness(1.1); }
+.d-btn:disabled { filter: grayscale(.7) brightness(.6); cursor: default; }
+.d-btn.ghost { color: var(--text); background: rgba(255,196,0,.08); box-shadow: inset 0 0 0 1px var(--glass-b); }
+.d-in, .d-sel { font: 500 16px var(--body); color: var(--text); background: rgba(10,9,6,.9); border: 0; border-radius: 10px; padding: 10px 12px; min-height: 42px; box-shadow: inset 0 0 0 1px rgba(255,196,0,.28); }
+.d-in:focus, .d-sel:focus { outline: none; box-shadow: inset 0 0 0 1px var(--blue-2), 0 0 0 3px rgba(255,196,0,.2); }
+.d-in { flex: 1 1 180px; min-width: 0; }
+.d-out { margin-top: 14px; padding: 12px 14px; border-radius: 10px; background: rgba(255,196,0,.08); box-shadow: inset 0 0 0 1px rgba(255,196,0,.25); color: var(--text); font-size: .92rem; }
+.d-out b { color: var(--blue-2); }
+.d-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.d-tabs button { border: 0; border-radius: 8px; padding: 8px 12px; min-height: 38px; font-size: .82rem; font-weight: 600; color: var(--soft); background: rgba(255,196,0,.06); }
+.d-tabs button.on { color: #1a1300; background: var(--blue-2); }
+.d-x { border: 0; background: none; color: var(--dim); font-size: 1.35rem; line-height: 1; width: 36px; height: 36px; border-radius: 8px; }
+.d-x:hover { color: #fff; background: rgba(255,196,0,.12); }
+/* paper / letter previews */
+.paper { background: #f6f3ea; color: #1b1a17; border-radius: 6px; padding: 18px 20px; font-family: "Times New Roman", Times, serif; font-size: .95rem; line-height: 1.5; box-shadow: 0 12px 30px rgba(0,0,0,.5); }
+.pm-panel .paper p, .paper p { color: #1b1a17; margin: 0 0 8px; }
+.pm-panel .paper .meta { color: #555; }
+.paper h5 { color: #1b1a17; margin: 0 0 2px; text-align: center; font-size: 1.02rem; letter-spacing: .04em; }
+.paper .meta { text-align: center; font-size: .82rem; color: #555; margin-bottom: 10px; }
+.paper .warn { border: 1.5px solid #1b1a17; text-align: center; font-weight: 700; font-size: .78rem; padding: 6px; margin-bottom: 10px; letter-spacing: .04em; }
+.paper ol { margin: 0; padding-left: 22px; }
+.paper li { margin-bottom: 8px; }
+.paper .mk { float: right; font-style: italic; font-size: .85rem; }
+.paper .lines { display: block; margin-top: 4px; }
+.paper .lines i { display: block; height: 14px; border-bottom: 1px solid #b9b3a3; }
+.paper .tot { text-align: right; font-weight: 700; border-top: 1px solid #1b1a17; padding-top: 6px; margin-top: 6px; }
+.paper .fld { background: #ffe680; border-radius: 3px; padding: 0 3px; transition: background .4s; }
+.paper .fld.pulse { animation: fldPulse .6s ease-out; }
+@keyframes fldPulse { from { background: #ffb300; } }
+.paper.tx table { width: 100%; border-collapse: collapse; font-size: .84rem; }
+.paper.tx td, .paper.tx th { border: 1px solid #3a372f; padding: 3px 6px; }
+.paper.tx th { background: #e6e0cf; }
+.d-grid2 { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 16px; align-items: start; }
+.d-grid2 .d-in { flex: none; width: 100%; margin-bottom: 8px; }
+.d-lbl { display: block; font-size: .74rem; color: var(--dim); margin-bottom: 4px; }
+@media (max-width: 680px) { .d-grid2 { grid-template-columns: minmax(0, 1fr); } }
+/* site pipeline */
+.pipe { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.pipe div { position: relative; padding: 12px 10px; border-radius: 10px; text-align: center; font-size: .8rem; color: var(--soft); background: rgba(255,196,0,.05); box-shadow: inset 0 0 0 1px rgba(255,196,0,.18); transition: background .4s, color .4s, box-shadow .4s; }
+.pipe div b { display: block; color: var(--text); font-size: .86rem; margin-bottom: 2px; }
+.pipe div.lit { background: rgba(255,196,0,.18); color: #fff6d6; box-shadow: inset 0 0 0 1px var(--blue-2), 0 0 20px -6px rgba(255,196,0,.9); }
+@media (max-width: 680px) { .pipe { grid-template-columns: minmax(0, 1fr); } }
 </style>
 </head>
 <body>
@@ -432,15 +544,20 @@ html.locked, html.locked body { overflow: hidden; }
     <div class="section-head reveal">
       <span class="kicker"><i class="dot"></i>Projects</span>
       <h2 class="h2">What I'm <span class="glow-text">building</span></h2><i class="wire" aria-hidden="true"></i>
-      <p class="sub">Each project comes with its build notes: why it exists, how it works, where it's at and what I learned.</p>
+      <p class="sub">Tap any project to try a live demo and read the full breakdown: how it's built, how it's kept secure, and what's next.</p>
     </div>
-    <div class="proj-grid">
-      <article class="tile glass reveal live-edge"><span class="edge" aria-hidden="true"></span><div class="row"><span class="num glow-text">01</span><span class="badge live"><i></i>Live · one school</span></div><h3>Transcripta</h3><p>Turns a student's grades into a finished transcript: it works out yearly GPAs and CSEC/CAPE pass codes, then fills the school's own Word template, changing nothing until a person confirms it.</p><div class="stack"><span>JavaScript</span><span>Supabase</span><span>docx</span><span>Vercel</span></div><details class="notes"><summary>Build notes <svg aria-hidden="true"><use href="#chev"/></svg></summary><dl><dt>Why I built it</dt><dd>Making transcripts by hand meant pulling grades from physical files and report cards, then comparing Christmas and Summer marks for every subject and year.</dd><dt>How it works</dt><dd>Each school signs in to its own space, with its data kept separate. A school uploads its real Word template once. The preview shows the actual filled document, and the same file is what downloads.</dd><dt>Where it's at</dt><dd>Live at one school, with its own site. A second school's template has been tested end to end.</dd><dt>What I learned</dt><dd>Real data beats theory. A GPA bug only showed itself on a real exported transcript, and checking the maths by hand found the true cause.</dd></dl></details><div class="links"><a class="go" href="https://transcriptaforschools.com" target="_blank" rel="noopener">Visit the site ↗</a></div></article>
-      <article class="tile glass reveal live-edge"><span class="edge" aria-hidden="true"></span><div class="row"><span class="num glow-text">02</span><span class="badge live"><i></i>Deployed</span></div><h3>Inventoria</h3><p>Inventory management that replaces the spreadsheets admin departments use to track what they own, with one master list and automatic numbering.</p><div class="stack"><span>React</span><span>Vite</span><span>Tailwind CSS</span><span>Vercel</span></div><details class="notes"><summary>Build notes <svg aria-hidden="true"><use href="#chev"/></svg></summary><dl><dt>Why I built it</dt><dd>In a spreadsheet, every added or moved item meant renumbering rows and rebuilding tables by hand.</dd><dt>How it works</dt><dd>Every item lives in one master list, and each office or location is just a filtered view of it. Line numbers are worked out live, items and locations drag to reorder, and any row can be edited or deleted after the fact.</dd><dt>Where it's at</dt><dd>Deployed on Vercel. It runs fully in the browser, with no server.</dd><dt>What's next</dt><dd>An item catalog that fills in details automatically, a yearly history mode, and export to spreadsheet and Word.</dd></dl></details></article>
-      <article class="tile glass reveal live-edge"><span class="edge" aria-hidden="true"></span><div class="row"><span class="num glow-text">03</span><span class="badge">V1 built · paused</span></div><h3>Setwork</h3><p>Exam and test paper formatting for teachers: type the questions in, and get a clean, properly laid-out paper out, in PDF or Word.</p><div class="stack"><span>React</span><span>Vite</span><span>Tailwind CSS</span></div><details class="notes"><summary>Build notes <svg aria-hidden="true"><use href="#chev"/></svg></summary><dl><dt>Why I built it</dt><dd>Talking to teachers showed they overwrite old papers instead of starting fresh, because formatting a new one by hand is painful.</dd><dt>How it works</dt><dd>A form for sections, questions and lettered parts, with mark totals added up automatically and a live preview. A CSEC-style template adds a proper cover page, numbered instructions and answer lines sized to the marks.</dd><dt>Where it's at</dt><dd>Version 1 is built. It's paused while Transcripta has my focus.</dd><dt>What's next</dt><dd>More templates, since every school uses its own formats.</dd></dl></details></article>
-      <article class="tile glass reveal live-edge"><span class="edge" aria-hidden="true"></span><div class="row"><span class="num glow-text">04</span><span class="badge">In progress</span></div><h3>LetterForge</h3><p>Reusable letter templates: upload a Word letter once, mark the parts that change, then fill it and export it with the formatting untouched.</p><div class="stack"><span>React</span><span>Vite</span><span>Tailwind CSS</span></div><details class="notes"><summary>Build notes <svg aria-hidden="true"><use href="#chev"/></svg></summary><dl><dt>Why I'm building it</dt><dd>The same reference, embassy and status letters were being retyped for every student.</dd><dt>How it works</dt><dd>The tool guesses which text is likely to change (names, dates, addresses), and I confirm it. An address book keeps recurring recipients one click away, and everything stays in the browser.</dd><dt>Where it's at</dt><dd>In progress.</dd></dl></details></article>
-      <article class="tile glass reveal live-edge wide"><span class="edge" aria-hidden="true"></span><div class="row"><span class="num glow-text">05</span><span class="badge live"><i></i>You're on it</span></div><h3>dimariowray.com</h3><p>This site: the home of the journal. One hand-written web page, no framework, with strict security settings and the electric backdrop drawn live.</p><div class="stack"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Vercel</span><span>Cloudflare</span></div><details class="notes"><summary>Build notes <svg aria-hidden="true"><use href="#chev"/></svg></summary><dl><dt>Why I built it</dt><dd>A place to show the work and keep a record of how it gets made.</dd><dt>How it's built</dt><dd>One hand-written page with no framework. The animated background is drawn on a single canvas, and everything else moves with lightweight effects, so it stays smooth on older computers too.</dd><dt>Where it's at</dt><dd>Live, and growing with every project and journal entry.</dd></dl></details><div class="links"><a class="go" href="https://github.com/wraya2152-del/Dimario-Wray-Portfolio-Website-" target="_blank" rel="noopener">See the code ↗</a></div></article>
+    <div class="track-bar reveal">
+      <p class="track-hint"><span class="swipe" aria-hidden="true">⟷</span> Scroll sideways to see every project</p>
+      <div class="track-btns"><button class="track-btn" type="button" id="trackPrev" aria-label="Previous project"><svg aria-hidden="true"><use href="#chev"/></svg></button><button class="track-btn next" type="button" id="trackNext" aria-label="Next project"><svg aria-hidden="true"><use href="#chev"/></svg></button></div>
     </div>
+    <div class="proj-track" id="projTrack" tabindex="0" role="region" aria-label="Projects">
+      <article class="tile glass live-edge" data-proj="transcripta"><span class="edge" aria-hidden="true"></span><div class="row"><span class="num glow-text">01</span><span class="badge live"><i></i>Live · one school</span></div><h3>Transcripta</h3><p>Turns a student's grades into a finished school transcript, working out yearly GPAs and CSEC/CAPE pass codes, then filling the school's own Word template.</p><div class="stack"><span>JavaScript</span><span>Supabase</span><span>Word .docx</span><span>Vercel</span></div><button class="open" type="button">See it in action <b aria-hidden="true">→</b></button></article>
+      <article class="tile glass live-edge" data-proj="inventoria"><span class="edge" aria-hidden="true"></span><div class="row"><span class="num glow-text">02</span><span class="badge live"><i></i>Deployed</span></div><h3>Inventoria</h3><p>Inventory management that replaces the spreadsheets admin offices use to track what they own: one master list with numbering that looks after itself.</p><div class="stack"><span>React</span><span>Vite</span><span>Tailwind CSS</span><span>Vercel</span></div><button class="open" type="button">See it in action <b aria-hidden="true">→</b></button></article>
+      <article class="tile glass live-edge" data-proj="setwork"><span class="edge" aria-hidden="true"></span><div class="row"><span class="num glow-text">03</span><span class="badge">V1 built · paused</span></div><h3>Setwork</h3><p>Exam and test paper formatting for teachers: type the questions in and get a clean, properly laid-out paper out, in PDF or Word.</p><div class="stack"><span>React</span><span>Vite</span><span>Tailwind CSS</span></div><button class="open" type="button">See it in action <b aria-hidden="true">→</b></button></article>
+      <article class="tile glass live-edge" data-proj="letterforge"><span class="edge" aria-hidden="true"></span><div class="row"><span class="num glow-text">04</span><span class="badge">In progress</span></div><h3>LetterForge</h3><p>Reusable letter templates: upload a Word letter once, mark the parts that change, then fill it and export it with the formatting untouched.</p><div class="stack"><span>React</span><span>Vite</span><span>Tailwind CSS</span></div><button class="open" type="button">See it in action <b aria-hidden="true">→</b></button></article>
+      <article class="tile glass live-edge" data-proj="site"><span class="edge" aria-hidden="true"></span><div class="row"><span class="num glow-text">05</span><span class="badge live"><i></i>You're on it</span></div><h3>dimariowray.com</h3><p>This site: the home of the journal. One hand-written page with no framework, strict security settings and an electric background drawn live.</p><div class="stack"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Vercel</span><span>Cloudflare</span></div><button class="open" type="button">See how it's built <b aria-hidden="true">→</b></button></article>
+    </div>
+    <div class="track-dots" id="trackDots" aria-hidden="true"></div>
   </section>
 
   <section class="section container narrow" id="journal">
@@ -564,6 +681,25 @@ html.locked, html.locked body { overflow: hidden; }
       </div>
       <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
     </form>
+  </div>
+</div>
+
+<div class="join-modal proj-modal" id="projModal" role="dialog" aria-modal="true" aria-labelledby="pmTitle" aria-hidden="true">
+  <div class="modal-card glass pm-card">
+    <button class="modal-close" type="button" data-pm-close aria-label="Close">×</button>
+    <div class="pm-head">
+      <div class="row"><span class="num glow-text" id="pmNum"></span><span class="badge" id="pmBadge"></span></div>
+      <h2 class="modal-title" id="pmTitle">Project</h2>
+      <p class="pm-sum" id="pmSum"></p>
+    </div>
+    <div class="pm-tabs" role="tablist" aria-label="Project details">
+      <button role="tab" type="button" aria-controls="pmPanel" data-tab="demo" aria-selected="true">Demo</button>
+      <button role="tab" type="button" aria-controls="pmPanel" data-tab="overview" aria-selected="false">Overview</button>
+      <button role="tab" type="button" aria-controls="pmPanel" data-tab="build" aria-selected="false">How it's built</button>
+      <button role="tab" type="button" aria-controls="pmPanel" data-tab="security" aria-selected="false">Security</button>
+      <button role="tab" type="button" aria-controls="pmPanel" data-tab="next" aria-selected="false">Status &amp; next</button>
+    </div>
+    <div class="pm-panel" id="pmPanel" role="tabpanel"></div>
   </div>
 </div>
 
@@ -705,6 +841,267 @@ html.locked, html.locked body { overflow: hidden; }
     grid.addEventListener('pointermove', function (e) { light(e.clientX, e.clientY); });
     grid.addEventListener('pointerdown', function (e) { light(e.clientX, e.clientY); });
     grid.addEventListener('touchmove', function (e) { var t = e.touches[0]; if (t) light(t.clientX, t.clientY); }, { passive: true });
+  })();
+
+  // ---------- projects: sideways track ----------
+  (function () {
+    var track = document.getElementById('projTrack'), prev = document.getElementById('trackPrev'), next = document.getElementById('trackNext'), dotsEl = document.getElementById('trackDots');
+    if (!track) return;
+    var tiles = Array.prototype.slice.call(track.querySelectorAll('.tile'));
+    tiles.forEach(function () { dotsEl.appendChild(document.createElement('i')); });
+    var dots = Array.prototype.slice.call(dotsEl.children);
+    function step() { return tiles[0].getBoundingClientRect().width + 18; }
+    function sync() {
+      var max = track.scrollWidth - track.clientWidth - 2;
+      prev.disabled = track.scrollLeft <= 2; next.disabled = track.scrollLeft >= max;
+      var i = Math.round(track.scrollLeft / step());
+      if (track.scrollLeft >= max) i = tiles.length - 1;
+      dots.forEach(function (d, k) { d.classList.toggle('on', k === i); });
+    }
+    prev.addEventListener('click', function () { track.scrollBy({ left: -step(), behavior: 'smooth' }); });
+    next.addEventListener('click', function () { track.scrollBy({ left: step(), behavior: 'smooth' }); });
+    track.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); next.click(); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); prev.click(); }
+    });
+    track.addEventListener('scroll', function () { requestAnimationFrame(sync); }, { passive: true });
+    addEventListener('resize', sync); sync();
+  })();
+
+  // ---------- project window: a live demo plus the full breakdown ----------
+  var PROJECTS = {
+    transcripta: {
+      num: '01', badge: 'Live · one school', live: true, title: 'Transcripta',
+      sum: "Turns a student's grades into a finished school transcript, ready to print in the school's own format.",
+      overview: ["Making a transcript by hand meant pulling grades from physical files and report cards, then comparing the Christmas and Summer marks for every subject in every year and keeping the higher one. Transcripta does that work.",
+        "It works out each year's GPA, converts CSEC and CAPE results to the right pass codes, and fills the school's real Word template. It shows everything it worked out and changes nothing until a person confirms it."],
+      features: ["Each school signs in to its own private space", "A school uploads its own Word template once; the tool checks it has the right fields", "The preview shows the actual filled document, and the same file is what downloads", "Separate, clearly labelled grading scales for CSEC, CAPE exam results and CAPE year marks", "A slider to tighten or loosen row spacing so a long transcript fits on one page", "Built-in support tickets so a school can report a problem from inside the app"],
+      build: [['Framework', 'Plain JavaScript, built into a single app from separate modules'], ['Backend', 'Supabase: a Postgres database, sign-in, and live sync between devices'], ['Documents', 'Reads and writes real Word (.docx) files, with an in-browser preview of the finished document'], ['Hosting', 'Vercel, with its own domain for the landing page and the app'], ['Testing', '146 unit tests and 24 end-to-end tests run against the real document pipeline']],
+      security: ["<b>Every school is walled off.</b> Database rules (row-level security) mean a signed-in school can only ever read or change its own records and templates.", "<b>Sign-in required.</b> Nothing in the app is reachable without an account.", "<b>A person confirms every change.</b> Values are shown for review before anything is written.", "<b>Clean starts.</b> A new school's template begins from a blank setup, so no other school's details can carry over.", "<b>One source of truth.</b> The preview and the download come from the same build step, so what you check is exactly what you get."],
+      status: 'Live and in use at one school, with its own site. A second school\'s template has been tested end to end.',
+      next: ['More automated checks against a real database before more schools join', 'Sign-in with Google or Apple', 'Bringing grades in straight from spreadsheets and school systems'],
+      learned: "Real data beats theory. A GPA bug only showed itself on a real exported transcript, and checking the maths by hand found the true cause.",
+      link: ['Visit transcriptaforschools.com ↗', 'https://transcriptaforschools.com'], demo: 'transcripta'
+    },
+    inventoria: {
+      num: '02', badge: 'Deployed', live: true, title: 'Inventoria',
+      sum: 'Inventory management for admin offices: one master list, with numbering that looks after itself.',
+      overview: ["Admin offices track what they own in spreadsheets, where every added or moved item means renumbering rows and rebuilding tables by hand.", "Inventoria keeps every item in one master list. Each office or location is just a filtered view of that list, and line numbers are worked out live, so nothing ever needs renumbering."],
+      features: ['Global search across every item', 'Locations in a sidebar: add, rename, reorder by dragging, or delete (moving their items elsewhere first)', 'Drag and drop to reorder items within a location', 'Click any row to edit every field, or delete it', 'Add Item form with name, serial or tag number, location, condition and date'],
+      build: [['Framework', 'React, built with Vite'], ['Styling', 'Tailwind CSS, in a clean, minimal style'], ['Data', 'One master array saved in the browser; locations are filtered views, not separate tables'], ['Hosting', 'Vercel']],
+      security: ["<b>Your data stays on your computer.</b> Everything is saved in the browser itself; there's no server and no account, so there's nothing to break into remotely.", '<b>Nothing is sent anywhere.</b> Inventory details never leave the device.', '<b>Served securely</b> over HTTPS by Vercel.', '<b>The trade-off:</b> data lives in one browser, which is why export to spreadsheet and Word is on the list.'],
+      status: 'Deployed on Vercel and usable today.',
+      next: ['An item catalog that fills in details automatically (for example, a projector model)', 'A history mode that archives a year and starts a fresh one in one click', 'Export to spreadsheet and Word', 'Selecting several items at once to move or delete'],
+      learned: 'Numbers you show should be worked out, never stored. Calculating line numbers live removed the whole problem the tool was built for.',
+      demo: 'inventoria'
+    },
+    setwork: {
+      num: '03', badge: 'V1 built · paused', live: false, title: 'Setwork',
+      sum: 'Exam and test paper formatting for teachers: type the questions in, get a properly laid-out paper out.',
+      overview: ['Talking with teachers showed they often overwrite an old paper instead of starting fresh, because formatting a new one by hand is painful.', 'Setwork separates the questions from the layout. Teachers type or paste their questions into a form, and the tool lays the paper out, numbers everything and adds up the marks.'],
+      features: ['Paper details: school, subject, title, duration, date and instructions', 'Sections with questions you can reorder', 'Lettered parts and roman-numeral sub-parts, each with its own marks', 'Mark totals added up automatically, with a live preview', 'Two templates, Simple and CSEC-style, sharing the same questions', 'CSEC-style cover page, boxed instructions and answer lines sized to the marks', 'Export to PDF and to a real Word document'],
+      build: [['Framework', 'React, built with Vite'], ['Styling', 'Tailwind CSS'], ['Exports', 'PDF and native Word (.docx), generated in the browser'], ['Design', 'One set of question data drives every template, so switching layouts never retypes anything']],
+      security: ['<b>Papers never leave the computer.</b> There is no server: questions are typed, laid out and exported entirely in the browser.', '<b>No accounts and no tracking.</b> Nothing about the teacher or the paper is collected.', '<b>Exports are made locally,</b> so a finished exam is never uploaded anywhere before it is printed.'],
+      status: 'Version 1 is built. Paused while Transcripta has my focus.',
+      next: ['More templates, since every school and subject uses its own format', 'More real CSEC papers to match layouts against'],
+      learned: 'Scope creep is real. Starting with just the formatting tool, not a full platform, is what got version 1 finished.',
+      demo: 'setwork'
+    },
+    letterforge: {
+      num: '04', badge: 'In progress', live: false, title: 'LetterForge',
+      sum: 'Upload a Word letter once, mark what changes, then fill it and export it with the formatting untouched.',
+      overview: ['Offices send the same kinds of letters again and again (references, embassy letters, status letters), retyping names, dates and addresses every time.', 'LetterForge keeps the letter exactly as designed and swaps only the parts that change. It guesses which text is likely to change, and I confirm it.'],
+      features: ['Upload an existing Word letter as a template', 'Automatic detection of likely fields (names, dates, amounts, addresses)', 'Fill the fields and export, with the original formatting untouched', 'An address book for recurring recipients', 'A letterhead library (planned)'],
+      build: [['Framework', 'React, built with Vite, as its own app'], ['Styling', 'Tailwind CSS, matching Inventoria'], ['Data', 'Templates and the address book saved in the browser']],
+      security: ['<b>Everything stays in the browser.</b> Templates, filled letters and the address book are saved on the device, with no server.', '<b>Personal details never leave the computer,</b> which matters for letters about real people.', '<b>No accounts and no tracking.</b>'],
+      status: 'In progress.',
+      next: ['Finish field detection and export', 'Address book and letterhead library'],
+      learned: 'Letting the tool guess and a person confirm is faster than marking every field by hand, and safer than trusting the guess alone.',
+      demo: 'letterforge'
+    },
+    site: {
+      num: '05', badge: "You're on it", live: true, title: 'dimariowray.com',
+      sum: 'This site: the home of the journal, hand-written from scratch and locked down tight.',
+      overview: ['A place to show the work and keep a record of how each project gets made.', 'It is one hand-written page with no framework. The animated background is drawn on a single canvas, and everything else moves with lightweight effects, so it stays smooth on older computers too.'],
+      features: ['Opening screen that scales to fit any window, from phones to big monitors', 'Projects you can scroll through sideways, each with a live demo and breakdown', 'A dated journal of milestones', 'A one-question-at-a-time contact form', 'A phone menu and finger-sized buttons'],
+      build: [['Framework', 'None: plain HTML, CSS and JavaScript in a single page'], ['Build step', 'A small Python script that writes the page and its security settings'], ['Animation', 'One canvas at 30 frames a second, plus GPU-only effects'], ['Hosting', 'Vercel, with the domain on Cloudflare'], ['Contact', 'Formspree, delivering to email']],
+      security: ["<b>Only this page's own code can run.</b> A strict Content Security Policy allows the exact script and styles of each build, matched by fingerprint (hash).", "<b>Can't be framed or sniffed.</b> Headers block other sites from embedding it and stop browsers guessing file types.", '<b>Private by default.</b> No cookies and no tracking; the referrer is trimmed and device features like camera and location are switched off.', '<b>Isolated</b> from other sites with cross-origin protections.', '<b>Protected domain.</b> DNSSEC is on, and email is guarded with SPF and DMARC so no one can easily send mail pretending to be the site.', '<b>Spam-guarded form</b> with a hidden trap field, plus a published security contact (security.txt).'],
+      status: 'Live, and growing with every project and journal entry.',
+      next: ['More projects and journal entries as they ship', 'Screenshots and recordings from the real tools'],
+      learned: 'Smooth beats flashy. Cutting the heaviest effects made the site feel better, not worse.',
+      link: ['See the code on GitHub ↗', 'https://github.com/wraya2152-del/Dimario-Wray-Portfolio-Website-'], demo: 'site'
+    }
+  };
+
+  var DEMOS = {
+    transcripta: function (root) {
+      var rows = [['English A', 72, 78], ['Mathematics', 81, 74], ['Biology', 65, 70], ['Information Technology', 88, 91], ['Principles of Business', 69, 66]];
+      function letter(m) { return m >= 80 ? 'A' : m >= 70 ? 'B' : m >= 60 ? 'C' : m >= 50 ? 'D' : 'F'; }
+      var pts = { A: 4, B: 3, C: 2, D: 1, F: 0 };
+      root.innerHTML = '<div class="demo"><div class="demo-bar"><i></i><i></i><i></i><b>Transcripta</b> · Grade 10 · Sample Student</div><div class="demo-body">' +
+        '<div class="d-scroll"><table class="d-table"><thead><tr><th>Subject</th><th>Christmas</th><th>Summer</th><th>Year mark</th><th>Grade</th></tr></thead><tbody></tbody></table></div>' +
+        '<div class="d-row"><button class="d-btn" type="button" data-a="work">Work it out</button><button class="d-btn ghost" type="button" data-a="fill" disabled>Fill the transcript</button></div>' +
+        '<div class="d-out" hidden></div><div class="tx-wrap"></div></div></div><p class="demo-note">Sample student and a simplified grading scale, for the demo.</p>';
+      var tb = root.querySelector('tbody');
+      rows.forEach(function (r) { var tr = document.createElement('tr'); tr.innerHTML = '<td></td><td class="n"></td><td class="n"></td><td class="n">–</td><td class="n">–</td>'; tr.children[0].textContent = r[0]; tr.children[1].textContent = r[1]; tr.children[2].textContent = r[2]; tb.appendChild(tr); });
+      var out = root.querySelector('.d-out'), fill = root.querySelector('[data-a="fill"]'), gpa = 0;
+      root.querySelector('[data-a="work"]').addEventListener('click', function () {
+        var sum = 0;
+        Array.prototype.forEach.call(tb.rows, function (tr, i) {
+          setTimeout(function () {
+            var r = rows[i], hi = Math.max(r[1], r[2]), L = letter(hi);
+            tr.cells[r[1] >= r[2] ? 1 : 2].className = 'n hi'; tr.cells[3].textContent = hi; tr.cells[4].textContent = L + ' · ' + pts[L].toFixed(1);
+            tr.classList.remove('flash'); void tr.offsetWidth; tr.classList.add('flash');
+          }, i * 160);
+          var h = Math.max(rows[i][1], rows[i][2]); sum += pts[letter(h)];
+        });
+        gpa = Math.round(sum / rows.length * 10) / 10;
+        setTimeout(function () { out.hidden = false; out.innerHTML = 'Kept the higher mark for each subject. <b>Year GPA: ' + gpa.toFixed(1) + '</b>'; fill.disabled = false; }, rows.length * 160 + 100);
+      });
+      fill.addEventListener('click', function () {
+        var w = root.querySelector('.tx-wrap'), h = '<div class="paper tx"><h5>OFFICIAL TRANSCRIPT</h5><p class="meta">Sample School · Student: Sample Student</p><table><tr><th>Subject</th><th>Grade 10</th></tr>';
+        rows.forEach(function (r) { var m = Math.max(r[1], r[2]); h += '<tr><td>' + r[0] + '</td><td>' + letter(m) + '</td></tr>'; });
+        h += '<tr><th>Year GPA</th><th>' + gpa.toFixed(1) + '</th></tr></table></div><div class="d-row"><button class="d-btn" type="button" data-a="ok">Looks right, confirm</button></div>';
+        w.innerHTML = h; w.classList.add('d-row');
+        w.querySelector('[data-a="ok"]').addEventListener('click', function (e) { e.target.disabled = true; e.target.textContent = 'Confirmed · ready to download as Word'; });
+      });
+    },
+    inventoria: function (root) {
+      var items = [['Epson PowerLite 118 Projector', 'Admin Office', 'Good'], ['HP LaserJet Printer', 'Bursar Office', 'Good'], ['Dell OptiPlex Desktop', 'Admin Office', 'Needs repair'], ['Four-drawer Filing Cabinet', 'Bursar Office', 'Good']], view = 'All';
+      root.innerHTML = '<div class="demo"><div class="demo-bar"><i></i><i></i><i></i><b>Inventoria</b> · Inventory 2026</div><div class="demo-body">' +
+        '<div class="d-tabs"></div><div class="d-scroll"><table class="d-table"><thead><tr><th>#</th><th>Item</th><th>Location</th><th>Status</th><th></th></tr></thead><tbody></tbody></table></div>' +
+        '<div class="d-row"><label class="sr" for="invName">Item name</label><input class="d-in" id="invName" placeholder="Add an item, e.g. Wireless router"><label class="sr" for="invLoc">Location</label><select class="d-sel" id="invLoc"><option>Admin Office</option><option>Bursar Office</option></select><button class="d-btn" type="button" data-a="add">Add item</button></div></div></div>' +
+        '<p class="demo-note">Try adding or removing an item, then switch offices: the numbers always stay in order.</p>';
+      var tabs = root.querySelector('.d-tabs'), tb = root.querySelector('tbody'), nameIn = root.querySelector('#invName');
+      ['All', 'Admin Office', 'Bursar Office'].forEach(function (t) { var b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.addEventListener('click', function () { view = t; draw(); }); tabs.appendChild(b); });
+      function draw(flashLast) {
+        Array.prototype.forEach.call(tabs.children, function (b) { b.classList.toggle('on', b.textContent === view); });
+        tb.innerHTML = ''; var n = 0;
+        items.forEach(function (it, idx) {
+          if (view !== 'All' && it[1] !== view) return;
+          var tr = document.createElement('tr'); tr.innerHTML = '<td class="n"></td><td></td><td></td><td></td><td><button class="d-x" type="button" aria-label="Remove">×</button></td>';
+          tr.cells[0].textContent = ++n; tr.cells[1].textContent = it[0]; tr.cells[2].textContent = it[1]; tr.cells[3].textContent = it[2];
+          tr.querySelector('.d-x').addEventListener('click', function () { items.splice(idx, 1); draw(); });
+          if (flashLast && idx === items.length - 1) tr.classList.add('flash');
+          tb.appendChild(tr);
+        });
+        if (!n) { var tr = document.createElement('tr'); tr.innerHTML = '<td colspan="5">Nothing here yet.</td>'; tb.appendChild(tr); }
+      }
+      function add() { var v = nameIn.value.trim(); if (!v) { nameIn.focus(); return; } items.push([v, root.querySelector('#invLoc').value, 'Good']); nameIn.value = ''; draw(true); }
+      root.querySelector('[data-a="add"]').addEventListener('click', add);
+      nameIn.addEventListener('keydown', function (e) { if (e.key === 'Enter') add(); });
+      draw();
+    },
+    setwork: function (root) {
+      var qs = [['Solve 3x + 5 = 20.', 2], ['A rectangle is 8 cm by 5 cm. Find its area and perimeter.', 4]], csec = false;
+      root.innerHTML = '<div class="demo"><div class="demo-bar"><i></i><i></i><i></i><b>Setwork</b> · Mathematics test</div><div class="demo-body"><div class="d-grid2"><div>' +
+        '<div class="d-tabs"><button type="button" data-t="0" class="on">Simple</button><button type="button" data-t="1">CSEC-style</button></div>' +
+        '<label class="d-lbl" for="swQ">Question</label><input class="d-in" id="swQ" placeholder="Type a question">' +
+        '<label class="d-lbl" for="swM">Marks</label><select class="d-sel" id="swM"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select>' +
+        '<div class="d-row"><button class="d-btn" type="button" data-a="add">Add to paper</button></div></div><div class="paper-wrap"></div></div></div></div>' +
+        '<p class="demo-note">Add a question or switch the template: numbering, answer lines and the total update on their own.</p>';
+      var wrap = root.querySelector('.paper-wrap'), q = root.querySelector('#swQ');
+      function draw() {
+        var tot = 0, h = '<div class="paper">' + (csec ? '<div class="warn">DO NOT TURN THIS PAGE UNTIL YOU ARE TOLD TO DO SO</div>' : '') + '<h5>MATHEMATICS · TEST 1</h5><p class="meta">Time: 1 hour · Answer ALL questions</p><ol>';
+        qs.forEach(function (x) { tot += x[1]; h += '<li><span class="mk"></span><span class="qt"></span>' + (csec ? '<span class="lines">' + new Array(x[1] + 1).join('<i></i>') + '</span>' : '') + '</li>'; });
+        h += '</ol><p class="tot">Total: ' + tot + ' marks</p></div>';
+        wrap.innerHTML = h;
+        Array.prototype.forEach.call(wrap.querySelectorAll('li'), function (li, i) { li.querySelector('.qt').textContent = qs[i][0]; li.querySelector('.mk').textContent = '(' + qs[i][1] + (qs[i][1] === 1 ? ' mark)' : ' marks)'); });
+      }
+      root.querySelectorAll('[data-t]').forEach(function (b) { b.addEventListener('click', function () { csec = b.dataset.t === '1'; root.querySelectorAll('[data-t]').forEach(function (x) { x.classList.toggle('on', x === b); }); draw(); }); });
+      function add() { var v = q.value.trim(); if (!v) { q.focus(); return; } qs.push([v, +root.querySelector('#swM').value]); q.value = ''; draw(); }
+      root.querySelector('[data-a="add"]').addEventListener('click', add);
+      q.addEventListener('keydown', function (e) { if (e.key === 'Enter') add(); });
+      draw();
+    },
+    letterforge: function (root) {
+      root.innerHTML = '<div class="demo"><div class="demo-bar"><i></i><i></i><i></i><b>LetterForge</b> · Reference letter</div><div class="demo-body"><div class="d-grid2"><div>' +
+        '<label class="d-lbl" for="lfN">Student name</label><input class="d-in" id="lfN" data-f="name" value="Jordan Brown">' +
+        '<label class="d-lbl" for="lfD">Date</label><input class="d-in" id="lfD" data-f="date" value="16 December 2026">' +
+        '<label class="d-lbl" for="lfR">Addressed to</label><input class="d-in" id="lfR" data-f="to" value="The Admissions Officer">' +
+        '<label class="d-lbl" for="lfY">Years attended</label><input class="d-in" id="lfY" data-f="years" value="2019 to 2024"></div>' +
+        '<div class="paper"><p><span class="fld" data-v="date"></span></p><p><span class="fld" data-v="to"></span></p><p>Dear Sir or Madam,</p>' +
+        '<p>This is to certify that <span class="fld" data-v="name"></span> attended our school from <span class="fld" data-v="years"></span>, and was a punctual, respectful and dependable student.</p>' +
+        '<p>We recommend <span class="fld" data-v="name"></span> without reservation.</p><p>Yours faithfully,<br>The Principal</p></div></div></div></div>' +
+        '<p class="demo-note">Sample letter. Type in the boxes: only the highlighted fields change, and the rest of the letter stays exactly as designed.</p>';
+      function sync(f, pulse) {
+        var inp = root.querySelector('[data-f="' + f + '"]');
+        root.querySelectorAll('[data-v="' + f + '"]').forEach(function (s) { s.textContent = inp.value || '…'; if (pulse) { s.classList.remove('pulse'); void s.offsetWidth; s.classList.add('pulse'); } });
+      }
+      root.querySelectorAll('[data-f]').forEach(function (inp) { sync(inp.dataset.f); inp.addEventListener('input', function () { sync(inp.dataset.f, true); }); });
+    },
+    site: function (root) {
+      var steps = [['Write', 'src/site.html'], ['Build', 'build.py fingerprints the code'], ['Lock', 'security rules in vercel.json'], ['Ship', 'push to GitHub, Vercel deploys'], ['Serve', 'Cloudflare points the domain']];
+      root.innerHTML = '<div class="demo"><div class="demo-bar"><i></i><i></i><i></i><b>dimariowray.com</b> · how a change goes live</div><div class="demo-body"><div class="pipe"></div>' +
+        '<div class="d-row"><button class="d-btn" type="button" data-a="run">Run a deploy</button></div><div class="d-out" hidden></div></div></div>' +
+        '<p class="demo-note">The real process behind every update to this page.</p>';
+      var pipe = root.querySelector('.pipe');
+      steps.forEach(function (s) { var d = document.createElement('div'); d.innerHTML = '<b></b><span></span>'; d.firstChild.textContent = s[0]; d.lastChild.textContent = s[1]; pipe.appendChild(d); });
+      root.querySelector('[data-a="run"]').addEventListener('click', function (e) {
+        var btn = e.target, out = root.querySelector('.d-out'); btn.disabled = true; out.hidden = true;
+        Array.prototype.forEach.call(pipe.children, function (d) { d.classList.remove('lit'); });
+        Array.prototype.forEach.call(pipe.children, function (d, i) { setTimeout(function () { d.classList.add('lit'); }, i * 450); });
+        setTimeout(function () { out.hidden = false; out.innerHTML = 'Live in about a minute, with the security rules matched to <b>exactly this version</b> of the code.'; btn.disabled = false; }, steps.length * 450 + 200);
+      });
+    }
+  };
+
+  (function () {
+    var modal = document.getElementById('projModal'), panel = document.getElementById('pmPanel'), tabs = Array.prototype.slice.call(modal.querySelectorAll('[data-tab]'));
+    var cur = null, lastFocus = null;
+    function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+    function list(items, cls) { var ul = el('ul', 'pm-list' + (cls ? ' ' + cls : '')); items.forEach(function (t) { ul.appendChild(el('li', null, t)); }); return ul; }
+    function render(tab) {
+      var p = PROJECTS[cur]; panel.innerHTML = '';
+      tabs.forEach(function (t) { t.setAttribute('aria-selected', t.dataset.tab === tab ? 'true' : 'false'); });
+      if (tab === 'demo') { var box = el('div'); panel.appendChild(box); DEMOS[p.demo](box); }
+      if (tab === 'overview') {
+        panel.appendChild(el('h4', null, 'What it does'));
+        p.overview.forEach(function (t) { var q = el('p'); q.textContent = t; panel.appendChild(q); });
+        panel.appendChild(el('h4', null, 'Features')); panel.appendChild(list(p.features));
+      }
+      if (tab === 'build') {
+        panel.appendChild(el('h4', null, 'Stack and structure'));
+        var dl = el('dl', 'spec'); p.build.forEach(function (r) { var dt = el('dt'), dd = el('dd'); dt.textContent = r[0]; dd.textContent = r[1]; dl.appendChild(dt); dl.appendChild(dd); }); panel.appendChild(dl);
+      }
+      if (tab === 'security') { panel.appendChild(el('h4', null, 'How it is kept secure')); panel.appendChild(list(p.security, 'ok')); }
+      if (tab === 'next') {
+        panel.appendChild(el('h4', null, "Where it's at")); var s = el('p'); s.textContent = p.status; panel.appendChild(s);
+        panel.appendChild(el('h4', null, "What's next")); panel.appendChild(list(p.next));
+        panel.appendChild(el('h4', null, 'What I learned')); var l = el('p'); l.textContent = p.learned; panel.appendChild(l);
+        if (p.link) { var a = el('a', 'go'); a.href = p.link[1]; a.target = '_blank'; a.rel = 'noopener'; a.textContent = p.link[0]; var w = el('p'); w.appendChild(a); panel.appendChild(w); }
+      }
+      panel.style.animation = 'none'; void panel.offsetWidth; panel.style.animation = '';
+    }
+    function open(id) {
+      cur = id; var p = PROJECTS[id]; lastFocus = document.activeElement;
+      document.getElementById('pmNum').textContent = p.num;
+      var b = document.getElementById('pmBadge'); b.className = 'badge' + (p.live ? ' live' : ''); b.innerHTML = p.live ? '<i></i>' : ''; b.appendChild(document.createTextNode(p.badge));
+      document.getElementById('pmTitle').textContent = p.title;
+      document.getElementById('pmSum').textContent = p.sum;
+      render('demo');
+      modal.querySelector('.pm-tabs').scrollLeft = 0;
+      modal.classList.add('open'); modal.setAttribute('aria-hidden', 'false'); document.documentElement.classList.add('locked');
+      modal.querySelector('.modal-card').scrollTop = 0;
+      setTimeout(function () { tabs[0].focus({ preventScroll: true }); }, 60);
+    }
+    function close() {
+      modal.classList.remove('open'); modal.setAttribute('aria-hidden', 'true'); document.documentElement.classList.remove('locked');
+      if (lastFocus) lastFocus.focus({ preventScroll: true });
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { render(t.dataset.tab); t.scrollIntoView({ block: 'nearest', inline: 'nearest' }); });
+      t.addEventListener('keydown', function (e) {
+        var k = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!k) return;
+        var n = tabs[(i + k + tabs.length) % tabs.length]; n.focus(); render(n.dataset.tab);
+      });
+    });
+    document.querySelectorAll('.proj-track .tile').forEach(function (tile) {
+      tile.addEventListener('click', function (e) { if (e.target.closest('a')) return; open(tile.dataset.proj); });
+    });
+    modal.querySelector('[data-pm-close]').addEventListener('click', close);
+    modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
+    addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.classList.contains('open')) close(); });
   })();
 
   // phone menu
