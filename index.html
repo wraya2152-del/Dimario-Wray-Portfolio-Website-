@@ -315,6 +315,7 @@ html.locked, html.locked body { overflow: hidden; }
 .qcheck { width: 64px; height: 64px; margin: 0 auto 14px; border-radius: 50%; display: grid; place-items: center; color: #1a1300; background: linear-gradient(135deg, #ffe14d, #ff8a00); box-shadow: 0 0 30px rgba(255,196,0,.7); animation: pop .5s cubic-bezier(.2,.9,.3,1.4); }
 .qcheck svg { width: 28px; height: 28px; }
 .qsub { color: var(--soft); margin-top: 6px; }
+.qagain { margin-top: 22px; min-height: 46px; padding: 12px 22px; font-size: .8rem; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .qform.js .qstep { display: none; }
 .qform.js .qstep.cur { display: block; animation: stepIn .4s cubic-bezier(.2,.8,.2,1); }
@@ -555,6 +556,7 @@ html.locked, html.locked body { overflow: hidden; }
         <div class="qcheck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5 10 17 19 7.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
         <p class="qq">Done. It's in my inbox.</p>
         <p class="qsub">I'll reply at that email.</p>
+        <button class="btn btn-ghost qagain" type="button" id="qAgain">Send another message</button>
       </div>
       <div class="qfoot">
         <button type="button" class="qback" id="qBack" hidden>← Back</button>
@@ -724,6 +726,7 @@ html.locked, html.locked body { overflow: hidden; }
   var modal = document.getElementById('joinModal'), lastFocus = null;
   function openModal() {
     lastFocus = document.activeElement;
+    if (typeof sent !== 'undefined' && sent) freshForm(false);
     modal.classList.add('open'); modal.setAttribute('aria-hidden', 'false');
     document.documentElement.classList.add('locked');
     warm();
@@ -765,6 +768,14 @@ html.locked, html.locked body { overflow: hidden; }
     });
   });
   back.addEventListener('click', function () { if (cur > 0) show(cur - 1, true); });
+  // after a message is sent: start over from step 1
+  var sent = false;
+  function freshForm(focus) {
+    sent = false; form.reset();
+    done.hidden = true; form.querySelector('.qdots').hidden = false; status.textContent = '';
+    show(0, focus);
+  }
+  document.getElementById('qAgain').addEventListener('click', function () { freshForm(true); });
   document.getElementById('qNext').addEventListener('click', function () { show(2, true); });
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();
@@ -785,7 +796,7 @@ html.locked, html.locked body { overflow: hidden; }
       .then(function () {
         steps.forEach(function (st) { st.classList.remove('cur'); });
         form.querySelector('.qdots').hidden = true; back.hidden = true; status.textContent = '';
-        done.hidden = false; done.focus({ preventScroll: true });
+        done.hidden = false; done.focus({ preventScroll: true }); sent = true;
         form.reset();
       })
       .catch(function () { status.textContent = "That didn't go through. Please email dimariowray.dev@gmail.com directly."; })
