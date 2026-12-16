@@ -278,6 +278,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* ---------- contact modal: one question at a time ---------- */
 .join-modal { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 20px; background: rgba(4,4,3,.82); opacity: 0; pointer-events: none; transition: opacity .3s; }
+ /* while a pop-up is open the page behind stays put, and the pop-up's own
+   scrolling never spills over into the page */
+html.locked, html.locked body { overflow: hidden; }
+.join-modal { overscroll-behavior: contain; touch-action: none; }
+.modal-card { overscroll-behavior: contain; touch-action: pan-y; }
 .join-modal.open { opacity: 1; pointer-events: auto; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 .modal-card { width: min(560px, 100%); max-height: calc(100svh - 40px); overflow: auto; padding: clamp(22px, 4vw, 32px); position: relative; transform: translateY(14px) scale(.98); transition: transform .35s cubic-bezier(.2,.8,.2,1); background: linear-gradient(160deg, rgba(30,26,10,.95), rgba(10,9,5,.95)); }
 .join-modal.open .modal-card { transform: none; }
@@ -720,13 +725,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
   function openModal() {
     lastFocus = document.activeElement;
     modal.classList.add('open'); modal.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
+    document.documentElement.classList.add('locked');
     warm();
     setTimeout(function () { var f = modal.querySelector('.qstep.cur input'); if (f) f.focus({ preventScroll: true }); }, 60);
   }
   function closeModal() {
     modal.classList.remove('open'); modal.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
+    document.documentElement.classList.remove('locked');
     if (lastFocus) lastFocus.focus({ preventScroll: true });
   }
   document.querySelectorAll('[data-open]').forEach(function (b) { b.addEventListener('click', openModal); });
