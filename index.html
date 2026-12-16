@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dimario Wray</title>
-<meta name="description" content="Dimario Wray builds custom tools that remove friction from offices, turning hours of manual admin work into minutes.">
+<meta name="description" content="Dimario Wray's portfolio and build journal: software projects documented in detail, and the journey from admin work to software engineering.">
 <meta name="theme-color" content="#060608">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Ctext%20y='.9em'%20font-size='90'%3E%F0%9F%91%A8%F0%9F%8F%BD%E2%80%8D%F0%9F%92%BB%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -120,7 +120,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .hero { position: relative; min-height: calc(100svh - 60px); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding-block: 30px 90px; }
 .logo3d { width: clamp(190px, 30vw, 300px); aspect-ratio: 1; perspective: 1200px; position: relative; margin: 0 auto 6px; animation: pop .9s cubic-bezier(.2,.8,.2,1) both; }
 .logo-wrap { position: relative; isolation: isolate; }
-.spin { position: absolute; inset: 0; transform-style: preserve-3d; animation: logoSpin 9s cubic-bezier(.65,0,.35,1) infinite; will-change: transform; }
+.spin { position: absolute; inset: 0; transform-style: preserve-3d; animation: logoSpin 9s cubic-bezier(.65,0,.35,1) -2.2s infinite; will-change: transform; }
 .spin svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .spin .layer { transform: translateZ(var(--z)); opacity: .35; }
 .spin .layer.l1 { --z: -8px; }
@@ -171,8 +171,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @media (max-width: 860px) { .about { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------- projects ---------- */
-.proj-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-.tile { --mx: 50%; --my: 50%; padding: 26px; position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 12px; min-height: 250px; transition: transform .35s cubic-bezier(.2,.8,.2,1), border-color .3s; }
+.proj-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
+.tile { --mx: 50%; --my: 50%; padding: 26px; position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 12px; min-height: 0; transition: transform .35s cubic-bezier(.2,.8,.2,1), border-color .3s; }
 .tile::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(420px circle at var(--mx) var(--my), rgba(255,225,77,.16), transparent 45%); opacity: 0; transition: opacity .3s; }
 .tile:hover { transform: translateY(-4px); border-color: rgba(255,225,77,.6); }
 .tile:hover::after { opacity: 1; }
@@ -181,11 +181,38 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .badge { font-family: var(--display); font-size: .62rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; padding: 7px 11px; border-radius: 999px; background: rgba(255,196,0,.12); color: #fff2c2; box-shadow: inset 0 0 0 1px var(--glass-b); white-space: nowrap; display: inline-flex; align-items: center; gap: 7px; }
 .badge.live { color: #fff; background: rgba(255,196,0,.3); }
 .badge.live i { width: 7px; height: 7px; border-radius: 50%; background: #fff07a; box-shadow: 0 0 10px #ffe14d; animation: pulse 1.6s ease-in-out infinite; }
-.tile h3 { font-family: var(--display); font-weight: 700; font-size: clamp(1.25rem, 2.2vw, 1.5rem); letter-spacing: .04em; margin-top: auto; }
+.tile h3 { font-family: var(--display); font-weight: 700; font-size: clamp(1.25rem, 2.2vw, 1.5rem); letter-spacing: .04em; margin-top: 6px; }
 .tile p { color: var(--soft); font-size: .96rem; }
 .tile a.go { align-self: flex-start; font-family: var(--display); font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--blue-2); text-decoration: none; padding: 10px 0 2px; border-bottom: 1px solid rgba(255,225,77,.4); transition: color .2s, border-color .2s; }
 .tile a.go:hover { color: #fff; border-color: #fff; }
 @media (max-width: 760px) { .proj-grid { grid-template-columns: minmax(0, 1fr); } .tile { min-height: 0; } }
+.tile.wide { grid-column: 1 / -1; }
+.stack { display: flex; flex-wrap: wrap; gap: 6px; }
+.stack span { font-size: .76rem; font-weight: 600; padding: 4px 9px; border-radius: 999px; background: rgba(255,196,0,.08); box-shadow: inset 0 0 0 1px rgba(255,196,0,.22); color: #fff2c2; }
+.notes { margin-top: 4px; border-top: 1px solid rgba(255,196,0,.15); padding-top: 10px; position: relative; z-index: 1; }
+.notes summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; font-family: var(--display); font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--blue-2); padding: 6px 0; }
+.notes summary::-webkit-details-marker { display: none; }
+.notes summary svg { width: 14px; height: 14px; transition: transform .3s; }
+.notes[open] summary svg { transform: rotate(180deg); }
+.notes summary:focus-visible { outline: 2px solid var(--blue-2); outline-offset: 3px; border-radius: 6px; }
+.notes dl { margin: 10px 0 0; display: grid; gap: 12px; }
+.notes[open] dl { animation: rise .4s cubic-bezier(.2,.8,.2,1); }
+.notes dt { font-family: var(--display); font-size: .64rem; letter-spacing: .16em; text-transform: uppercase; color: var(--cyan); margin-bottom: 3px; }
+.notes dd { margin: 0; color: var(--soft); font-size: .93rem; }
+.tile .links { display: flex; flex-wrap: wrap; gap: 6px 18px; position: relative; z-index: 1; }
+/* journal */
+.log { list-style: none; margin: 0 auto; padding: 0 0 0 30px; max-width: 860px; position: relative; display: grid; gap: 16px; }
+.log::before { content: ""; position: absolute; left: 9px; top: 10px; bottom: 10px; width: 2px; background: linear-gradient(180deg, rgba(255,225,77,.7), rgba(255,196,0,.15)); }
+.log li { position: relative; padding: 18px 20px; }
+.log li::before { content: ""; position: absolute; left: -27px; top: 24px; width: 14px; height: 14px; border-radius: 50%; background: #161206; box-shadow: inset 0 0 0 2px var(--blue), 0 0 14px rgba(255,196,0,.7); }
+.log li.next::before { background: linear-gradient(135deg, #ffe14d, #ff8a00); }
+.log time, .log .when { display: block; font-family: var(--display); font-size: .66rem; letter-spacing: .16em; text-transform: uppercase; color: var(--cyan); margin-bottom: 4px; }
+.log h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 4px; }
+.log p { color: var(--soft); font-size: .94rem; }
+.log-note { text-align: center; color: var(--dim); font-size: .88rem; margin-top: 18px; }
+.qarea { width: 100%; min-height: 120px; resize: vertical; font: 500 16px/1.5 var(--body); color: var(--text); padding: 14px 16px; border-radius: 12px; border: 0; background: rgba(10,9,6,.7); box-shadow: inset 0 0 0 1px rgba(255,196,0,.3); margin-bottom: 14px; }
+.qarea:focus { outline: none; box-shadow: inset 0 0 0 1px var(--blue-2), 0 0 0 3px rgba(255,196,0,.25); }
+.qarea::placeholder { color: var(--dim); }
 
 /* ---------- path ---------- */
 .cards-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; position: relative; }
@@ -301,7 +328,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 <header class="nav">
   <a class="brand" href="#top">DIMARIO <b>WRAY</b></a>
-  <nav class="nav-links" aria-label="Sections"><a href="#skills">Skills</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#path">Path</a><a href="#faq">Questions</a></nav>
+  <nav class="nav-links" aria-label="Sections"><a href="#about">About</a><a href="#projects">Projects</a><a href="#journal">Journal</a><a href="#skills">Skills</a><a href="#faq">Questions</a></nav>
   <div class="nav-right"><a class="nav-gh" href="https://github.com/wraya2152-del" target="_blank" rel="noopener" aria-label="GitHub"><svg><use href="#ghIcon"/></svg></a><button class="nav-cta" type="button" data-open>Contact</button></div>
 </header>
 
@@ -314,30 +341,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
         <svg class="front" viewBox="0 0 200 200"><use href="#dwLogo"/></svg>
       </div>
     </div></div>
-    <h1 class="h1-big"><span>Hours lost to</span> <span>manual office work?</span> <span class="glow-text">I build the fix.</span></h1>
-    <p class="tagline">I'm Dimario Wray. I build custom tools that turn <b>hours of admin work into minutes</b>, from St. Ann, Jamaica.</p>
+    <h1 class="h1-big"><span>Building software</span> <span>in public.</span> <span class="glow-text">Every project, documented.</span></h1>
+    <p class="tagline">I'm Dimario Wray, a <b>future software engineer</b> from St. Ann, Jamaica. This is my build journal: every project, how it was made, and what I learned on the way.</p>
     <div class="hero-cta">
-      <button class="btn" type="button" data-open>Tell me what slows you down</button>
-      <a class="btn btn-ghost" href="#projects">See the tools</a>
+      <a class="btn" href="#projects">Explore the projects</a>
+      <a class="btn btn-ghost" href="#journal">Read the journal</a>
     </div>
-    <a class="hero-scroll" href="#skills" aria-label="Scroll to skills"><svg><use href="#chev"/></svg></a>
-  </section>
-
-
-  <section class="section container" id="skills">
-    <div class="section-head reveal">
-      <span class="kicker"><i class="dot"></i>Admin meets code</span>
-      <h2 class="h2">Two worlds, <span class="glow-text">one toolkit</span></h2><i class="wire" aria-hidden="true"></i>
-      <p class="sub">I know how an office actually runs, and I can build the software that makes it run smoother.</p>
-    </div>
-    <div class="aw-grid">
-      <article class="aw-card glass reveal"><div class="aw-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></div><h3>Office Administration</h3><p>Front desk, correspondence, reconciliation and the day-to-day running of an office.</p></article>
-      <article class="aw-card glass reveal"><div class="aw-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></div><h3>Document Management</h3><p>Templates, letters and filing that people can actually find again.</p></article>
-      <article class="aw-card glass reveal"><div class="aw-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M4 9h16M9 9v11"/></svg></div><h3>Records &amp; Transcripts</h3><p>Confidential records and data entry, handled carefully and accurately.</p></article>
-      <article class="aw-card glass reveal"><div class="aw-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 6H15a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h6.5"/></svg></div><h3>Workflow Design</h3><p>Finding the step that wastes everyone's time, then removing it.</p></article>
-      <article class="aw-card glass reveal"><div class="aw-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg></div><h3>Build With</h3><p>What actually ships the tools.</p><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Python</span></div></article>
-      <article class="aw-card glass reveal"><div class="aw-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></div><h3>Platforms</h3><p>Where the work lives and runs.</p><div class="tags"><span>GitHub</span><span>Vercel</span><span>Notion</span><span>Google Workspace</span><span>Sheets &amp; Excel</span></div></article>
-    </div>
+    <a class="hero-scroll" href="#about" aria-label="Scroll to about"><svg><use href="#chev"/></svg></a>
   </section>
 
   <section class="section container narrow" id="about">
@@ -352,31 +362,67 @@ button { font: inherit; color: inherit; cursor: pointer; }
         <p class="aka">AKA MARIO</p>
         <ul class="facts">
           <li><span>Based in</span><b>St. Ann, Jamaica</b></li>
-          <li><span>Building</span><b>Transcripta</b></li>
+          <li><span>Building now</span><b>Transcripta</b></li>
           <li><span>Studying</span><b>BSc IT, UCC</b></li>
           <li><span>Heading for</span><b>Cloud &amp; security</b></li>
           <li><span>GitHub</span><b><a href="https://github.com/wraya2152-del" target="_blank" rel="noopener">@wraya2152-del</a></b></li>
         </ul>
       </aside>
       <div class="bio glass reveal">
-        <p class="f-lead">I find the friction in how institutions work, and I build the tool that removes it.</p>
-        <p>I came up through the admin side: a HEART/NSTA traineeship covering front-desk reception, voucher and receipt reconciliation, inventory, data entry, correspondence and confidential records. Doing that work every day showed me how much of it could be faster.</p>
-        <p>So I started building. <b>Setwork</b> formats exam papers for teachers, <b>Inventoria</b> replaces inventory spreadsheets, <b>LetterForge</b> reuses letter templates, and <b>Transcripta</b>, the tool I'm building now, turns a school's own records into finished transcripts.</p>
-        <p>I'm studying for a BSc in Information Technology at the University of the Commonwealth Caribbean, and working toward software engineering with a lean toward cloud and security.</p>
+        <p class="f-lead">I'm learning to build software by building real tools, and writing down everything along the way.</p>
+        <p>I came up through the admin side: a HEART/NSTA traineeship covering front-desk reception, voucher and receipt reconciliation, inventory, data entry, correspondence and confidential records. Doing that work every day showed me how much of it software could make faster.</p>
+        <p>So I started building. I work like an architect: I pick a real problem, decide what the tool should do and how it should feel, then build it step by step, learning to read and change every part of the code.</p>
+        <p>I'm studying for a BSc in Information Technology at the University of the Commonwealth Caribbean and working toward software engineering, leaning toward cloud and security. This site is the record of that journey.</p>
       </div>
     </div>
   </section>
 
   <section class="section container" id="projects">
     <div class="section-head reveal">
-      <span class="kicker"><i class="dot"></i>Proof of work</span>
-      <h2 class="h2">Tools made for <span class="glow-text">real offices</span></h2><i class="wire" aria-hidden="true"></i>
+      <span class="kicker"><i class="dot"></i>Projects</span>
+      <h2 class="h2">What I'm <span class="glow-text">building</span></h2><i class="wire" aria-hidden="true"></i>
+      <p class="sub">Each project comes with its build notes: why it exists, how it works, where it's at and what I learned.</p>
     </div>
     <div class="proj-grid">
-      <article class="tile glass reveal live-edge"><span class="edge" aria-hidden="true"></span><div class="row"><span class="num glow-text">01</span><span class="badge live"><i></i>Live · one school</span></div><h3>Transcripta</h3><p>Reads a school's own Cumulative Record and CXC broadsheets, converts CSEC and CAPE results to pass codes, and fills the school's real Word template. It shows everything it read and changes nothing until a person confirms it.</p><a class="go" href="https://transcriptaforschools.com" target="_blank" rel="noopener">View project ↗</a></article>
-      <article class="tile glass reveal live-edge"><span class="edge" aria-hidden="true"></span><div class="row"><span class="num glow-text">02</span><span class="badge">Founder · not public yet</span></div><h3>Setwork</h3><p>A browser-based exam-paper formatting tool that lets teachers produce clean, properly laid-out papers without fighting a word processor.</p></article>
-      <article class="tile glass reveal live-edge"><span class="edge" aria-hidden="true"></span><div class="row"><span class="num glow-text">03</span><span class="badge">In development</span></div><h3>Inventoria</h3><p>Web-based inventory management built to replace the spreadsheets admin departments use to track what they own.</p></article>
-      <article class="tile glass reveal live-edge"><span class="edge" aria-hidden="true"></span><div class="row"><span class="num glow-text">04</span><span class="badge">In the toolkit</span></div><h3>LetterForge</h3><p>Upload a letter template once, tag the variable fields, then fill and reuse it for references and status letters.</p></article>
+      <article class="tile glass reveal live-edge"><span class="edge" aria-hidden="true"></span><div class="row"><span class="num glow-text">01</span><span class="badge live"><i></i>Live · one school</span></div><h3>Transcripta</h3><p>Turns a student's grades into a finished transcript: it works out yearly GPAs and CSEC/CAPE pass codes, then fills the school's own Word template, changing nothing until a person confirms it.</p><div class="stack"><span>JavaScript</span><span>Supabase</span><span>docx</span><span>Vercel</span></div><details class="notes"><summary>Build notes <svg aria-hidden="true"><use href="#chev"/></svg></summary><dl><dt>Why I built it</dt><dd>Making transcripts by hand meant pulling grades from physical files and report cards, then comparing Christmas and Summer marks for every subject and year.</dd><dt>How it works</dt><dd>Each school signs in to its own space, with its data kept separate. A school uploads its real Word template once. The preview shows the actual filled document, and the same file is what downloads.</dd><dt>Where it's at</dt><dd>Live at one school, with its own site. A second school's template has been tested end to end.</dd><dt>What I learned</dt><dd>Real data beats theory. A GPA bug only showed itself on a real exported transcript, and checking the maths by hand found the true cause.</dd></dl></details><div class="links"><a class="go" href="https://transcriptaforschools.com" target="_blank" rel="noopener">Visit the site ↗</a></div></article>
+      <article class="tile glass reveal live-edge"><span class="edge" aria-hidden="true"></span><div class="row"><span class="num glow-text">02</span><span class="badge live"><i></i>Deployed</span></div><h3>Inventoria</h3><p>Inventory management that replaces the spreadsheets admin departments use to track what they own, with one master list and automatic numbering.</p><div class="stack"><span>React</span><span>Vite</span><span>Tailwind CSS</span><span>Vercel</span></div><details class="notes"><summary>Build notes <svg aria-hidden="true"><use href="#chev"/></svg></summary><dl><dt>Why I built it</dt><dd>In a spreadsheet, every added or moved item meant renumbering rows and rebuilding tables by hand.</dd><dt>How it works</dt><dd>Every item lives in one master list, and each office or location is just a filtered view of it. Line numbers are worked out live, items and locations drag to reorder, and any row can be edited or deleted after the fact.</dd><dt>Where it's at</dt><dd>Deployed on Vercel. It runs fully in the browser, with no server.</dd><dt>What's next</dt><dd>An item catalog that fills in details automatically, a yearly history mode, and export to spreadsheet and Word.</dd></dl></details></article>
+      <article class="tile glass reveal live-edge"><span class="edge" aria-hidden="true"></span><div class="row"><span class="num glow-text">03</span><span class="badge">V1 built · paused</span></div><h3>Setwork</h3><p>Exam and test paper formatting for teachers: type the questions in, and get a clean, properly laid-out paper out, in PDF or Word.</p><div class="stack"><span>React</span><span>Vite</span><span>Tailwind CSS</span></div><details class="notes"><summary>Build notes <svg aria-hidden="true"><use href="#chev"/></svg></summary><dl><dt>Why I built it</dt><dd>Talking to teachers showed they overwrite old papers instead of starting fresh, because formatting a new one by hand is painful.</dd><dt>How it works</dt><dd>A form for sections, questions and lettered parts, with mark totals added up automatically and a live preview. A CSEC-style template adds a proper cover page, numbered instructions and answer lines sized to the marks.</dd><dt>Where it's at</dt><dd>Version 1 is built. It's paused while Transcripta has my focus.</dd><dt>What's next</dt><dd>More templates, since every school uses its own formats.</dd></dl></details></article>
+      <article class="tile glass reveal live-edge"><span class="edge" aria-hidden="true"></span><div class="row"><span class="num glow-text">04</span><span class="badge">In progress</span></div><h3>LetterForge</h3><p>Reusable letter templates: upload a Word letter once, mark the parts that change, then fill it and export it with the formatting untouched.</p><div class="stack"><span>React</span><span>Vite</span><span>Tailwind CSS</span></div><details class="notes"><summary>Build notes <svg aria-hidden="true"><use href="#chev"/></svg></summary><dl><dt>Why I'm building it</dt><dd>The same reference, embassy and status letters were being retyped for every student.</dd><dt>How it works</dt><dd>The tool guesses which text is likely to change (names, dates, addresses), and I confirm it. An address book keeps recurring recipients one click away, and everything stays in the browser.</dd><dt>Where it's at</dt><dd>In progress.</dd></dl></details></article>
+      <article class="tile glass reveal live-edge wide"><span class="edge" aria-hidden="true"></span><div class="row"><span class="num glow-text">05</span><span class="badge live"><i></i>You're on it</span></div><h3>dimariowray.com</h3><p>This site: the home of the journal. One hand-written web page, no framework, with strict security settings and the electric backdrop drawn live.</p><div class="stack"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Vercel</span><span>Cloudflare</span></div><details class="notes"><summary>Build notes <svg aria-hidden="true"><use href="#chev"/></svg></summary><dl><dt>Why I built it</dt><dd>A place to show the work and keep a record of how it gets made.</dd><dt>The journey so far</dt><dd>It has been an infinite-zoom trip from the Milky Way down to Jamaica, a workbench, an engine room, an ink sketchbook with a growing tree, and now this electric build journal.</dd><dt>What I learned</dt><dd>Restarting is part of designing. Each version made it clearer what the site should be: a record of the work, not a sales pitch.</dd></dl></details><div class="links"><a class="go" href="https://github.com/wraya2152-del/Dimario-Wray-Portfolio-Website-" target="_blank" rel="noopener">See the code ↗</a></div></article>
+    </div>
+  </section>
+
+  <section class="section container narrow" id="journal">
+    <div class="section-head reveal">
+      <span class="kicker"><i class="dot"></i>Journal</span>
+      <h2 class="h2">The <span class="glow-text">journey</span> so far</h2><i class="wire" aria-hidden="true"></i>
+      <p class="sub">A running log of milestones, newest first.</p>
+    </div>
+    <ol class="log">
+      <li class="glass reveal next"><span class="when">Next</span><h3>Software engineer</h3><p>Keep building, keep documenting, and grow toward cloud and security.</p></li>
+      <li class="glass reveal"><span class="when">Dec 2026</span><h3>Rebuilt this site as a build journal</h3><p>From a business pitch to a portfolio that records every project and how it was made.</p></li>
+      <li class="glass reveal"><span class="when">Dec 2026</span><h3>Completed the admin traineeship</h3><p>Finished the HEART/NSTA traineeship and sat the NVQ-J Business Administration Level 2 exams; certificate pending.</p></li>
+      <li class="glass reveal"><span class="when">2026</span><h3>Transcripta went live</h3><p>Its own site and app went up, it's in use at one school, and a second school's template was tested end to end.</p></li>
+      <li class="glass reveal"><span class="when">2026</span><h3>Inventoria deployed</h3><p>The inventory tool went from running on my laptop to a live link on Vercel.</p></li>
+      <li class="glass reveal"><span class="when">Sept 2026</span><h3>Started a BSc in Information Technology</h3><p>University of the Commonwealth Caribbean, studied asynchronously.</p></li>
+      <li class="glass reveal"><span class="when">2026</span><h3>Setwork version 1</h3><p>The first tool I built: an exam-paper formatter for teachers, with a CSEC-style template and PDF and Word export.</p></li>
+      <li class="glass reveal"><span class="when">Dec 2025</span><h3>Started the HEART/NSTA traineeship</h3><p>Front desk, reconciliation, inventory, records and correspondence: where the problems I build for came from.</p></li>
+    </ol>
+  </section>
+
+  <section class="section container" id="skills">
+    <div class="section-head reveal">
+      <span class="kicker"><i class="dot"></i>Toolkit</span>
+      <h2 class="h2">Two worlds, <span class="glow-text">one toolkit</span></h2><i class="wire" aria-hidden="true"></i>
+      <p class="sub">I came up through office admin, and I'm learning to build the software that runs it.</p>
+    </div>
+    <div class="aw-grid">
+      <article class="aw-card glass reveal"><div class="aw-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></div><h3>Office Administration</h3><p>Front desk, correspondence, reconciliation and the day-to-day running of an office.</p></article>
+      <article class="aw-card glass reveal"><div class="aw-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></div><h3>Document Management</h3><p>Templates, letters and filing that people can actually find again.</p></article>
+      <article class="aw-card glass reveal"><div class="aw-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M4 9h16M9 9v11"/></svg></div><h3>Records &amp; Transcripts</h3><p>Confidential records and data entry, handled carefully and accurately.</p></article>
+      <article class="aw-card glass reveal"><div class="aw-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 6H15a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h6.5"/></svg></div><h3>Workflow Design</h3><p>Finding the step that wastes everyone's time, then removing it.</p></article>
+      <article class="aw-card glass reveal"><div class="aw-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg></div><h3>Build With</h3><p>What the projects are made of.</p><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Python</span><span>React</span><span>Vite</span><span>Tailwind CSS</span></div></article>
+      <article class="aw-card glass reveal"><div class="aw-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></div><h3>Platforms</h3><p>Where the work lives and runs.</p><div class="tags"><span>GitHub</span><span>Vercel</span><span>Supabase</span><span>Cloudflare</span><span>Notion</span><span>Google Workspace</span><span>Sheets &amp; Excel</span></div></article>
     </div>
   </section>
 
@@ -387,23 +433,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
         <span class="kicker"><i class="dot"></i>Code</span>
         <h3>Follow the builds on GitHub</h3>
         <p class="handle">@wraya2152-del</p>
-        <p class="d">Repos, experiments and the code behind these tools will live here.</p>
+        <p class="d">The code behind these projects, this site included, and new experiments as they go up.</p>
         <div class="gh-cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       </div>
       <a class="btn" href="https://github.com/wraya2152-del" target="_blank" rel="noopener">Open GitHub ↗</a>
-    </div>
-  </section>
-
-  <section class="section container" id="path">
-    <div class="section-head reveal">
-      <span class="kicker"><i class="dot"></i>The path</span>
-      <h2 class="h2">From the classroom <span class="glow-text">to the console</span></h2><i class="wire" aria-hidden="true"></i>
-    </div>
-    <div class="cards-4">
-      <div class="card glass reveal"><div class="icon">01</div><small>Dec 2025 – Dec 2026</small><h3>Admin traineeship</h3><p>HEART/NSTA traineeship: front desk, reconciliation, inventory, records and correspondence. Completed.</p></div>
-      <div class="card glass reveal"><div class="icon">02</div><small>Dec 2026</small><h3>NVQ-J Business Administration</h3><p>Level 2 exams sat; certificate pending.</p></div>
-      <div class="card glass reveal"><div class="icon">03</div><small>Since Sept 2026</small><h3>BSc Information Technology</h3><p>University of the Commonwealth Caribbean, studied asynchronously.</p></div>
-      <div class="card glass reveal next"><div class="icon">→</div><small>Where this is going</small><h3>Software Engineer</h3><p>Leaning toward cloud and security, with the tools above as proof of work.</p></div>
     </div>
   </section>
 
@@ -413,19 +446,20 @@ button { font: inherit; color: inherit; cursor: pointer; }
       <h2 class="h2">Questions</h2><i class="wire" aria-hidden="true"></i>
     </div>
     <div class="faq">
-      <details class="glass reveal"><summary>What kind of tools do you build?<svg aria-hidden="true"><use href="#chev"/></svg></summary><p class="ans">Custom web tools for administrative teams: things that automate a repetitive task, replace a messy spreadsheet, or turn records and templates into finished documents in a few clicks.</p></details>
-      <details class="glass reveal"><summary>Who are they for?<svg aria-hidden="true"><use href="#chev"/></svg></summary><p class="ans">Offices and admin departments, especially schools, where the same manual work happens every week and nobody has time to fix it.</p></details>
-      <details class="glass reveal"><summary>How do we get started?<svg aria-hidden="true"><use href="#chev"/></svg></summary><p class="ans">Tell me what slows your office down. It's three quick questions, and I'll reply by email to talk through what a tool for it could look like.</p></details>
-      <details class="glass reveal"><summary>Where are you based?<svg aria-hidden="true"><use href="#chev"/></svg></summary><p class="ans">St. Ann, Jamaica. The tools run in the browser, so I can build for teams anywhere.</p></details>
+      <details class="glass reveal"><summary>What is this site?<svg aria-hidden="true"><use href="#chev"/></svg></summary><p class="ans">My portfolio and build journal: the software I'm building, documented in detail, and a log of the journey from admin work toward software engineering.</p></details>
+      <details class="glass reveal"><summary>What are you building right now?<svg aria-hidden="true"><use href="#chev"/></svg></summary><p class="ans">Transcripta, a tool that turns a student's grades into a finished school transcript. It's live at one school.</p></details>
+      <details class="glass reveal"><summary>How do you build your projects?<svg aria-hidden="true"><use href="#chev"/></svg></summary><p class="ans">Each one starts from a real problem I've seen in office work. I decide what the tool should do, build it step by step in plain web code or React, put it online early, and keep improving it from real use.</p></details>
+      <details class="glass reveal"><summary>Can I see the code?<svg aria-hidden="true"><use href="#chev"/></svg></summary><p class="ans">Yes. The code lives on GitHub, and this site's own code is there too.</p></details>
+      <details class="glass reveal"><summary>Where are you based?<svg aria-hidden="true"><use href="#chev"/></svg></summary><p class="ans">St. Ann, Jamaica.</p></details>
     </div>
   </section>
 
   <section class="section container narrow" id="contact">
     <div class="final glass reveal live-edge"><span class="edge" aria-hidden="true"></span>
       <span class="kicker"><i class="dot"></i>Contact</span>
-      <h2 class="h2">Got a friction <span class="glow-text">worth fixing?</span></h2>
-      <p class="sub">Tell me what slows your office down, and I'll build the tool that removes it.</p>
-      <button class="btn" type="button" data-open>Tell me what slows you down</button>
+      <h2 class="h2">Want to <span class="glow-text">say hi?</span></h2>
+      <p class="sub">A question about a project, an opportunity, or just following along? Send me a message.</p>
+      <button class="btn" type="button" data-open>Send a message</button>
       <p class="direct">Or email directly: <a href="mailto:dimariowray.dev@gmail.com">dimariowray.dev@gmail.com</a> <button class="copybtn" type="button" id="copyEmail">Copy</button></p>
     </div>
   </section>
@@ -434,7 +468,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 <footer class="footer container">
   <svg class="fm" viewBox="0 0 200 200" aria-hidden="true"><use href="#dwLogo"/></svg>
   <p class="big glow-text" aria-hidden="true">AKA MARIO</p>
-  <nav aria-label="Footer"><a href="#skills">Skills</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#path">Path</a><a href="#faq">Questions</a></nav>
+  <nav aria-label="Footer"><a href="#about">About</a><a href="#projects">Projects</a><a href="#journal">Journal</a><a href="#skills">Skills</a><a href="#faq">Questions</a></nav>
   <a class="fgh" href="https://github.com/wraya2152-del" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#ghIcon"/></svg>GitHub</a>
   <p>© 2026 Dimario Wray · Built in Jamaica</p>
 </footer>
@@ -443,30 +477,28 @@ button { font: inherit; color: inherit; cursor: pointer; }
   <div class="modal-card glass">
     <button class="modal-close" type="button" id="modalClose" aria-label="Close">×</button>
     <span class="kicker"><i class="dot"></i>One question at a time</span>
-    <h2 class="modal-title" id="modalTitle">Tell me what slows you down</h2>
+    <h2 class="modal-title" id="modalTitle">Say hi</h2>
     <form class="qform" id="cform" action="https://formspree.io/f/xpppboqr" method="POST" novalidate>
       <div class="qdots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
       <fieldset class="qstep" data-step="1">
-        <legend><span class="qnum">Step 1 of 3</span><span class="qq">What do you need done?</span></legend>
+        <legend><span class="qnum">Step 1 of 3</span><span class="qq">What's this about?</span></legend>
         <div class="qopts">
-          <label class="qopt"><input type="radio" name="need" value="Automate a repetitive task" required><span>Automate a repetitive task</span></label>
-          <label class="qopt"><input type="radio" name="need" value="Build a tool for my team"><span>Build a tool for my team</span></label>
-          <label class="qopt"><input type="radio" name="need" value="Sort out records or spreadsheets"><span>Sort out records or spreadsheets</span></label>
-          <label class="qopt"><input type="radio" name="need" value="Something else"><span>Something else</span></label>
+          <label class="qopt"><input type="radio" name="topic" value="One of your projects" required><span>One of your projects</span></label>
+          <label class="qopt"><input type="radio" name="topic" value="Working together"><span>Working together</span></label>
+          <label class="qopt"><input type="radio" name="topic" value="An opportunity or role"><span>An opportunity or role</span></label>
+          <label class="qopt"><input type="radio" name="topic" value="Just saying hi"><span>Just saying hi</span></label>
         </div>
       </fieldset>
       <fieldset class="qstep" data-step="2">
-        <legend><span class="qnum">Step 2 of 3</span><span class="qq">When do you need it?</span></legend>
-        <div class="qopts">
-          <label class="qopt"><input type="radio" name="when" value="As soon as possible" required><span>As soon as possible</span></label>
-          <label class="qopt"><input type="radio" name="when" value="This month"><span>This month</span></label>
-          <label class="qopt"><input type="radio" name="when" value="Just exploring"><span>Just exploring</span></label>
-        </div>
+        <legend><span class="qnum">Step 2 of 3</span><span class="qq">What would you like to say?</span></legend>
+        <label class="sr" for="cMsg">Your message</label>
+        <textarea id="cMsg" class="qarea" name="message" placeholder="Optional, but I'd love to know"></textarea>
+        <button class="btn btn-block btn-ghost" type="button" id="qNext">Next</button>
       </fieldset>
       <fieldset class="qstep" data-step="3">
         <legend><span class="qnum">Step 3 of 3</span><span class="qq">Where should I reply?</span></legend>
         <label class="sr" for="cEmail">Your email</label>
-        <input id="cEmail" class="qinput" name="email" type="email" placeholder="you@company.com" autocomplete="email" required>
+        <input id="cEmail" class="qinput" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
         <button class="btn btn-block" type="submit" id="cSend">Send it</button>
       </fieldset>
       <div class="qdone" id="qDone" tabindex="-1" hidden>
@@ -635,7 +667,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
     dots.forEach(function (d, k) { d.classList.toggle('on', k <= i); });
     back.hidden = i === 0;
     status.textContent = '';
-    if (focus) { var t = steps[i].querySelector('input:checked') || steps[i].querySelector('input'); if (t) t.focus({ preventScroll: true }); }
+    if (focus) { var t = steps[i].querySelector('input:checked') || steps[i].querySelector('input, textarea'); if (t) t.focus({ preventScroll: true }); }
   }
   show(0, false);
   steps.forEach(function (st, i) {
@@ -644,6 +676,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
     });
   });
   back.addEventListener('click', function () { if (cur > 0) show(cur - 1, true); });
+  document.getElementById('qNext').addEventListener('click', function () { show(2, true); });
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();
     for (var i = 0; i < steps.length; i++) {
@@ -656,7 +689,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
     var ctl = window.AbortController ? new AbortController() : null;
     var cut = ctl ? setTimeout(function () { ctl.abort(); }, 20000) : 0;
     var data = new FormData(form);
-    data.append('_subject', 'New request from dimariowray.com: ' + (data.get('need') || ''));
+    data.append('_subject', 'New message from dimariowray.com: ' + (data.get('topic') || ''));
     data.append('_replyto', data.get('email') || '');
     fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' }, signal: ctl ? ctl.signal : undefined })
       .then(function (r) { if (!r.ok) throw new Error('send failed'); })
