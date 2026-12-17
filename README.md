@@ -1,6 +1,6 @@
 # dimariowray.com
 
-The portfolio and build journal of Dimario Wray, a future software engineer from St. Ann, Jamaica. It documents every project in detail and records the journey from admin work toward software engineering.
+The portfolio and build journal of Dimario Wray, an aspiring software engineer from St. Ann, Jamaica. It documents every project in detail and records the journey from admin work toward software engineering.
 
 ## What's on the site
 
