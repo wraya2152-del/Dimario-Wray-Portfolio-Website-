@@ -27,6 +27,7 @@ cfg = {"headers": [{"source": "/(.*)", "headers": [
     {"key": "Referrer-Policy", "value": "strict-origin-when-cross-origin"},
     {"key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=(), browsing-topics=()"},
     {"key": "Cross-Origin-Opener-Policy", "value": "same-origin"},
-    {"key": "Cross-Origin-Resource-Policy", "value": "same-origin"}]}]}
+    {"key": "Cross-Origin-Resource-Policy", "value": "same-origin"}]},
+    {"source": "/og-image.png", "headers": [{"key": "Cross-Origin-Resource-Policy", "value": "cross-origin"}, {"key": "Cache-Control", "value": "public, max-age=86400"}]}]}
 json.dump(cfg, open('vercel.json', 'w'), indent=2)
 print('built index.html; CSP allows %d script and %d style block(s)' % (len(scripts), len(styles)))
