@@ -15,7 +15,7 @@ The portfolio and build journal of Dimario Wray, an aspiring software engineer f
 
 ## Look and motion
 
-Volt yellow and amber on near-black, with Orbitron headings and Inter body text. The background is drawn live on a single canvas: a perspective grid rolling toward a glowing horizon, and sparks of current racing along circuit lines. It also has slow energy waves, a turning glow behind the logo, current running round the project cards, and a spark along the line under each heading.
+Silver and steel on near-black, with Orbitron headings and Inter body text. The background is drawn live on a single canvas: a perspective grid rolling toward a glowing horizon, and sparks of current racing along circuit lines. It also has slow energy waves, a turning glow behind the logo, current running round the project cards, and a spark along the line under each heading.
 
 Animations always run, even when a device asks for reduced motion. They are kept light so older computers stay smooth: the canvas redraws at 30 frames a second with no glow filters, the rest moves with GPU transforms only, and there is no live background blur. The canvas pauses when the tab is hidden.
 
