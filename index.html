@@ -126,6 +126,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .btn-ghost { background: rgba(201,209,217,.08); color: var(--text); box-shadow: inset 0 0 0 1px var(--glass-b); animation: none; }
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s, transform .8s cubic-bezier(.2,.8,.2,1); }
 .reveal.in { opacity: 1; transform: none; }
+/* while the page scrolls, every looping effect holds still (see the scroll handler) */
+html.scrolling *, html.scrolling *::before, html.scrolling *::after { animation-play-state: paused !important; }
+/* on phones, sections just fade in: sliding them up reads as the page jumping */
+@media (max-width: 760px), (pointer: coarse) { .reveal { transform: none; transition: opacity .6s; } }
 
 /* ---------- nav ---------- */
 .nav { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px max(20px, calc(50% - 580px)); padding-top: calc(12px + env(safe-area-inset-top, 0px));
@@ -821,6 +825,15 @@ html.locked, html.locked body { overflow: hidden; }
     var rt = 0, lastW = 0; size(); lastW = innerWidth;
     addEventListener('resize', function () { if (innerWidth === lastW && cv.height >= cv.clientHeight) return; lastW = innerWidth; clearTimeout(rt); rt = setTimeout(size, 150); });
     document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
+    // hold the background still while the page scrolls, so phones spend every
+    // frame on the scroll itself; it picks up again a moment after you stop
+    // the looping CSS effects pause with it (html.scrolling), so nothing has to
+    // be repainted while the page is moving
+    var st = 0, root = document.documentElement;
+    addEventListener('scroll', function () {
+      if (!st) { stop(); root.classList.add('scrolling'); } else clearTimeout(st);
+      st = setTimeout(function () { st = 0; root.classList.remove('scrolling'); if (!document.hidden) start(); }, 180);
+    }, { passive: true });
     start();
   })();
 
