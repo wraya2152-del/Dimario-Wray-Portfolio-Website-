@@ -85,7 +85,9 @@ main { position: relative; }
 .badge { font: 500 .66rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; padding: 6px 10px; border-radius: 999px; color: var(--soft); box-shadow: inset 0 0 0 1px var(--glass-b); display: inline-flex; align-items: center; gap: 6px; }
 .badge.live { color: var(--ink); }
 .badge.live i { width: 6px; height: 6px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 8px var(--ink); }
-/* sections are simply there as you scroll: no fade-in */
+/* sections draw themselves in as you scroll: an ink edge sweeps left to right, scrubbed by the scroll (--p goes 0 to 1) */
+.reveal { --e: calc(var(--p, 1) * 125%); -webkit-mask-image: linear-gradient(90deg, #000 calc(var(--e) - 25%), transparent var(--e)); mask-image: linear-gradient(90deg, #000 calc(var(--e) - 25%), transparent var(--e)); }
+.reveal.drawn { -webkit-mask-image: none; mask-image: none; }
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
 
 /* hero: the pen writes the name on the desk */
@@ -165,8 +167,7 @@ main { position: relative; }
 .steps { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 .steps li { padding: 20px 18px; }
 .steps svg { width: 46px; height: 46px; display: block; margin-bottom: 12px; fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-.steps svg * { stroke-dasharray: 160; stroke-dashoffset: 160; transition: stroke-dashoffset 1.4s .2s ease; }
-.steps li.in svg * { stroke-dashoffset: 0; }
+.steps svg * { stroke-dasharray: 160; stroke-dashoffset: calc(160 - var(--p, 1) * 160); }
 .steps h3 { font-family: var(--hand); font-weight: 700; font-size: 1.7rem; line-height: 1; color: var(--text); margin-bottom: 8px; }
 .steps h3 b { font: 500 .72rem/1 var(--mono); color: var(--ink); vertical-align: middle; margin-right: 8px; }
 .steps p { color: var(--soft); font-size: .94rem; }
@@ -961,6 +962,25 @@ html.locked, html.locked body { overflow: hidden; }
     addEventListener('resize', function () { if (ready && innerWidth !== lastW) { lastW = innerWidth; layout(); } });
     lastW = innerWidth;
     addEventListener('load', function () { setTimeout(start, 3200); });
+  })();
+
+  // ---------- sections draw in with the scroll ----------
+  (function () {
+    var els = Array.prototype.slice.call(document.querySelectorAll('.reveal')), last = [], ticking = false;
+    function run() {
+      ticking = false;
+      var vh = innerHeight, end = scrollY + vh >= document.documentElement.scrollHeight - 4, tops = els.map(function (e) { return e.getBoundingClientRect().top; });
+      for (var i = 0; i < els.length; i++) {
+        // starts as the element enters the bottom of the screen, fully drawn by the time it is 45% up
+        var p = (vh * .98 - tops[i]) / (vh * .43);
+        if (end && tops[i] < vh) p = 1;
+        p = p < 0 ? 0 : p > 1 ? 1 : Math.round(p * 200) / 200;
+        if (p !== last[i]) { last[i] = p; els[i].style.setProperty('--p', p); els[i].classList.toggle('drawn', p === 1); }
+      }
+    }
+    function req() { if (!ticking) { ticking = true; requestAnimationFrame(run); } }
+    addEventListener('scroll', req, { passive: true }); addEventListener('resize', req);
+    run();
   })();
 
   // ---------- the tablet: pick a task, run fixFriction on it ----------
