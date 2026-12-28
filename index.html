@@ -1034,7 +1034,7 @@ html.locked, html.locked body { overflow: hidden; }
         else { var top = it.top - scrollY; t = (yw - top) / it.h; if (end && top < vh) t = 1; }
         g += it.w * (t < 0 ? 0 : t > 1 ? 1 : t);
       }
-      goal = g;
+      goal = Math.max(goal, g);   // once written, it stays: scrolling back up never erases
     }
     function render() {
       var tip = null, lineNow = 0;
@@ -1067,7 +1067,7 @@ html.locked, html.locked body { overflow: hidden; }
     function frame(now) {
       var dt = Math.min(50, now - (prev || now)); prev = now;
       var diff = goal - cur, speed = 55 + Math.abs(diff) * 2.6;         // steady writing pace, faster when far behind
-      var mv = Math.min(Math.abs(diff), speed * dt / 1000); cur += diff > 0 ? mv : -mv;
+      var mv = diff > 0 ? Math.min(diff, speed * dt / 1000) : 0; cur += mv;
       var tip = tipXY(render());
       if (tip) penTo(tip[0], tip[1], dt);
       if (Math.abs(goal - cur) > .01 || Math.abs((tip ? tip[0] : px) - px) > .5) requestAnimationFrame(frame); else { running = false; prev = 0; }
