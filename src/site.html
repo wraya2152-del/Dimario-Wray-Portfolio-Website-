@@ -86,9 +86,9 @@ main { position: relative; }
 .badge.live { color: var(--ink); }
 .badge.live i { width: 6px; height: 6px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 8px var(--ink); }
 /* everything after the name is written by the pen: hidden until the pen reaches it (shown anyway after 6s if scripts never run) */
-:is(.hero .tag, .hero .sub, .hero .cta .btn, .sec .label, .sec p, .facts dd, .steps h3, .tile h3, .tile .badge, .tile .num, .stack > span, .tile .open, .log .when, .log h3, .end .cta .btn, .footer .brand, .footer p, .sec .glass, .sec .badge, .sec .btn, .copybtn, .log li) { visibility: hidden; animation: wr-fallback 0s 6s forwards; }
+:is(.sec .label, .sec p, .facts dd, .steps h3, .tile h3, .tile .badge, .tile .num, .stack > span, .tile .open, .log .when, .log h3, .end .cta .btn, .footer .brand, .footer p, .sec .glass, .sec .badge, .sec .btn, .copybtn, .log li) { visibility: hidden; animation: wr-fallback 0s 6s forwards; }
 @keyframes wr-fallback { to { visibility: visible; } }
-.wr-armed :is(.hero .tag, .hero .sub, .hero .cta .btn, .sec .label, .sec p, .facts dd, .steps h3, .tile h3, .tile .badge, .tile .num, .stack > span, .tile .open, .log .when, .log h3, .end .cta .btn, .footer .brand, .footer p, .sec .glass, .sec .badge, .sec .btn, .copybtn, .log li) { animation: none; }
+.wr-armed :is(.sec .label, .sec p, .facts dd, .steps h3, .tile h3, .tile .badge, .tile .num, .stack > span, .tile .open, .log .when, .log h3, .end .cta .btn, .footer .brand, .footer p, .sec .glass, .sec .badge, .sec .btn, .copybtn, .log li) { animation: none; }
 .ch { visibility: hidden; }
 .ch.on, .won { visibility: visible !important; }
 /* headings are written by a pen as you scroll, traced along each letter like the name */
@@ -106,12 +106,12 @@ main { position: relative; }
 .sig { margin: 0; line-height: 0; }
 .sigsvg { display: block; width: clamp(18.5rem, min(54vw, 88vh), 46rem); max-width: 94vw; height: auto; overflow: visible; }
 /* the glow is switched on once the pen finishes (a filter redrawn every frame would make the writing stutter) */
-.sigsvg.lit, .no-js .sigsvg { filter: drop-shadow(0 0 5px rgba(247,224,180,.45)) drop-shadow(0 0 22px rgba(247,224,180,.25)) drop-shadow(0 0 60px rgba(227,166,78,.12)); animation: lit .7s ease-out; }
+.sigsvg.lit, .no-js .sigsvg { filter: drop-shadow(0 0 5px rgba(247,224,180,.45)) drop-shadow(0 0 22px rgba(247,224,180,.25)) drop-shadow(0 0 60px rgba(227,166,78,.12)); }
 @keyframes lit { from { opacity: .82; } }
 /* the mask traces each letter's outline with a broad stroke, so the name appears along its own curves */
 .sigsvg .sm { fill: none; stroke: #fff; stroke-width: 120; stroke-linecap: round; stroke-linejoin: round; }
 /* the pen is moved by script along the same curves, eased so it glides between letters */
-.pen { position: fixed; z-index: 25; left: 0; top: 0; width: clamp(70px, 7.5vw, 120px); pointer-events: none; opacity: 0; transform-origin: 19% 87%; will-change: transform;
+.pen { position: absolute; z-index: 25; left: 0; top: 0; width: clamp(70px, 7.5vw, 120px); pointer-events: none; opacity: 0; transform-origin: 19% 87%; will-change: transform;
   filter: drop-shadow(8px 14px 10px rgba(0,0,0,.6)); transition: opacity .5s; }
 .pen.on { opacity: 1; transition: opacity .15s; }
 .pen.off { opacity: 0; transition: opacity .3s; }
@@ -880,15 +880,19 @@ html.locked, html.locked body { overflow: hidden; }
     var root = document.documentElement;
     root.classList.add('wr-armed');
 
-    // ---- pen: one element, fixed to the screen, eased toward wherever the writing is ----
-    var px = null, py = null, vx = 0, tilt = 0;
-    function penTo(tx, ty, dt) {
-      if (px === null) { px = tx; py = ty; }
-      var f = 1 - Math.exp(-dt / 50), nx = px + (tx - px) * f, ny = py + (ty - py) * f;
-      vx += ((nx - px) - vx) * .2; tilt += (Math.max(-9, Math.min(9, vx * .9)) - tilt) * .15;
+    // ---- pen: one element placed on the page itself, so it scrolls exactly with the writing ----
+    var px = null, py = null, vx = 0, tilt = 0, rawY = 0;
+    function penTo(tx, ty, dt) {                       // tx, ty: where the ink is, on screen
+      rawY = ty;
+      var x = tx + scrollX, y = ty + scrollY;          // page position
+      // never leaves the visible screen
+      y = Math.max(scrollY + 74, Math.min(scrollY + innerHeight - 14, y)); x = Math.max(12, Math.min(innerWidth - 12, x));
+      if (px === null || dt > 200) { px = x; py = y; }
+      var f = 1 - Math.exp(-dt / 85), nx = px + (x - px) * f, ny = py + (y - py) * f;
+      vx += ((nx - px) - vx) * .15; tilt += (Math.max(-8, Math.min(8, vx * .8)) - tilt) * .1;
       px = nx; py = ny;
       pen.style.transform = 'translate(' + px.toFixed(1) + 'px,' + py.toFixed(1) + 'px) translate(-19%, -87%) rotate(' + tilt.toFixed(2) + 'deg)';
-      pen.classList.add('on'); pen.classList.remove('off');   // the pen never hides: it traces every bit of ink itself
+      if (!pen.classList.contains('on')) pen.classList.add('on');
     }
     function svgPt(path, l) { var p = path.getPointAtLength(l), m = path.ownerSVGElement.getScreenCTM(); return [m.a * p.x + m.c * p.y + m.e, m.b * p.x + m.d * p.y + m.f]; }
     function strokes(svgs) {
@@ -909,23 +913,12 @@ html.locked, html.locked body { overflow: hidden; }
       return tip;
     }
 
-    // ---- 1. the name, on its own clock ----
-    var name = strokes([svgName]), t0 = 0, last = 0;
-    function ease(t) { return .42 * t + .58 * (1 - Math.cos(Math.PI * t)) / 2; }
-    function nameFrame(now) {
-      if (!t0) t0 = now;
-      if (last && now - last > 50) t0 += now - last - 16;     // a stalled frame holds the writing in place
-      var dt = Math.min(48, now - (last || now)); last = now;
-      var t = Math.min(1, Math.max(0, (now - t0) / 2600)), tip = drawTo(name, ease(t) * name.total);
-      if (tip) { var q = svgPt(tip[0], tip[1]); penTo(q[0], q[1], dt); }
-      if (t < 1) requestAnimationFrame(nameFrame);
-      else { name.segs.forEach(function (p) { p.style.strokeDasharray = 'none'; }); svgName.classList.add('lit'); handover(); }
-    }
-    requestAnimationFrame(nameFrame);
+    // ---- 1. the name is shown straight away, so visitors see who this is the moment the page opens ----
+    svgName.classList.add('lit');
 
     // ---- 2. everything after the name, in reading order ----
-    var LEAVES = '.hero .tag, .hero .sub, .hero .cta .btn, .sec .label, .sec p, .facts dd, .steps h3, .tile h3, .tile .badge, .tile .num, .stack > span, .tile .open, .log .when, .log h3, .end .cta .btn, .footer .brand, .footer p';
-    var BOXES = '.sec .glass, .sec .stack > span, .sec .badge, .sec .btn, .hero .cta .btn, .copybtn, .log li';
+    var LEAVES = '.sec .label, .sec p, .facts dd, .steps h3, .tile h3, .tile .badge, .tile .num, .stack > span, .tile .open, .log .when, .log h3, .end .cta .btn, .footer .brand, .footer p';
+    var BOXES = '.sec .glass, .sec .stack > span, .sec .badge, .sec .btn, .copybtn, .log li';
     var items = [], boxes = [], W = 0, cur = 0, goal = 0, ready = false, running = false, prev = 0, lineLen = 0, total = 0, table = [], secEls = [];
 
     // split text into letters (layout stays identical: inline spans, same text)
@@ -941,7 +934,7 @@ html.locked, html.locked body { overflow: hidden; }
       return out;
     }
     function build() {
-      var list = Array.prototype.slice.call(document.querySelectorAll(LEAVES + ', .hand.written, .steps li > svg, .hero .rule'));
+      var list = Array.prototype.slice.call(document.querySelectorAll(LEAVES + ', .hand.written, .steps li > svg'));
       list.sort(function (a, b) { return a.compareDocumentPosition(b) & 4 ? -1 : 1; });
       secEls = Array.prototype.slice.call(main.querySelectorAll('.sec'));
       var seq = [], si = 0, closed = false;
@@ -1043,7 +1036,7 @@ html.locked, html.locked body { overflow: hidden; }
         if (it.f === f) { if (f > 0 && f < 1) tip = it; if (it.type === 'line' && f > 0) lineNow = it.a + f * (it.b - it.a); continue; }
         it.f = f;
         if (it.type === 'text') {
-          var n = Math.round(f * it.cs.length), was = it.n || 0;
+          var n = Math.floor(f * it.cs.length + .5), was = it.n || 0;
           for (var j = Math.min(n, was); j < Math.max(n, was); j++) it.cs[j].classList.toggle('on', j < n);
           it.n = n;
         } else if (it.type === 'stroke') { it.tipAt = drawTo(it.st, f * it.st.total); it.el.classList.toggle('lit', f >= 1); }
@@ -1061,7 +1054,11 @@ html.locked, html.locked body { overflow: hidden; }
       if (!it) return null;
       if (it.type === 'line') { var q = lineAt(lineLen), m = inkSvg.getScreenCTM(); return [m.a * q[0] + m.c * q[1] + m.e, m.b * q[0] + m.d * q[1] + m.f]; }
       if (it.type === 'stroke') return it.tipAt ? svgPt(it.tipAt[0], it.tipAt[1]) : null;
-      if (it.type === 'text') { var c = it.cs[Math.max(0, (it.n || 1) - 1)]; if (!c) return null; var r = c.getBoundingClientRect(); return [r.right, r.top + r.height * .8]; }
+      if (it.type === 'text') {                       // glide through the letter being written rather than hopping letter to letter
+        if (!it.cs.length) return null;
+        var pos = (it.f || 0) * it.cs.length, ix = Math.min(it.cs.length - 1, Math.floor(pos)), fr = Math.min(1, pos - ix), r = it.cs[ix].getBoundingClientRect();
+        return [r.left + r.width * fr, r.top + r.height * .8];
+      }
       var r2 = it.el.getBoundingClientRect(); return [r2.left + r2.width * it.f, r2.top + r2.height * .5];
     }
     var vel = 0, PACE = 20, sv = 0, lastY = scrollY, lastT = 0;   // resting pace in letters a second; sv = how fast you're scrolling
@@ -1076,14 +1073,12 @@ html.locked, html.locked body { overflow: hidden; }
     function frame(now) {
       var dt = Math.min(50, now - (prev || now)); prev = now;
       sv *= Math.exp(-dt / 350);
+      skipHidden();
       var diff = goal - cur;
       // resting pace when you're still; keeps up with you when you scroll (pace grows with scroll speed)
       var cap = PACE + sv * .7;
-      var here = null; for (var i = 0; i < items.length; i++) if (items[i].at + items[i].w > cur) { here = items[i]; break; }
-      if (here && here.hero) cap = Math.max(cap, 30);                    // the opening lines under the name: a touch quicker
-      if (py !== null && py < 0) cap = Math.max(cap, 300 + diff * 2);   // fallen behind above the screen: hurry back (out of sight) without skipping anything
       var want = diff > 0 ? Math.min(cap, diff * 4) : 0;
-      vel += (want - vel) * (1 - Math.exp(-dt / 140));
+      vel += (want - vel) * (1 - Math.exp(-dt / 260));
       var mv = Math.max(0, Math.min(diff, vel * dt / 1000)); cur += mv;
       var tip = tipXY(render());
       if (tip) penTo(tip[0], tip[1], dt);
@@ -1096,7 +1091,10 @@ html.locked, html.locked body { overflow: hidden; }
     }
     function kick() { if (!ready) return; aim(); if (!running) { running = true; prev = 0; requestAnimationFrame(frame); } }
     function handover() {
-      layoutLine(); measure(); ready = true; kick();
+      layoutLine(); measure(); ready = true;
+      // the pen waits at the start of the ink line, under the buttons
+      var q0 = lineAt(0), m0 = inkSvg.getScreenCTM(); penTo(m0.a * q0[0] + m0.c * q0[1] + m0.e, m0.b * q0[0] + m0.d * q0[1] + m0.f, 999);
+      kick();
       addEventListener('scroll', onScroll, { passive: true });
       var lastW = innerWidth;
       function relayout() { layoutLine(); measure(); render(); kick(); }
@@ -1105,6 +1103,7 @@ html.locked, html.locked body { overflow: hidden; }
       addEventListener('load', relayout);
     }
       build();   // hide everything that will be written, before the first paint
+      handover();
   })();
 
   // ---------- the tablet: pick a task, run fixFriction on it ----------
