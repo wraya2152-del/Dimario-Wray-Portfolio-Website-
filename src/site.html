@@ -205,6 +205,16 @@ main { position: relative; }
 .direct a { color: var(--text); }
 .copybtn { border: 0; cursor: pointer; font: 500 .74rem/1 var(--mono); padding: 6px 10px; margin-left: 6px; border-radius: 999px; color: var(--ink); background: rgba(227,166,78,.1); }
 .footer { text-align: center; padding: 30px 20px calc(36px + env(safe-area-inset-bottom, 0px)); color: var(--dim); font-size: .86rem; border-top: 1px solid var(--line); position: relative; z-index: 2; }
+/* form + pop-up pieces carried from the old design, in walnut */
+button, input, textarea, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+.qarea { width: 100%; min-height: 130px; resize: vertical; font: 500 16px/1.55 var(--body); color: var(--text); padding: 14px 16px; border-radius: 12px; border: 0; background: rgba(12,8,5,.7); box-shadow: inset 0 0 0 1px var(--glass-b); margin-bottom: 14px; }
+.qarea:focus { outline: none; box-shadow: inset 0 0 0 1px var(--ink), 0 0 0 3px rgba(227,166,78,.25); }
+.qarea::placeholder { color: var(--dim); }
+.kicker { display: inline-flex; align-items: center; gap: 10px; font: 600 .72rem/1 var(--body); letter-spacing: .22em; text-transform: uppercase; color: var(--ink); }
+.kicker .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 10px var(--ink); animation: pulse 1.8s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: .35; } }
+.glow-text { background: linear-gradient(90deg, #fbf1df, #f3c987 55%, #e3a64e); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 14px rgba(227,166,78,.35)); }
 .footer .brand { display: inline-block; font-size: 2.2rem; margin-bottom: 6px; color: var(--soft); }
 
 /* ---------- contact modal: one question at a time ---------- */
