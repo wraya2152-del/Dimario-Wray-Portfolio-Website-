@@ -15,7 +15,7 @@ The portfolio and build journal of Dimario Wray, an aspiring software engineer f
 
 ## Look and motion
 
-Silver on near-black with an electric blue accent, with Orbitron headings and Inter body text. The background is drawn live on a single canvas: a perspective grid rolling toward a glowing horizon, and sparks of current racing along circuit lines. It also has slow energy waves, a turning glow behind the logo, current running round the project cards, and a spark along the line under each heading.
+A midnight-navy desk with mint ink. A fountain pen writes the name in Great Vibes script, tracing each letter's outline, and a glowing ink line follows you down the page at a steady writing pace. Section headings are handwritten in Caveat, body text is Inter, and the code tablet on the desk runs a small interactive demo that links to each project.
 
 Animations always run, even when a device asks for reduced motion. They are kept light so older computers stay smooth: the canvas redraws at 30 frames a second with no glow filters, the rest moves with GPU transforms only, and there is no live background blur. The canvas pauses when the tab is hidden.
 
