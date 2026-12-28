@@ -15,7 +15,7 @@ The portfolio and build journal of Dimario Wray, an aspiring software engineer f
 
 ## Look and motion
 
-A midnight-navy desk with mint ink. A fountain pen writes the name in Great Vibes script, tracing each letter's outline, and a glowing ink line follows you down the page at a steady writing pace. Section headings are handwritten in Caveat, body text is Inter, and the code tablet on the desk runs a small interactive demo that links to each project.
+A walnut desk with amber ink, matching the LinkedIn banner. A BUILD LOG notebook and gold pen sit on the desk. A fountain pen writes the name in Great Vibes script, tracing each letter's outline, and a glowing ink line follows you down the page at a steady writing pace. Section headings are handwritten in Caveat, body text is Inter, and the code tablet on the desk runs a small interactive demo that links to each project.
 
 Animations always run, even when a device asks for reduced motion. They are kept light so older computers stay smooth: the canvas redraws at 30 frames a second with no glow filters, the rest moves with GPU transforms only, and there is no live background blur. The canvas pauses when the tab is hidden.
 
