@@ -5,7 +5,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'sha256-2RCSmsWQ3N8J0I60U+R1BPZHdeWlZSbOWbkMNE90YVo='; style-src 'self' 'sha256-o4L93d2Hy26xBuTSD5rBy6hEusJquKU0F4uzlg/SSNc=' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://formspree.io; object-src 'none'; base-uri 'none'; form-action 'self' https://formspree.io; frame-ancestors 'none'; upgrade-insecure-requests"
+          "value": "default-src 'self'; script-src 'self' 'sha256-qIkZp0q8EOMgJqDQBs4WlMd+L4LuiBDcDfqIZXv6Dww='; style-src 'self' 'sha256-7bpjS9xQXsNNqvvXKN3B9JExI3VeF/SNLAIdrCO/6t4=' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://formspree.io; object-src 'none'; base-uri 'none'; form-action 'self' https://formspree.io; frame-ancestors 'none'; upgrade-insecure-requests"
         },
         {
           "key": "X-Frame-Options",
