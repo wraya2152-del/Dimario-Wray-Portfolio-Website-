@@ -928,7 +928,7 @@ html.locked, html.locked body { overflow: hidden; }
       });
       path.setAttribute('d', d);
       total = path.getTotalLength(); table = [];
-      for (var l = 0; l <= total; l += 6) { var p = path.getPointAtLength(l); table.push([l, p.x, p.y]); }
+      for (var l = 0; l <= total; l += 12) { var p = path.getPointAtLength(l); table.push([l, p.x, p.y]); }
       path.style.strokeDasharray = total + ' ' + total;
       cur = Math.min(cur, total); draw();
     }
@@ -940,7 +940,6 @@ html.locked, html.locked body { overflow: hidden; }
       for (var i = 0; i < table.length; i++) if (table[i][2] <= target) best = i;
       goal = table.length ? table[best][0] : 0;
     }
-    function at(l) { var i = Math.min(table.length - 1, Math.max(0, Math.round(l / 6))); return table[i] || [0, 0, 0]; }
     function step(now) {
       var dt = Math.min(50, now - (prev || now)); prev = now;
       var diff = goal - cur, fwd = diff > 0;
@@ -954,13 +953,16 @@ html.locked, html.locked body { overflow: hidden; }
       nib.classList.toggle('on', cur > 12 && cur < total - 6);
       if (Math.abs(goal - cur) > .5) requestAnimationFrame(step); else { ticking = false; prev = 0; }
     }
-    function draw() { aim(); if (!ticking) { ticking = true; prev = 0; requestAnimationFrame(step); } }
+    function draw() { if (!ready) return start(); aim(); if (!ticking) { ticking = true; prev = 0; requestAnimationFrame(step); } }
     addEventListener('scroll', draw, { passive: true });
+    // measuring the line is heavy, so it waits until the name has been written (or the first scroll),
+    // keeping the opening seconds free for the pen
+    var ready = false;
+    function start() { if (ready) return; ready = true; layout(); }
     // phones resize as the address bar slides; only a width change moves the layout
-    addEventListener('resize', function () { if (innerWidth !== lastW) { lastW = innerWidth; layout(); } });
+    addEventListener('resize', function () { if (ready && innerWidth !== lastW) { lastW = innerWidth; layout(); } });
     lastW = innerWidth;
-    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(layout);
-    addEventListener('load', layout);
+    addEventListener('load', function () { setTimeout(start, 3200); });
   })();
 
   // ---------- the tablet: pick a task, run fixFriction on it ----------
