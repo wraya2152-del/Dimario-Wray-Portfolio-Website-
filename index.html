@@ -954,7 +954,7 @@ html.locked, html.locked body { overflow: hidden; }
         var s = el.closest('.sec');
         if (s) enter(secEls.indexOf(s)); else if (si > 0) finish();
         if (el.classList.contains('hand')) seq.push({ type: 'stroke', el: el, st: strokes(Array.prototype.slice.call(el.querySelectorAll('.hw'))), w: el.textContent.length * 2.2 });
-        else if (el.tagName.toLowerCase() === 'svg') { seq.push({ type: 'doodle', el: el, li: el.parentNode, w: 18 }); el.parentNode.style.setProperty('--p', 0); }
+        else if (el.tagName.toLowerCase() === 'svg') { seq.push({ type: 'doodle', el: el, li: el.parentNode, w: 22 }); el.parentNode.style.setProperty('--p', 0); }
         else if (el.classList.contains('rule')) { seq.push({ type: 'rule', el: el, w: 14 }); el.style.transform = 'scaleX(0)'; }
         else { var cs = letters(el); seq.push({ type: 'text', el: el, cs: cs, w: Math.max(1, cs.length) }); }
       });
@@ -1015,8 +1015,9 @@ html.locked, html.locked body { overflow: hidden; }
     function measure() {
       var sy = scrollY, mt = main.getBoundingClientRect().top + sy; W = 0;
       items.forEach(function (it) {
-        if (it.type === 'line') { it.a = breaks[it.k] || 0; it.b = breaks[it.k + 1] || it.a; it.w = Math.max(4, (it.b - it.a) / 7); it.mt = mt; }
+        if (it.type === 'line') { it.a = breaks[it.k] || 0; it.b = breaks[it.k + 1] || it.a; it.w = Math.max(4, (it.b - it.a) / 14); it.mt = mt; }
         else { var r = it.el.getBoundingClientRect(); it.top = r.top + sy; it.h = Math.max(24, r.height); }
+        it.hero = !!(it.el && it.el.closest && it.el.closest('.hero'));
         it.at = W; W += it.w;
       });
       cur = Math.min(cur, W);
@@ -1030,8 +1031,8 @@ html.locked, html.locked body { overflow: hidden; }
       var vh = innerHeight, yw = vh * .8, end = scrollY + vh >= root.scrollHeight - 4, g = 0;
       for (var i = 0; i < items.length; i++) {
         var it = items[i], t;
-        if (it.type === 'line') t = lineGoal(it, end ? vh : yw);
-        else { var top = it.top - scrollY; t = (yw - top) / it.h; if (end && top < vh) t = 1; }
+        if (it.type === 'line') t = lineGoal(it, end ? vh : vh * .72);
+        else { var top = it.top - scrollY; t = (vh * .98 - top) / (vh * .5 + it.h * .5); if ((end || it.hero) && top < vh) t = 1; }
         g += it.w * (t < 0 ? 0 : t > 1 ? 1 : t);
       }
       goal = Math.max(goal, g);   // once written, it stays: scrolling back up never erases
@@ -1064,18 +1065,37 @@ html.locked, html.locked body { overflow: hidden; }
       if (it.type === 'text') { var c = it.cs[Math.max(0, (it.n || 1) - 1)]; if (!c) return null; var r = c.getBoundingClientRect(); return [r.right, r.top + r.height * .8]; }
       var r2 = it.el.getBoundingClientRect(); return [r2.left + r2.width * it.f, r2.top + r2.height * .5];
     }
+    var vel = 0, PACE = 35, sv = 0, lastY = scrollY, lastT = 0;   // resting pace in letters a second; sv = how fast you're scrolling
+    // things that have already scrolled off the top are filled in at once: the pen only writes what you can see
+    function skipHidden() {
+      for (var i = 0; i < items.length; i++) {
+        var it = items[i]; if (it.at + it.w <= cur) continue; if (it.at > cur) break;
+        var bottom = it.type === 'line' ? lineAt(it.b)[1] + it.mt - scrollY : it.top + it.h - scrollY;
+        if (bottom < 0 && it.at + it.w <= goal) cur = it.at + it.w; else break;
+      }
+    }
     function frame(now) {
       var dt = Math.min(50, now - (prev || now)); prev = now;
-      var diff = goal - cur, speed = 55 + Math.abs(diff) * 2.6;         // steady writing pace, faster when far behind
-      var mv = diff > 0 ? Math.min(diff, speed * dt / 1000) : 0; cur += mv;
+      sv *= Math.exp(-dt / 350);
+      skipHidden();
+      var diff = goal - cur;
+      // resting pace when you're still; keeps up with you when you scroll (pace grows with scroll speed)
+      var cap = PACE + sv * 1.4, want = diff > 0 ? Math.min(cap, diff * 4) : 0;
+      vel += (want - vel) * (1 - Math.exp(-dt / 140));
+      var mv = Math.max(0, Math.min(diff, vel * dt / 1000)); cur += mv;
       var tip = tipXY(render());
       if (tip) penTo(tip[0], tip[1], dt);
-      if (Math.abs(goal - cur) > .01 || Math.abs((tip ? tip[0] : px) - px) > .5) requestAnimationFrame(frame); else { running = false; prev = 0; }
+      if (Math.abs(goal - cur) > .01 || vel > .5 || Math.abs((tip ? tip[0] : px) - px) > .5) requestAnimationFrame(frame); else { running = false; prev = 0; vel = 0; }
+    }
+    function onScroll() {
+      var t = performance.now(), dy = Math.abs(scrollY - lastY);
+      if (lastT && t > lastT) sv = Math.max(sv * .6, Math.min(4000, dy / ((t - lastT) / 1000)));
+      lastY = scrollY; lastT = t; kick();
     }
     function kick() { if (!ready) return; aim(); if (!running) { running = true; prev = 0; requestAnimationFrame(frame); } }
     function handover() {
       layoutLine(); measure(); ready = true; kick();
-      addEventListener('scroll', kick, { passive: true });
+      addEventListener('scroll', onScroll, { passive: true });
       var lastW = innerWidth;
       function relayout() { layoutLine(); measure(); render(); kick(); }
       addEventListener('resize', function () { if (innerWidth !== lastW) { lastW = innerWidth; relayout(); } });
