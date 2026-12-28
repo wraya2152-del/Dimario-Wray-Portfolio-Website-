@@ -45,7 +45,7 @@ a { color: inherit; }
 /* the desk: long brushed grain under one cool light, dark at the corners. Still, so scrolling stays smooth */
 .bg { position: fixed; top: 0; left: 0; right: 0; height: 100vh; height: 100lvh; z-index: -1; overflow: hidden; pointer-events: none;
   background: radial-gradient(1100px 620px at 85% -5%, rgba(230,160,70,.18), transparent 60%), radial-gradient(900px 700px at 8% 110%, rgba(0,0,0,.5), transparent 60%), linear-gradient(180deg, #2a1c12, #120b06); }
-.bg svg { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .42; mix-blend-mode: screen; }
+.bg b { position: absolute; inset: 0; background: url(/grain.webp) center / 100% 100% no-repeat; opacity: .42; mix-blend-mode: screen; }
 .bg i { position: absolute; inset: 0; background: radial-gradient(130% 90% at 50% 45%, transparent 55%, rgba(0,0,0,.55)); }
 
 /* nav */
@@ -95,20 +95,22 @@ main { position: relative; }
 .hi { font-family: var(--hand); font-weight: 500; font-size: clamp(1.3rem, 2.4vw, 1.7rem); color: var(--soft); rotate: -4deg; animation: rise .8s both; }
 .write { position: relative; display: inline-block; }
 .sig { margin: 0; line-height: 0; }
-.sigsvg { display: block; width: clamp(18.5rem, min(54vw, 88vh), 46rem); max-width: 94vw; height: auto; overflow: visible;
-  filter: drop-shadow(0 0 5px rgba(247,224,180,.45)) drop-shadow(0 0 22px rgba(247,224,180,.25)) drop-shadow(0 0 60px rgba(227,166,78,.12)); }
+.sigsvg { display: block; width: clamp(18.5rem, min(54vw, 88vh), 46rem); max-width: 94vw; height: auto; overflow: visible; }
+/* the glow is switched on once the pen finishes (a filter redrawn every frame would make the writing stutter) */
+.sigsvg.lit, .no-js .sigsvg { filter: drop-shadow(0 0 5px rgba(247,224,180,.45)) drop-shadow(0 0 22px rgba(247,224,180,.25)) drop-shadow(0 0 60px rgba(227,166,78,.12)); animation: lit .7s ease-out; }
+@keyframes lit { from { opacity: .82; } }
 /* the mask traces each letter's outline with a broad stroke, so the name appears along its own curves */
 .sigsvg .sm { fill: none; stroke: #fff; stroke-width: 120; stroke-linecap: round; stroke-linejoin: round; }
 /* the pen is moved by script along the same curves, eased so it glides between letters */
 .pen { position: absolute; left: 0; top: 0; width: clamp(84px, 9vw, 140px); pointer-events: none; opacity: 0; transform-origin: 6% 94%; will-change: transform;
   filter: drop-shadow(8px 14px 10px rgba(0,0,0,.6)); transition: opacity .5s; }
-.pen.on { opacity: 1; }
+.pen.on { opacity: 1; transition: opacity .15s; }
 .pen.off { opacity: 0; transition: opacity .9s .1s; }
 .pen svg { display: block; width: 100%; height: auto; }
-.rule { display: block; width: min(420px, 74%); height: 1px; margin: clamp(14px, 3vh, 24px) auto; background: linear-gradient(90deg, transparent, rgba(247,224,180,.4), transparent); animation: rise .9s 3.5s both; }
-.tag { font: 600 clamp(.7rem, 1.4vw, .9rem)/1.5 var(--body); text-transform: uppercase; letter-spacing: .3em; margin-right: -.3em; color: var(--ink); animation: rise .9s 3.65s both; }
-.sub { color: var(--soft); font-size: clamp(1rem, 1.6vw, 1.12rem); margin-top: 8px; animation: rise .9s 3.8s both; }
-.cta { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: clamp(22px, 4vh, 36px); animation: rise .9s 3.95s both; }
+.rule { display: block; width: min(420px, 74%); height: 1px; margin: clamp(14px, 3vh, 24px) auto; background: linear-gradient(90deg, transparent, rgba(247,224,180,.4), transparent); animation: rise .8s 2.5s both; }
+.tag { font: 600 clamp(.7rem, 1.4vw, .9rem)/1.5 var(--body); text-transform: uppercase; letter-spacing: .3em; margin-right: -.3em; color: var(--ink); animation: rise .8s 2.65s both; }
+.sub { color: var(--soft); font-size: clamp(1rem, 1.6vw, 1.12rem); margin-top: 8px; animation: rise .8s 2.8s both; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: clamp(22px, 4vh, 36px); animation: rise .8s 2.95s both; }
 /* props on the desk, seen from above (big screens only) */
 .prop { position: absolute; pointer-events: none; filter: drop-shadow(0 18px 22px rgba(0,0,0,.55)) drop-shadow(0 4px 6px rgba(0,0,0,.4)); animation: rise 1s .2s both; }
 .prop svg { display: block; width: 100%; height: auto; }
@@ -141,7 +143,7 @@ main { position: relative; }
 @keyframes caret { 50% { opacity: 0; } }
 @media (max-width: 1000px) { .prop { display: none; } }
 @media (max-width: 760px) { .p-tab { display: block; position: relative; right: auto; top: auto; rotate: 0deg; order: 9; width: min(340px, 100%); margin: 40px auto 0; } .p-tab:hover, .p-tab:focus-within { scale: 1; } .tasks button, .run { padding: 9px 11px; font-size: .7rem; } .term { font-size: .7rem; } }
-.down { position: absolute; left: 50%; bottom: 18px; width: 40px; height: 40px; margin-left: -20px; display: grid; place-items: center; color: var(--soft); animation: rise .9s 4.2s both; }
+.down { position: absolute; left: 50%; bottom: 18px; width: 40px; height: 40px; margin-left: -20px; display: grid; place-items: center; color: var(--soft); animation: rise .8s 3.2s both; }
 .down svg { width: 20px; height: 20px; }
 
 /* the ink line behind everything */
@@ -375,7 +377,7 @@ html.locked, html.locked body { overflow: hidden; }
 </style>
 </head>
 <body>
-<div class="bg" aria-hidden="true"><svg preserveAspectRatio="none" viewBox="0 0 1600 900"><filter id="brush" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.0016 0.42" numOctaves="3" seed="7"/><feColorMatrix values="0 0 0 0 0.353  0 0 0 0 0.243  0 0 0 0 0.165  0 0 0 1.6 -.55"/></filter><rect width="1600" height="900" filter="url(#brush)"/></svg><i></i></div>
+<div class="bg" aria-hidden="true"><b></b><i></i></div>
 <svg width="0" height="0" class="sr" aria-hidden="true" focusable="false"><defs>
     <symbol id="ghIcon" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></symbol>
     <symbol id="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -870,12 +872,16 @@ html.locked, html.locked body { overflow: hidden; }
     if (!svg || !pen) return;
     var segs = Array.prototype.slice.call(svg.querySelectorAll('.sm')), lens = [], starts = [], total = 0;
     segs.forEach(function (p) { var l = p.getTotalLength(); lens.push(l); starts.push(total); total += l; p.style.strokeDasharray = l + ' ' + (l + 1); p.style.strokeDashoffset = l; });
-    var DUR = 3000, DELAY = 450, t0 = 0, px = null, py = null, vx = 0, tilt = 0, last = 0, done = false;
+    var DUR = 2600, DELAY = 0, t0 = 0, px = null, py = null, vx = 0, tilt = 0, last = 0, done = false;
     // gentle start and finish, steady through the middle, like a hand settling into a signature
-    function ease(t) { return t < .5 ? 2 * t * t * (1.5 - t) : 1 - Math.pow(-2 * t + 2, 2) * (1.5 - (1 - t)) / 2; }
+    // starts already moving (no slow wind-up), settles softly at the end of the 'y'
+    function ease(t) { return .42 * t + .58 * (1 - Math.cos(Math.PI * t)) / 2; }
     function place(x, y, rot) { pen.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) translate(-6%, -94%) rotate(' + rot.toFixed(2) + 'deg)'; }
     function frame(now) {
-      if (!t0) t0 = now; var dt = Math.min(48, now - (last || now)); last = now;
+      if (!t0) t0 = now;
+      // a frame that took long (page still loading) holds the writing in place instead of skipping ahead
+      if (last && now - last > 50) t0 += now - last - 16;
+      var dt = Math.min(48, now - (last || now)); last = now;
       var t = Math.min(1, Math.max(0, (now - t0 - DELAY) / DUR)), s = ease(t) * total, i = 0;
       for (var k = 0; k < segs.length; k++) {
         var d = Math.min(lens[k], Math.max(0, s - starts[k]));
@@ -891,9 +897,9 @@ html.locked, html.locked body { overflow: hidden; }
       px = nx; py = ny; place(px, py, tilt);
       if (t > 0) pen.classList.add('on');
       if (t < 1 || Math.abs(tx - px) > .5) requestAnimationFrame(frame);
-      else if (!done) { done = true; pen.classList.add('off'); segs.forEach(function (p) { p.style.strokeDasharray = 'none'; }); }
+      else if (!done) { done = true; pen.classList.add('off'); svg.classList.add('lit'); segs.forEach(function (p) { p.style.strokeDasharray = 'none'; }); }
     }
-    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () { requestAnimationFrame(frame); });
+    pen.classList.add('on'); requestAnimationFrame(frame);
   })();
 
   // ---------- the ink line: a pen draws a line down the page as you scroll ----------
