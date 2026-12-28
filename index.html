@@ -883,13 +883,12 @@ html.locked, html.locked body { overflow: hidden; }
     // ---- pen: one element, fixed to the screen, eased toward wherever the writing is ----
     var px = null, py = null, vx = 0, tilt = 0;
     function penTo(tx, ty, dt) {
-      if (px === null || Math.abs(tx - px) + Math.abs(ty - py) > 900) { px = tx; py = ty; }
+      if (px === null) { px = tx; py = ty; }
       var f = 1 - Math.exp(-dt / 50), nx = px + (tx - px) * f, ny = py + (ty - py) * f;
       vx += ((nx - px) - vx) * .2; tilt += (Math.max(-9, Math.min(9, vx * .9)) - tilt) * .15;
       px = nx; py = ny;
       pen.style.transform = 'translate(' + px.toFixed(1) + 'px,' + py.toFixed(1) + 'px) translate(-19%, -87%) rotate(' + tilt.toFixed(2) + 'deg)';
-      var vis = py > 40 && py < innerHeight + 40;
-      pen.classList.toggle('on', vis); pen.classList.toggle('off', !vis);
+      pen.classList.add('on'); pen.classList.remove('off');   // the pen never hides: it traces every bit of ink itself
     }
     function svgPt(path, l) { var p = path.getPointAtLength(l), m = path.ownerSVGElement.getScreenCTM(); return [m.a * p.x + m.c * p.y + m.e, m.b * p.x + m.d * p.y + m.f]; }
     function strokes(svgs) {
@@ -1015,7 +1014,7 @@ html.locked, html.locked body { overflow: hidden; }
     function measure() {
       var sy = scrollY, mt = main.getBoundingClientRect().top + sy; W = 0;
       items.forEach(function (it) {
-        if (it.type === 'line') { it.a = breaks[it.k] || 0; it.b = breaks[it.k + 1] || it.a; it.w = Math.max(4, (it.b - it.a) / 14); it.mt = mt; }
+        if (it.type === 'line') { it.a = breaks[it.k] || 0; it.b = breaks[it.k + 1] || it.a; it.w = Math.max(4, (it.b - it.a) / 22); it.mt = mt; }
         else { var r = it.el.getBoundingClientRect(); it.top = r.top + sy; it.h = Math.max(24, r.height); }
         it.hero = !!(it.el && it.el.closest && it.el.closest('.hero'));
         it.at = W; W += it.w;
@@ -1065,7 +1064,7 @@ html.locked, html.locked body { overflow: hidden; }
       if (it.type === 'text') { var c = it.cs[Math.max(0, (it.n || 1) - 1)]; if (!c) return null; var r = c.getBoundingClientRect(); return [r.right, r.top + r.height * .8]; }
       var r2 = it.el.getBoundingClientRect(); return [r2.left + r2.width * it.f, r2.top + r2.height * .5];
     }
-    var vel = 0, PACE = 35, sv = 0, lastY = scrollY, lastT = 0;   // resting pace in letters a second; sv = how fast you're scrolling
+    var vel = 0, PACE = 20, sv = 0, lastY = scrollY, lastT = 0;   // resting pace in letters a second; sv = how fast you're scrolling
     // things that have already scrolled off the top are filled in at once: the pen only writes what you can see
     function skipHidden() {
       for (var i = 0; i < items.length; i++) {
@@ -1077,10 +1076,13 @@ html.locked, html.locked body { overflow: hidden; }
     function frame(now) {
       var dt = Math.min(50, now - (prev || now)); prev = now;
       sv *= Math.exp(-dt / 350);
-      skipHidden();
       var diff = goal - cur;
       // resting pace when you're still; keeps up with you when you scroll (pace grows with scroll speed)
-      var cap = PACE + sv * 1.4, want = diff > 0 ? Math.min(cap, diff * 4) : 0;
+      var cap = PACE + sv * .7;
+      var here = null; for (var i = 0; i < items.length; i++) if (items[i].at + items[i].w > cur) { here = items[i]; break; }
+      if (here && here.hero) cap = Math.max(cap, 30);                    // the opening lines under the name: a touch quicker
+      if (py !== null && py < 0) cap = Math.max(cap, 300 + diff * 2);   // fallen behind above the screen: hurry back (out of sight) without skipping anything
+      var want = diff > 0 ? Math.min(cap, diff * 4) : 0;
       vel += (want - vel) * (1 - Math.exp(-dt / 140));
       var mv = Math.max(0, Math.min(diff, vel * dt / 1000)); cur += mv;
       var tip = tipXY(render());
