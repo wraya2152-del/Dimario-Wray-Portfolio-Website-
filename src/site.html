@@ -10,7 +10,7 @@
 <meta property="og:site_name" content="Dimario Wray">
 <meta property="og:title" content="Dimario Wray | Portfolio">
 <meta property="og:description" content="Portfolio and build journal: software projects and my move from business administration to software engineering.">
-<meta property="og:image" content="https://dimariowray.com/og-image.png?v=11">
+<meta property="og:image" content="https://dimariowray.com/og-image.png?v=12">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Dimario Wray | Portfolio">
 <meta name="twitter:description" content="Portfolio and build journal: software projects and my move from business administration to software engineering.">
-<meta name="twitter:image" content="https://dimariowray.com/og-image.png?v=11">
+<meta name="twitter:image" content="https://dimariowray.com/og-image.png?v=12">
 <meta name="description" content="Dimario Wray's portfolio and build journal: software projects documented in detail, and the journey from admin work to software engineering.">
 <meta name="theme-color" content="#0b0c0a">
 <link rel="icon" href="{{FAVICON}}">
@@ -494,7 +494,7 @@ body { font-size: 16.5px; }
 .typing .ch { visibility: hidden; }
 .typing .ch.on { visibility: visible; }
 .tcur { position: relative; display: inline-block; width: 0; height: .7em; vertical-align: -.02em; }
-.tcur::after { content: ''; position: absolute; left: .06em; top: .06em; width: .36em; height: 100%; background: var(--ink); box-shadow: 0 0 14px rgba(255,176,0,.7); animation: blink 1.05s steps(1) infinite; }
+.tcur::after { content: ''; position: absolute; left: .08em; bottom: 0; width: .4em; height: .085em; background: var(--ink); box-shadow: 0 0 14px rgba(255,176,0,.7); animation: blink 1.05s steps(1) infinite; }
 .typing:not(.typed-done) .tcur::after { animation: none; }
 .tag { font: 500 clamp(.72rem, 1.3vw, .86rem)/1.5 var(--mono); letter-spacing: .2em; margin: 6px 0 0; color: var(--text); }
 .tag b { color: var(--ink); font-weight: 500; }
@@ -546,6 +546,9 @@ body { font-size: 16.5px; }
 .qopt span, .qinput, .qarea { border-radius: 3px; }
 .kicker { font-family: var(--mono); letter-spacing: .08em; }
 .glow-text { background: none; -webkit-text-fill-color: currentColor; color: var(--ink); }
+
+/* four projects: the lead one wide, then three across */
+@media (min-width: 1000px) { .work { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 </style>
 </head>
@@ -603,7 +606,7 @@ body { font-size: 16.5px; }
     <p class="label reveal"><b>03</b> <span>~/</span>work</p>
     <h2 class="hand">Things I've built so far.</h2>
     <p class="soft reveal">Tools built for real admin work, from live products to works in progress. Open any of them for a demo and the full breakdown: how it's built, how it's secured, and what's next.</p>
-    <div class="work"><article class="tile glass reveal big" data-proj="transcripta"><div class="row"><span class="num">01</span><span class="badge live"><i></i>Live · one school</span></div><h3>Transcripta</h3><p>A web app that turns students' grades into finished high school transcripts in each school's own Word format, with yearly GPAs and CSEC/CAPE pass codes worked out automatically.</p><div class="stack"><span>JavaScript</span><span>Supabase</span><span>Word .docx</span><span>Vercel</span></div><button class="open" type="button">Try the demo <b>→</b></button></article><article class="tile glass reveal" data-proj="inventoria"><div class="row"><span class="num">02</span><span class="badge live"><i></i>Deployed</span></div><h3>Inventoria</h3><p>Replaces spreadsheet inventory tracking for admin offices: one master list, a filtered view for each office, and line numbers that update themselves.</p><div class="stack"><span>React</span><span>Vite</span><span>Tailwind CSS</span><span>Vercel</span></div><button class="open" type="button">Try the demo <b>→</b></button></article><article class="tile glass reveal" data-proj="setwork"><div class="row"><span class="num">03</span><span class="badge">V1 built · paused</span></div><h3>Setwork</h3><p>Exam and test paper formatting for teachers: type the questions in and get a properly laid-out paper out, in PDF or Word.</p><div class="stack"><span>React</span><span>Vite</span><span>Tailwind CSS</span></div><button class="open" type="button">Try the demo <b>→</b></button></article><article class="tile glass reveal" data-proj="letterforge"><div class="row"><span class="num">04</span><span class="badge">In progress</span></div><h3>LetterForge</h3><p>Reusable official letters: upload a Word letter once, tag the parts that change, then fill in new details and export with the formatting untouched.</p><div class="stack"><span>React</span><span>Vite</span><span>Tailwind CSS</span></div><button class="open" type="button">Try the demo <b>→</b></button></article><article class="tile glass reveal" data-proj="site"><div class="row"><span class="num">05</span><span class="badge live"><i></i>You're on it</span></div><h3>dimariowray.com</h3><p>This site: one hand-written page with no framework and strict security settings, styled like an old terminal.</p><div class="stack"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Vercel</span></div><button class="open" type="button">See how it's built <b>→</b></button></article></div>
+    <div class="work"><article class="tile glass reveal big" data-proj="transcripta"><div class="row"><span class="num">01</span><span class="badge live"><i></i>Live · one school</span></div><h3>Transcripta</h3><p>A web app that turns students' grades into finished high school transcripts in each school's own Word format, with yearly GPAs and CSEC/CAPE pass codes worked out automatically.</p><div class="stack"><span>JavaScript</span><span>Supabase</span><span>Word .docx</span><span>Vercel</span></div><button class="open" type="button">Try the demo <b>→</b></button></article><article class="tile glass reveal" data-proj="inventoria"><div class="row"><span class="num">02</span><span class="badge live"><i></i>Deployed</span></div><h3>Inventoria</h3><p>Replaces spreadsheet inventory tracking for admin offices: one master list, a filtered view for each office, and line numbers that update themselves.</p><div class="stack"><span>React</span><span>Vite</span><span>Tailwind CSS</span><span>Vercel</span></div><button class="open" type="button">Try the demo <b>→</b></button></article><article class="tile glass reveal" data-proj="setwork"><div class="row"><span class="num">03</span><span class="badge">V1 built · paused</span></div><h3>Setwork</h3><p>Exam and test paper formatting for teachers: type the questions in and get a properly laid-out paper out, in PDF or Word.</p><div class="stack"><span>React</span><span>Vite</span><span>Tailwind CSS</span></div><button class="open" type="button">Try the demo <b>→</b></button></article><article class="tile glass reveal" data-proj="letterforge"><div class="row"><span class="num">04</span><span class="badge">In progress</span></div><h3>LetterForge</h3><p>Reusable official letters: upload a Word letter once, tag the parts that change, then fill in new details and export with the formatting untouched.</p><div class="stack"><span>React</span><span>Vite</span><span>Tailwind CSS</span></div><button class="open" type="button">Try the demo <b>→</b></button></article></div>
   </div></section>
 
   <section class="sec" id="journal"><div class="col">
