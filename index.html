@@ -10,7 +10,7 @@
 <meta property="og:site_name" content="Dimario Wray">
 <meta property="og:title" content="Dimario Wray | Portfolio">
 <meta property="og:description" content="Portfolio and build journal: software projects and my move from business administration to software engineering.">
-<meta property="og:image" content="https://dimariowray.com/og-image.png?v=9">
+<meta property="og:image" content="https://dimariowray.com/og-image.png?v=10">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Dimario Wray | Portfolio">
 <meta name="twitter:description" content="Portfolio and build journal: software projects and my move from business administration to software engineering.">
-<meta name="twitter:image" content="https://dimariowray.com/og-image.png?v=9">
+<meta name="twitter:image" content="https://dimariowray.com/og-image.png?v=10">
 <meta name="description" content="Dimario Wray's portfolio and build journal: software projects documented in detail, and the journey from admin work to software engineering.">
 <meta name="theme-color" content="#0b0c0a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Ctext%20y='.9em'%20font-size='90'%3E%F0%9F%91%A8%F0%9F%8F%BD%E2%80%8D%F0%9F%92%BB%3C/text%3E%3C/svg%3E">
@@ -477,6 +477,8 @@ body { font-size: 16.5px; }
 .copybtn { border-radius: 2px; font-family: var(--mono); }
 .footer { font-family: var(--mono); font-size: .82rem; }
 .footer .brand { font: 500 1rem/1 var(--mono); margin-bottom: 10px; display: block; color: var(--soft); }
+.footer b { color: var(--text); font-weight: 500; }
+.footer p + p { margin-top: 6px; }
 .footer a { color: var(--ink); text-underline-offset: 3px; }
 
 /* hero: the name on the left, the dot-matrix monogram on the right */
@@ -498,7 +500,7 @@ body { font-size: 16.5px; }
 .tag b { color: var(--ink); font-weight: 500; }
 .sub { margin-top: 10px; max-width: 34ch; }
 .hero .cta { justify-content: flex-start; }
-.hero-art { margin: 0; justify-self: end; width: 100%; max-width: 460px; border: 1px solid var(--line); border-radius: 4px; background: #080907; box-shadow: 0 0 0 1px rgba(0,0,0,.6), 0 0 70px -24px rgba(255,176,0,.35); }
+.hero-art { margin: 0; justify-self: end; width: 100%; max-width: 500px; border: 1px solid var(--line); border-radius: 4px; background: #080907; box-shadow: 0 0 0 1px rgba(0,0,0,.6), 0 0 70px -24px rgba(255,176,0,.35); }
 .art-bar { display: flex; align-items: center; gap: 6px; padding: 10px 12px; border-bottom: 1px solid var(--line); font: 400 .72rem/1 var(--mono); color: var(--dim); }
 .art-bar i { width: 9px; height: 9px; border-radius: 1px; background: rgba(255,176,0,.25); }
 .art-bar i:first-child { background: var(--ink); }
@@ -506,9 +508,11 @@ body { font-size: 16.5px; }
 .hero-art canvas { display: block; width: 100%; height: auto; aspect-ratio: 1; touch-action: pan-y; cursor: crosshair; }
 .hero-art figcaption { padding: 9px 12px 11px; border-top: 1px solid var(--line); font: 400 .72rem/1.3 var(--mono); color: var(--dim); }
 .down { color: var(--ink); border-radius: 3px; }
+.hero-art.win { margin-top: 0; }
+.hero-art .screen { font-size: 14px; }
 @media (max-width: 860px) {
   .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-top: 34px; padding-bottom: 84px; gap: 34px; }
-  .hero-art { justify-self: start; max-width: 360px; }
+  .hero-art { justify-self: stretch; max-width: none; }
 }
 
 /* the terminal window under "how I work" */
@@ -553,7 +557,7 @@ body { font-size: 16.5px; }
 </defs></svg>
 
 <header class="nav">
-  <a class="brand" href="#top" aria-label="Dimario Wray, back to top">dimario<b>@</b>wray<i class="blink" aria-hidden="true"></i></a>
+  <a class="brand" href="#top" aria-label="Dimario Wray, back to top">Dimario Wray<i class="blink" aria-hidden="true"></i></a>
   <nav aria-label="Sections"><a href="#about">about</a><a href="#work">work</a><a href="#journal">journal</a><a href="#contact">contact</a><a href="/links">links</a></nav>
   <div class="nav-r"><a class="icon-btn" href="https://github.com/wraya2152-del" target="_blank" rel="noopener" aria-label="GitHub"><svg><use href="#ghIcon"/></svg></a><button class="pill" type="button" data-open>Say hi</button></div>
 </header>
@@ -568,27 +572,23 @@ body { font-size: 16.5px; }
       <p class="sub">Finding and fixing friction in school and office admin.</p>
       <div class="cta"><a class="btn" href="#work">See my work</a><a class="btn btn-ghost" href="#journal">Read the journal</a></div>
     </div>
-    <figure class="hero-art">
-      <div class="art-bar" aria-hidden="true"><i></i><i></i><i></i><span>monogram.dat</span></div>
-      <canvas id="dots" width="440" height="440" role="img" aria-label="The letters DW drawn in glowing amber dots, with a blinking cursor"></canvas>
-      <figcaption>fig. 01 · move through the dots</figcaption>
-    </figure>
+    <div class="hero-art win"><p class="win-cap"><span>$</span> try it: pick a task, then press Run</p><div class="screen"><div class="bar"><i></i><i></i><i></i><span>transcripta.js</span><button class="run" type="button" id="runBtn" aria-label="Run the code">&#9654; Run</button></div><pre class="code" id="codePre"><span class="l"><span class="k">const</span> <span class="f">fixFriction</span> = (task) =&gt; {</span><span class="l">  <span class="k">if</span> (task.isManual) {</span><span class="l">    <span class="k">return</span> <span class="f">automate</span>(task);</span><span class="l">  }</span><span class="l">  <span class="c">// school + office admin</span></span><span class="l">  <span class="k">return</span> {</span><span class="l">    status: <span class="s">"done"</span>,</span><span class="l">    saved: <span class="b">true</span>,</span><span class="l">  };</span><span class="l">};</span><span class="l"><i class="caret"></i></span></pre><div class="tasks" role="group" aria-label="Pick a task"><button type="button" data-task="transcripts" data-proj="transcripta" data-name="Transcripta" aria-pressed="true">transcripts</button><button type="button" data-task="inventory" data-proj="inventoria" data-name="Inventoria" aria-pressed="false">inventory</button><button type="button" data-task="letters" data-proj="letterforge" data-name="LetterForge" aria-pressed="false">letters</button><button type="button" data-task="exam papers" data-proj="setwork" data-name="Setwork" aria-pressed="false">exam papers</button></div><div class="term" id="term" aria-live="polite"><span class="dim">pick a task, then press Run</span></div></div></div>
     <a class="down" href="#about" aria-label="Scroll to about"><svg><use href="#chev"/></svg></a>
   </section>
 
   <section class="sec" id="about"><div class="col">
     <p class="label reveal"><b>01</b> <span>~/</span>about</p>
     <h2 class="hand">Hi, I'm Mario.</h2>
-    <p class="lead reveal">I'm still early on this road, and I'm learning as I go.</p>
-    <p class="soft reveal">I did a HEART/NSTA traineeship in a school office: front desk, vouchers and receipts, inventory, filing and records. A lot of that work took longer than it needed to, so I started trying to build small tools to help. Some of them work well. Some are still rough around the edges.</p>
-    <p class="soft reveal">Right now I'm studying Information Technology at the University of the Commonwealth Caribbean and picking up a little more with every project. This site is where I keep track of it all, the wins and the stuff I'm still figuring out.</p>
+    <p class="lead reveal">I build software that takes the manual work out of school and office administration.</p>
+    <p class="soft reveal">I spent a year as an administrative assistant at York Castle High School through the HEART/NSTA Trust: reception, receipt and voucher reconciliation, inventory, data entry and official correspondence. That work showed me exactly where admin time goes, so I started building tools to win it back.</p>
+    <p class="soft reveal">Today I'm the founder of Transcripta, a web app that turns students' grades into finished high school transcripts in each school's own Word format. It's live and in use at one school. Alongside it, I'm studying for a BSc in Information Technology at the University of the Commonwealth Caribbean, building toward software engineering and cloud security.</p>
     <dl class="facts">
       <div class="glass reveal"><dt class="label">Based in</dt><dd>St. Ann, Jamaica</dd></div>
       <div class="glass reveal"><dt class="label">Building</dt><dd>Transcripta</dd></div>
       <div class="glass reveal"><dt class="label">Studying</dt><dd>BSc Information Technology, University of the Commonwealth Caribbean</dd></div>
     </dl>
     <div class="kits">
-      <div class="glass reveal"><span class="label">Where I've worked</span><div class="stack"><span>Office administration</span><span>Correspondence</span><span>Reconciliation</span><span>Records & transcripts</span><span>Document templates</span><span>Data entry</span></div></div>
+      <div class="glass reveal"><span class="label">Admin experience</span><div class="stack"><span>Office administration</span><span>Correspondence</span><span>Reconciliation</span><span>Records & transcripts</span><span>Document templates</span><span>Data entry</span></div></div>
       <div class="glass reveal"><span class="label">What I'm learning</span><div class="stack"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Python</span><span>React</span><span>Supabase</span><span>Vercel</span><span>GitHub</span></div></div>
     </div>
   </div></section>
@@ -596,34 +596,33 @@ body { font-size: 16.5px; }
   <section class="sec" id="how"><div class="col wide">
     <p class="label reveal"><b>02</b> <span>~/</span>how-i-work</p>
     <h2 class="hand">Notice, plan, build, launch.</h2>
-    <ol class="steps"><li class="glass reveal"><svg viewBox="0 0 48 48"><circle cx="21" cy="21" r="12"/><path d="M30 30l11 11"/><path d="M15 20c2-4 7-5 10-2"/></svg><h3><b>01</b>Notice</h3><p>Spot the part of the work that slows everybody down.</p></li><li class="glass reveal"><svg viewBox="0 0 48 48"><path d="M8 40l4-12L32 8l8 8-20 20z"/><path d="M28 12l8 8"/><path d="M8 40l10-3"/></svg><h3><b>02</b>Plan</h3><p>Work out what the tool should do, and keep it simple.</p></li><li class="glass reveal"><svg viewBox="0 0 48 48"><path d="M16 14L6 24l10 10"/><path d="M32 14l10 10-10 10"/><path d="M27 9l-6 30"/></svg><h3><b>03</b>Build</h3><p>Build it one step at a time, and make sure I understand every part.</p></li><li class="glass reveal"><svg viewBox="0 0 48 48"><path d="M24 4c8 6 10 16 6 26H18C14 20 16 10 24 4z"/><circle cx="24" cy="18" r="3"/><path d="M18 30l-6 6 7-1M30 30l6 6-7-1"/><path d="M22 38l2 6 2-6"/></svg><h3><b>04</b>Launch</h3><p>Put it out early, hear what people think, and keep fixing it.</p></li></ol>
-    <div class="win reveal"><p class="win-cap"><span>$</span> try it: pick a task, then press Run</p><div class="screen"><div class="bar"><i></i><i></i><i></i><span>transcripta.js</span><button class="run" type="button" id="runBtn" aria-label="Run the code">&#9654; Run</button></div><pre class="code" id="codePre"><span class="l"><span class="k">const</span> <span class="f">fixFriction</span> = (task) =&gt; {</span><span class="l">  <span class="k">if</span> (task.isManual) {</span><span class="l">    <span class="k">return</span> <span class="f">automate</span>(task);</span><span class="l">  }</span><span class="l">  <span class="c">// school + office admin</span></span><span class="l">  <span class="k">return</span> {</span><span class="l">    status: <span class="s">"done"</span>,</span><span class="l">    saved: <span class="b">true</span>,</span><span class="l">  };</span><span class="l">};</span><span class="l"><i class="caret"></i></span></pre><div class="tasks" role="group" aria-label="Pick a task"><button type="button" data-task="transcripts" data-proj="transcripta" data-name="Transcripta" aria-pressed="true">transcripts</button><button type="button" data-task="inventory" data-proj="inventoria" data-name="Inventoria" aria-pressed="false">inventory</button><button type="button" data-task="letters" data-proj="letterforge" data-name="LetterForge" aria-pressed="false">letters</button><button type="button" data-task="exam papers" data-proj="setwork" data-name="Setwork" aria-pressed="false">exam papers</button></div><div class="term" id="term" aria-live="polite"><span class="dim">pick a task, then press Run</span></div></div></div>
+    <ol class="steps"><li class="glass reveal"><svg viewBox="0 0 48 48"><circle cx="21" cy="21" r="12"/><path d="M30 30l11 11"/><path d="M15 20c2-4 7-5 10-2"/></svg><h3><b>01</b>Notice</h3><p>Find the task that eats the most time when it's done by hand.</p></li><li class="glass reveal"><svg viewBox="0 0 48 48"><path d="M8 40l4-12L32 8l8 8-20 20z"/><path d="M28 12l8 8"/><path d="M8 40l10-3"/></svg><h3><b>02</b>Plan</h3><p>Decide exactly what the tool must do, and keep the scope tight.</p></li><li class="glass reveal"><svg viewBox="0 0 48 48"><path d="M16 14L6 24l10 10"/><path d="M32 14l10 10-10 10"/><path d="M27 9l-6 30"/></svg><h3><b>03</b>Build</h3><p>Build it step by step, leading every product and design decision.</p></li><li class="glass reveal"><svg viewBox="0 0 48 48"><path d="M24 4c8 6 10 16 6 26H18C14 20 16 10 24 4z"/><circle cx="24" cy="18" r="3"/><path d="M18 30l-6 6 7-1M30 30l6 6-7-1"/><path d="M22 38l2 6 2-6"/></svg><h3><b>04</b>Launch</h3><p>Ship it to real users, gather feedback, and keep improving it.</p></li></ol>
   </div></section>
 
   <section class="sec" id="work"><div class="col wide">
     <p class="label reveal"><b>03</b> <span>~/</span>work</p>
     <h2 class="hand">Things I've built so far.</h2>
-    <p class="soft reveal">Some are live, some are still in progress. Tap any of them for a small demo and the full story: how it's built, how it's kept secure, and what's next.</p>
-    <div class="work"><article class="tile glass reveal big" data-proj="transcripta"><div class="row"><span class="num">01</span><span class="badge live"><i></i>Live · one school</span></div><h3>Transcripta</h3><p>Turns a student's grades into a finished school transcript, working out yearly GPAs and CSEC/CAPE pass codes, then filling the school's own Word template.</p><div class="stack"><span>JavaScript</span><span>Supabase</span><span>Word .docx</span><span>Vercel</span></div><button class="open" type="button">Try the demo <b>→</b></button></article><article class="tile glass reveal" data-proj="inventoria"><div class="row"><span class="num">02</span><span class="badge live"><i></i>Deployed</span></div><h3>Inventoria</h3><p>Inventory management that replaces the spreadsheets admin offices use to track what they own: one master list with numbering that looks after itself.</p><div class="stack"><span>React</span><span>Vite</span><span>Tailwind CSS</span><span>Vercel</span></div><button class="open" type="button">Try the demo <b>→</b></button></article><article class="tile glass reveal" data-proj="setwork"><div class="row"><span class="num">03</span><span class="badge">V1 built · paused</span></div><h3>Setwork</h3><p>Exam and test paper formatting for teachers: type the questions in and get a clean, properly laid-out paper out, in PDF or Word.</p><div class="stack"><span>React</span><span>Vite</span><span>Tailwind CSS</span></div><button class="open" type="button">Try the demo <b>→</b></button></article><article class="tile glass reveal" data-proj="letterforge"><div class="row"><span class="num">04</span><span class="badge">In progress</span></div><h3>LetterForge</h3><p>Reusable letter templates: upload a Word letter once, mark the parts that change, then fill it and export it with the formatting untouched.</p><div class="stack"><span>React</span><span>Vite</span><span>Tailwind CSS</span></div><button class="open" type="button">Try the demo <b>→</b></button></article><article class="tile glass reveal" data-proj="site"><div class="row"><span class="num">05</span><span class="badge live"><i></i>You're on it</span></div><h3>dimariowray.com</h3><p>This site: one hand-written page with no framework and strict security settings, styled like an old terminal.</p><div class="stack"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Vercel</span></div><button class="open" type="button">See how it's built <b>→</b></button></article></div>
+    <p class="soft reveal">Tools built for real admin work, from live products to works in progress. Open any of them for a demo and the full breakdown: how it's built, how it's secured, and what's next.</p>
+    <div class="work"><article class="tile glass reveal big" data-proj="transcripta"><div class="row"><span class="num">01</span><span class="badge live"><i></i>Live · one school</span></div><h3>Transcripta</h3><p>A web app that turns students' grades into finished high school transcripts in each school's own Word format, with yearly GPAs and CSEC/CAPE pass codes worked out automatically.</p><div class="stack"><span>JavaScript</span><span>Supabase</span><span>Word .docx</span><span>Vercel</span></div><button class="open" type="button">Try the demo <b>→</b></button></article><article class="tile glass reveal" data-proj="inventoria"><div class="row"><span class="num">02</span><span class="badge live"><i></i>Deployed</span></div><h3>Inventoria</h3><p>Replaces spreadsheet inventory tracking for admin offices: one master list, a filtered view for each office, and line numbers that update themselves.</p><div class="stack"><span>React</span><span>Vite</span><span>Tailwind CSS</span><span>Vercel</span></div><button class="open" type="button">Try the demo <b>→</b></button></article><article class="tile glass reveal" data-proj="setwork"><div class="row"><span class="num">03</span><span class="badge">V1 built · paused</span></div><h3>Setwork</h3><p>Exam and test paper formatting for teachers: type the questions in and get a properly laid-out paper out, in PDF or Word.</p><div class="stack"><span>React</span><span>Vite</span><span>Tailwind CSS</span></div><button class="open" type="button">Try the demo <b>→</b></button></article><article class="tile glass reveal" data-proj="letterforge"><div class="row"><span class="num">04</span><span class="badge">In progress</span></div><h3>LetterForge</h3><p>Reusable official letters: upload a Word letter once, tag the parts that change, then fill in new details and export with the formatting untouched.</p><div class="stack"><span>React</span><span>Vite</span><span>Tailwind CSS</span></div><button class="open" type="button">Try the demo <b>→</b></button></article><article class="tile glass reveal" data-proj="site"><div class="row"><span class="num">05</span><span class="badge live"><i></i>You're on it</span></div><h3>dimariowray.com</h3><p>This site: one hand-written page with no framework and strict security settings, styled like an old terminal.</p><div class="stack"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Vercel</span></div><button class="open" type="button">See how it's built <b>→</b></button></article></div>
   </div></section>
 
   <section class="sec" id="journal"><div class="col">
     <p class="label reveal"><b>04</b> <span>~/</span>journal</p>
     <h2 class="hand">The journey so far.</h2>
-    <ul class="log"><li class="reveal"><span class="when">Next</span><div><h3>Keep learning</h3><p>Keep building, keep writing it down, and keep getting better. Cloud and security is where I hope to end up.</p></div></li><li class="reveal"><span class="when">Dec 2026</span><div><h3>Launched this portfolio and build journal</h3><p>A home for every project and a record of how each one gets made.</p></div></li><li class="reveal"><span class="when">Dec 2026</span><div><h3>Completed the admin traineeship</h3><p>Finished the HEART/NSTA traineeship and sat the NVQ-J Business Administration Level 2 exams; certificate pending.</p></div></li><li class="reveal"><span class="when">2026</span><div><h3>Transcripta went live</h3><p>Its own site and app went up, it's in use at one school, and a second school's template was tested end to end.</p></div></li><li class="reveal"><span class="when">2026</span><div><h3>Inventoria deployed</h3><p>The inventory tool went from running on my laptop to a live link on Vercel.</p></div></li><li class="reveal"><span class="when">Sept 2026</span><div><h3>Started a BSc in Information Technology</h3><p>University of the Commonwealth Caribbean, studied asynchronously.</p></div></li><li class="reveal"><span class="when">2026</span><div><h3>Setwork version 1</h3><p>The first tool I built: an exam-paper formatter for teachers, with a CSEC-style template and PDF and Word export.</p></div></li><li class="reveal"><span class="when">Dec 2025</span><div><h3>Started the HEART/NSTA traineeship</h3><p>Front desk, reconciliation, inventory, records and correspondence: where the problems I build for came from.</p></div></li></ul>
+    <ul class="log"><li class="reveal"><span class="when">Next</span><div><h3>Grow Transcripta, keep shipping</h3><p>Take Transcripta to more schools, keep building new tools, and work toward software engineering and cloud security.</p></div></li><li class="reveal"><span class="when">Dec 2026</span><div><h3>Launched this portfolio</h3><p>Every project in one place, with live demos and a record of how each one was built.</p></div></li><li class="reveal"><span class="when">Dec 2026</span><div><h3>Completed the HEART/NSTA traineeship</h3><p>Finished a year as an administrative assistant at York Castle High School and sat the NVQ-J Business Administration Level 2 exams; certificate pending.</p></div></li><li class="reveal"><span class="when">2026</span><div><h3>Transcripta went live</h3><p>Launched at transcriptaforschools.com and put into use at one school, with a second school's template tested end to end.</p></div></li><li class="reveal"><span class="when">2026</span><div><h3>Inventoria deployed</h3><p>Inventoria went live on Vercel.</p></div></li><li class="reveal"><span class="when">Sept 2026</span><div><h3>Started a BSc in Information Technology</h3><p>University of the Commonwealth Caribbean, studied asynchronously.</p></div></li><li class="reveal"><span class="when">2026</span><div><h3>Setwork version 1</h3><p>The first tool I built: an exam-paper formatter for teachers, with a CSEC-style template and PDF and Word export.</p></div></li><li class="reveal"><span class="when">Dec 2025</span><div><h3>Joined York Castle High School as an administrative assistant</h3><p>Reception, reconciliation, inventory, records and correspondence: the work behind every tool I build.</p></div></li></ul>
   </div></section>
 
   <section class="sec end" id="contact"><div class="col">
     <p class="label reveal"><b>05</b> <span>~/</span>contact</p>
     <h2 class="hand">Say hi.</h2>
-    <p class="soft reveal">Got a question, some feedback, or an opportunity? I'd really like to hear it. Feedback helps me get better.</p>
+    <p class="soft reveal">Have a question, an opportunity or a project in mind? Send a message and I'll get back to you.</p>
     <div class="cta reveal"><button class="btn" type="button" data-open>Send a message</button><a class="btn btn-ghost" href="https://github.com/wraya2152-del" target="_blank" rel="noopener">GitHub ↗</a></div>
     <p class="direct reveal">Or email <a href="mailto:dimariowray.dev@gmail.com">dimariowray.dev@gmail.com</a><button class="copybtn" type="button" id="copyEmail">Copy</button></p>
   </div></section>
 </main>
 
 
-<footer class="footer"><span class="brand">dimario<b>@</b>wray</span><p><a href="/links">all my links</a> · © 2026 · Built in Jamaica</p></footer>
+<footer class="footer"><p>Built by <b>Dimario Wray</b> · © 2026</p><p><a href="/links">all my links</a></p></footer>
 
 <div class="join-modal" id="joinModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
   <div class="modal-card glass">
@@ -755,10 +754,10 @@ body { font-size: 16.5px; }
     },
     site: {
       num: '05', badge: "You're on it", live: true, title: 'dimariowray.com',
-      sum: 'This site: an old-terminal look, a dot-matrix monogram and the journal, hand-written from scratch and locked down tight.',
-      overview: ['A place to show the work and keep a record of how each project gets made.', 'It is one hand-written page with no framework. The name types itself out, the DW monogram is drawn dot by dot on a canvas and scatters when you move through it, and a link page sits at /links for Instagram, all kept light so it stays smooth on phones.'],
+      sum: 'This site: an old-terminal look, a live code window and the journal, hand-written from scratch and locked down tight.',
+      overview: ['A place to show the work and keep a record of how each project gets made.', 'It is one hand-written page with no framework. The name types itself out, the code window on the opening screen runs a little program that opens each project, and a link page sits at /links for Instagram, all kept light so it stays smooth on phones.'],
       features: ['Opening screen that scales to fit any window, from phones to big monitors', 'A link-in-bio page at /links for Instagram', 'Every project with a live demo and a full breakdown', 'A dated journal of milestones', 'A one-question-at-a-time contact form', 'Finger-sized buttons and a layout that reads well on phones'],
-      build: [['Framework', 'None: plain HTML, CSS and JavaScript in a single page'], ['Build step', 'A small Python script that writes the page and its security settings'], ['Animation', 'A typed-out name and one small canvas for the dot-matrix monogram, paused when off screen'], ['Hosting', 'Vercel, with the domain on Cloudflare'], ['Contact', 'Formspree, delivering to email']],
+      build: [['Framework', 'None: plain HTML, CSS and JavaScript in a single page'], ['Build step', 'A small Python script that writes the page and its security settings'], ['Animation', 'A typed-out name and a small scripted terminal; no animation runs while you scroll'], ['Hosting', 'Vercel, with the domain on Cloudflare'], ['Contact', 'Formspree, delivering to email']],
       security: ["<b>Only this page's own code can run.</b> A strict Content Security Policy allows the exact script and styles of each build, matched by fingerprint (hash).", "<b>Can't be framed or sniffed.</b> Headers block other sites from embedding it and stop browsers guessing file types.", '<b>Private by default.</b> No cookies and no tracking; the referrer is trimmed and device features like camera and location are switched off.', '<b>Isolated</b> from other sites with cross-origin protections.', '<b>Protected domain.</b> DNSSEC is on, and email is guarded with SPF and DMARC so no one can easily send mail pretending to be the site.', '<b>Spam-guarded form</b> with a hidden trap field, plus a published security contact (security.txt).'],
       status: 'Live, and growing with every project and journal entry.',
       next: ['More projects and journal entries as they ship', 'Screenshots and recordings from the real tools'],
@@ -1026,116 +1025,7 @@ body { font-size: 16.5px; }
       .then(function () { clearTimeout(slow); clearTimeout(cut); sendBtn.disabled = false; });
   });
 
-  // ---------- dot-matrix monogram: "DW_" on an amber pixel grid ----------
-  function dotMatrix(cv, opt) {
-    if (!cv || !cv.getContext) return;
-    opt = opt || {};
-    var ctx = cv.getContext('2d'), N = opt.grid || 44, lit = [], curDots = [], grid = null;
-    var hideCur = false, S = 0, cell = 0, dpr = 1, mx = -1e4, my = -1e4, raf = 0, onScreen = true, t0 = 0, built = false;
-    var still = !opt.animate || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 
-    function sample() {
-      var o = document.createElement('canvas'), c = o.getContext('2d'), R = 4;
-      o.width = o.height = N * R;
-      c.font = '100px VT323, ui-monospace, monospace';
-      var w = c.measureText('DW_').width || 150, fs = Math.floor(100 * (N * R * .9) / w);
-      c.font = fs + 'px VT323, ui-monospace, monospace';
-      c.textBaseline = 'middle'; c.fillStyle = '#fff';
-      var dwW = c.measureText('DW').width, all = c.measureText('DW_').width, x0 = (N * R - all) / 2;
-      c.fillText('DW_', x0, N * R * .5);
-      var d = c.getImageData(0, 0, N * R, N * R).data, out = [];
-      for (var gy = 0; gy < N; gy++) for (var gx = 0; gx < N; gx++) {
-        var a = d[((gy * R + R / 2) * N * R + gx * R + R / 2) * 4 + 3];
-        if (a > 120) out.push({ gx: gx, gy: gy, cur: gx * R > x0 + dwW + R });
-      }
-      if (out.length) { // centre the monogram on the grid
-        var y0 = 1e9, y1 = -1e9; out.forEach(function (p) { y0 = Math.min(y0, p.gy); y1 = Math.max(y1, p.gy); });
-        var sh = Math.round((N - 1 - y1 - y0) / 2); out.forEach(function (p) { p.gy += sh; });
-      }
-      return out;
-    }
-
-    function layout() {
-      var r = cv.getBoundingClientRect();
-      S = Math.max(40, Math.round(r.width)); dpr = Math.min(2, window.devicePixelRatio || 1);
-      cv.width = Math.round(S * dpr); cv.height = Math.round(S * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      cell = S / N;
-      grid = document.createElement('canvas'); grid.width = cv.width; grid.height = cv.height;
-      var g = grid.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.fillStyle = 'rgba(255,176,0,.09)';
-      var q = cell * .62, o = (cell - q) / 2;
-      for (var y = 0; y < N; y++) for (var x = 0; x < N; x++) g.fillRect(x * cell + o, y * cell + o, q, q);
-      lit.forEach(function (p) { p.hx = p.gx * cell; p.hy = p.gy * cell; if (still || !built) { p.x = p.hx; p.y = p.hy; } });
-    }
-
-    function build() {
-      var pts = sample();
-      lit = []; curDots = [];
-      pts.forEach(function (p) {
-        p.ph = Math.random() * 6.28; p.sp = .6 + Math.random() * 1.2; p.vx = 0; p.vy = 0;
-        (p.cur ? curDots : lit).push(p);
-      });
-      lit = lit.concat(curDots);
-      layout();
-      if (!still) lit.forEach(function (p) {
-        var a = Math.random() * 6.28, d = S * (.35 + Math.random() * .5);
-        p.x = S / 2 + Math.cos(a) * d; p.y = S / 2 + Math.sin(a) * d;
-      });
-      built = true; t0 = performance.now();
-      draw(t0);
-      if (!still) loop();
-    }
-
-    function draw(now) {
-      var t = (now - t0) / 1000, q = cell * .62, o = (cell - q) / 2;
-      ctx.clearRect(0, 0, S, S);
-      ctx.drawImage(grid, 0, 0, S, S);
-      var scan = (t * .22 % 1.4 - .2) * S, blinkOn = still ? true : (Math.floor(t * 1.9) % 2 === 0);
-      ctx.fillStyle = '#ffb000';
-      for (var i = 0; i < lit.length; i++) {
-        var p = lit[i];
-        if (p.cur && (hideCur || !blinkOn)) continue;
-        var a = still ? .95 : .78 + .22 * Math.sin(t * p.sp * 2 + p.ph);
-        var dy = Math.abs(p.y - scan); if (!still && dy < cell * 3) a = Math.min(1, a + .35 * (1 - dy / (cell * 3)));
-        ctx.globalAlpha = a * .22; ctx.fillRect(p.x + o - cell * .22, p.y + o - cell * .22, q + cell * .44, q + cell * .44);
-        ctx.globalAlpha = a; ctx.fillRect(p.x + o, p.y + o, q, q);
-      }
-      ctx.globalAlpha = 1;
-    }
-
-    function step(now) {
-      raf = 0;
-      if (!onScreen || document.hidden) return;
-      var R = cell * 7, R2 = R * R;
-      for (var i = 0; i < lit.length; i++) {
-        var p = lit[i];
-        p.vx += (p.hx - p.x) * .045; p.vy += (p.hy - p.y) * .045;
-        var dx = p.x + cell / 2 - mx, dy = p.y + cell / 2 - my, d2 = dx * dx + dy * dy;
-        if (d2 < R2 && d2 > .01) { var d = Math.sqrt(d2), f = (1 - d / R) * cell * .9; p.vx += dx / d * f; p.vy += dy / d * f; }
-        p.vx *= .82; p.vy *= .82; p.x += p.vx; p.y += p.vy;
-      }
-      draw(now);
-      loop();
-    }
-    function loop() { if (!raf) raf = requestAnimationFrame(step); }
-
-    if (!still) {
-      cv.addEventListener('pointermove', function (e) { var r = cv.getBoundingClientRect(); mx = (e.clientX - r.left) * S / r.width; my = (e.clientY - r.top) * S / r.height; });
-      cv.addEventListener('pointerleave', function () { mx = my = -1e4; });
-      if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { onScreen = es[0].isIntersecting; if (onScreen && built) loop(); }).observe(cv);
-      document.addEventListener('visibilitychange', function () { if (!document.hidden && built) loop(); });
-    } else if (opt.blink) {
-      // a still monogram can still blink its cursor, cheaply
-      setInterval(function () { if (!built || document.hidden) return; hideCur = !hideCur; draw(performance.now()); }, 650);
-    }
-    var rt = 0;
-    addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (built) { layout(); draw(performance.now()); } }, 120); });
-    var go = function () { if (!built) build(); };
-    if (document.fonts && document.fonts.load) document.fonts.load("40px VT323").then(go, go); else go();
-    setTimeout(go, 1500);
-  }
-
-  dotMatrix(document.getElementById('dots'), { animate: true, grid: 44 });
 
   // ---------- the name types itself out; letters keep their space so nothing moves ----------
   (function () {
