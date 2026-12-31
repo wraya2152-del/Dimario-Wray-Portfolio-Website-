@@ -1033,7 +1033,7 @@ body { font-size: 16.5px; }
   // ---------- the name types itself out; letters keep their space so nothing moves ----------
   (function () {
     var h = document.getElementById('typed'), cur = document.getElementById('cur');
-    if (!h || !cur || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+    if (!h || !cur) return;  // letters only appear in place, nothing moves, so this runs for everyone
     var txt = h.textContent, chars = [];
     h.textContent = '';
     // each word is kept whole, so the moving cursor can never change where the line breaks
