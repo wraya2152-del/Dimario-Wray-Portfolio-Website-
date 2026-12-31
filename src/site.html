@@ -547,20 +547,6 @@ body { font-size: 16.5px; }
 .kicker { font-family: var(--mono); letter-spacing: .08em; }
 .glow-text { background: none; -webkit-text-fill-color: currentColor; color: var(--ink); }
 
-/* the prompt: type commands or JavaScript */
-.win .term { max-height: 13.5em; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(255,176,0,.35) transparent; white-space: pre-wrap; overflow-wrap: anywhere; }
-.win .term b { color: var(--ink); font-weight: 500; }
-.win .term .echo { color: var(--text); margin-top: 6px; }
-.win .term .ret { color: #e6c98d; }
-.win .term .err { color: #ff8a6b; }
-.win .term .warn { color: #ffd77a; }
-.shell { display: flex; align-items: center; gap: 8px; margin-top: 10px; padding: 9px 10px; border: 1px solid var(--line); border-radius: 3px; background: rgba(255,176,0,.035); }
-.shell:focus-within { border-color: rgba(255,176,0,.6); box-shadow: 0 0 0 3px rgba(255,176,0,.12); }
-.shell .pr { color: var(--ink); font: 500 .9rem/1 var(--mono); }
-.shell input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--text); caret-color: var(--ink); font: 400 16px/1.3 var(--mono); padding: 2px 0; }
-.shell input::placeholder { color: #8d8068; }
-.shell input:disabled { opacity: .6; }
-
 </style>
 </head>
 <body>
@@ -586,7 +572,7 @@ body { font-size: 16.5px; }
       <p class="sub">Finding and fixing friction in school and office admin.</p>
       <div class="cta"><a class="btn" href="#work">See my work</a><a class="btn btn-ghost" href="#journal">Read the journal</a></div>
     </div>
-    <div class="hero-art win"><p class="win-cap"><span>$</span> try it: pick a task, then press Run</p><div class="screen"><div class="bar"><i></i><i></i><i></i><span>transcripta.js</span><button class="run" type="button" id="runBtn" aria-label="Run the code">&#9654; Run</button></div><pre class="code" id="codePre"><span class="l"><span class="k">const</span> <span class="f">fixFriction</span> = (task) =&gt; {</span><span class="l">  <span class="k">if</span> (task.isManual) {</span><span class="l">    <span class="k">return</span> <span class="f">automate</span>(task);</span><span class="l">  }</span><span class="l">  <span class="c">// school + office admin</span></span><span class="l">  <span class="k">return</span> {</span><span class="l">    status: <span class="s">"done"</span>,</span><span class="l">    saved: <span class="b">true</span>,</span><span class="l">  };</span><span class="l">};</span><span class="l"><i class="caret"></i></span></pre><div class="tasks" role="group" aria-label="Pick a task"><button type="button" data-task="transcripts" data-proj="transcripta" data-name="Transcripta" aria-pressed="true">transcripts</button><button type="button" data-task="inventory" data-proj="inventoria" data-name="Inventoria" aria-pressed="false">inventory</button><button type="button" data-task="letters" data-proj="letterforge" data-name="LetterForge" aria-pressed="false">letters</button><button type="button" data-task="exam papers" data-proj="setwork" data-name="Setwork" aria-pressed="false">exam papers</button></div><div class="term" id="term" aria-live="polite"><span class="dim">pick a task and press Run, or type </span><b>help</b></div><form class="shell" id="shell" autocomplete="off"><label class="pr" for="cmd">&gt;</label><input id="cmd" name="cmd" type="text" spellcheck="false" autocapitalize="off" autocorrect="off" enterkeyhint="go" placeholder="type help, or any JavaScript" aria-label="Type a command or JavaScript"></form></div></div>
+    <div class="hero-art win"><p class="win-cap"><span>$</span> try it: pick a task, then press Run</p><div class="screen"><div class="bar"><i></i><i></i><i></i><span>transcripta.js</span><button class="run" type="button" id="runBtn" aria-label="Run the code">&#9654; Run</button></div><pre class="code" id="codePre"><span class="l"><span class="k">const</span> <span class="f">fixFriction</span> = (task) =&gt; {</span><span class="l">  <span class="k">if</span> (task.isManual) {</span><span class="l">    <span class="k">return</span> <span class="f">automate</span>(task);</span><span class="l">  }</span><span class="l">  <span class="c">// school + office admin</span></span><span class="l">  <span class="k">return</span> {</span><span class="l">    status: <span class="s">"done"</span>,</span><span class="l">    saved: <span class="b">true</span>,</span><span class="l">  };</span><span class="l">};</span><span class="l"><i class="caret"></i></span></pre><div class="tasks" role="group" aria-label="Pick a task"><button type="button" data-task="transcripts" data-proj="transcripta" data-name="Transcripta" aria-pressed="true">transcripts</button><button type="button" data-task="inventory" data-proj="inventoria" data-name="Inventoria" aria-pressed="false">inventory</button><button type="button" data-task="letters" data-proj="letterforge" data-name="LetterForge" aria-pressed="false">letters</button><button type="button" data-task="exam papers" data-proj="setwork" data-name="Setwork" aria-pressed="false">exam papers</button></div><div class="term" id="term" aria-live="polite"><span class="dim">pick a task, then press Run</span></div></div></div>
     <a class="down" href="#about" aria-label="Scroll to about"><svg><use href="#chev"/></svg></a>
   </section>
 
@@ -1038,70 +1024,6 @@ body { font-size: 16.5px; }
       .catch(function () { status.textContent = "That didn't go through. Please email dimariowray.dev@gmail.com directly."; })
       .then(function () { clearTimeout(slow); clearTimeout(cut); sendBtn.disabled = false; });
   });
-
-  // ---------- the terminal takes typed commands, and runs your own JavaScript in a sealed worker ----------
-  (function () {
-    var form = document.getElementById('shell'), inp = document.getElementById('cmd'), term = document.getElementById('term');
-    if (!form || !inp || !term) return;
-    var hist = [], hi = 0, worker = null, seq = 0, pending = {}, LIMIT = 2000;
-    function line(text, cls) {
-      var d = document.createElement('div'); if (cls) d.className = cls; d.textContent = text; term.appendChild(d);
-      while (term.childNodes.length > 120) term.removeChild(term.firstChild);
-      term.scrollTop = term.scrollHeight; return d;
-    }
-    function html(markup) { var d = document.createElement('div'); d.innerHTML = markup; term.appendChild(d); term.scrollTop = term.scrollHeight; }
-    function spawn() { worker = new Worker('/sandbox-worker.js'); worker.onmessage = function (e) { var p = pending[e.data.id]; if (p) p(e.data.out); }; worker.onerror = function (e) { e.preventDefault(); }; }
-    function runJS(code) {
-      if (!window.Worker) { line('this browser cannot run code here', 'err'); return; }
-      if (!worker) spawn();
-      var id = ++seq, busy = line('running…', 'dim');
-      var timer = setTimeout(function () {
-        delete pending[id]; worker.terminate(); worker = null; busy.remove();
-        line('stopped: it ran for more than 2 seconds (an endless loop?)', 'err'); inp.disabled = false; inp.focus({ preventScroll: true });
-      }, LIMIT);
-      inp.disabled = true;
-      pending[id] = function (out) {
-        clearTimeout(timer); delete pending[id]; busy.remove();
-        out.forEach(function (o) { line(o[0] === 'ret' ? '← ' + o[1] : o[1], o[0] === 'err' ? 'err' : o[0] === 'warn' ? 'warn' : o[0] === 'ret' ? 'ret' : null); });
-        inp.disabled = false; inp.focus({ preventScroll: true });
-      };
-      worker.postMessage({ id: id, code: code });
-    }
-    var PROJ = { transcripta: 'transcripta', inventoria: 'inventoria', setwork: 'setwork', letterforge: 'letterforge', site: 'site', portfolio: 'site' };
-    var TASK = { transcripts: 0, inventory: 1, letters: 2, 'exam papers': 3, exams: 3 };
-    function openProj(k) { var t = document.querySelector('.work .tile[data-proj="' + k + '"]'); if (t) t.click(); }
-    var CMDS = {
-      help: function () {
-        html('<span class="dim">commands:</span>\n  <b>ls</b>            list my projects\n  <b>open</b> &lt;name&gt;   open a project, e.g. open transcripta\n  <b>run</b> &lt;task&gt;    fixFriction on transcripts, inventory, letters or exams\n  <b>whoami</b>        about me\n  <b>contact</b>       send me a message\n  <b>links</b>         all my socials\n  <b>date</b>          today\n  <b>clear</b>         clear the screen\n<span class="dim">anything else runs as JavaScript, e.g.</span> <b>[1,2,3].map(n =&gt; n * 2)</b>');
-      },
-      ls: function () { line('transcripta   inventoria   setwork   letterforge   site'); },
-      whoami: function () { line('Dimario Wray: business administration + software. Founder of Transcripta, BSc IT student at the University of the Commonwealth Caribbean, St. Ann, Jamaica.'); },
-      date: function () { line(new Date().toString()); },
-      clear: function () { term.innerHTML = ''; },
-      contact: function () { var b = document.querySelector('[data-open]'); if (b) b.click(); },
-      links: function () { location.href = '/links'; },
-      open: function (a) { var k = PROJ[a.toLowerCase()]; if (k) { line('opening ' + a + '…', 'dim'); openProj(k); } else line('no project called "' + a + '". try: ls', 'err'); },
-      run: function (a) {
-        var i = TASK[a.toLowerCase()]; if (i == null) { line('try: run transcripts, run inventory, run letters or run exams', 'err'); return; }
-        var b = document.querySelectorAll('.tasks button')[i]; if (b) b.click(); var r = document.getElementById('runBtn'); if (r && !r.disabled) r.click();
-      },
-      sudo: function () { line('nice try.', 'warn'); }
-    };
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var v = inp.value.trim(); inp.value = ''; if (!v) return;
-      hist.push(v); if (hist.length > 50) hist.shift(); hi = hist.length;
-      line('> ' + v, 'echo');
-      var m = /^([a-z]+)(?:\s+(.*))?$/i.exec(v), c = m && Object.prototype.hasOwnProperty.call(CMDS, m[1].toLowerCase()) && CMDS[m[1].toLowerCase()];
-      if (c && (m[1] === m[1].toLowerCase())) c((m[2] || '').trim()); else runJS(v);
-    });
-    inp.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowUp' && hi > 0) { hi--; inp.value = hist[hi]; e.preventDefault(); }
-      else if (e.key === 'ArrowDown') { hi = Math.min(hist.length, hi + 1); inp.value = hist[hi] || ''; e.preventDefault(); }
-      else if (e.key === 'l' && e.ctrlKey) { term.innerHTML = ''; e.preventDefault(); }
-    });
-    term.addEventListener('click', function () { if (!getSelection().toString()) inp.focus({ preventScroll: true }); });
-  })();
 
 
 
