@@ -2,11 +2,11 @@
   "cleanUrls": true,
   "headers": [
     {
-      "source": "/(.*)",
+      "source": "/((?!sandbox-worker\\.js).*)",
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'sha256-8BINO5vp5tuc7gC9FeK/OtI9JsyfojvcZ3p6CIxab5s=' 'sha256-dnjpacXB1RnFjnZmRI5LSdDiadVFSoDYZMGFqH0nCkI='; style-src 'self' 'sha256-+kTpwTuosbM828OLk6hEvnWaCSiH6+HVlN5SGyjewlA=' 'sha256-AW8HnqdvskMwbWx5bt10lqI3uIwnjMZ6Tg1aQZRI7zE=' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://formspree.io; object-src 'none'; base-uri 'none'; form-action 'self' https://formspree.io; frame-ancestors 'none'; upgrade-insecure-requests"
+          "value": "default-src 'self'; script-src 'self' 'sha256-icE4tiSwXuS+/O68BBc3ZY2HyOia0OK8NlmciA9Dwxc=' 'sha256-dnjpacXB1RnFjnZmRI5LSdDiadVFSoDYZMGFqH0nCkI='; style-src 'self' 'sha256-QUmoZ0uGECIx3fxxADu7Ec+Wd4Hgu/NRyn35PoVY+1k=' 'sha256-AW8HnqdvskMwbWx5bt10lqI3uIwnjMZ6Tg1aQZRI7zE=' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://formspree.io; object-src 'none'; base-uri 'none'; form-action 'self' https://formspree.io; frame-ancestors 'none'; upgrade-insecure-requests"
         },
         {
           "key": "X-Frame-Options",
@@ -31,6 +31,27 @@
         {
           "key": "Cross-Origin-Resource-Policy",
           "value": "same-origin"
+        }
+      ]
+    },
+    {
+      "source": "/sandbox-worker.js",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'none'; script-src 'unsafe-eval'"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Cross-Origin-Resource-Policy",
+          "value": "same-origin"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
         }
       ]
     },
