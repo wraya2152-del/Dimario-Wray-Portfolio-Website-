@@ -10,7 +10,7 @@
 <meta property="og:site_name" content="Dimario Wray">
 <meta property="og:title" content="Dimario Wray | Portfolio">
 <meta property="og:description" content="Portfolio and build journal: software projects and my move from business administration to software engineering.">
-<meta property="og:image" content="https://dimariowray.com/og-image.png?v=8">
+<meta property="og:image" content="https://dimariowray.com/og-image.png?v=9">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -18,13 +18,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Dimario Wray | Portfolio">
 <meta name="twitter:description" content="Portfolio and build journal: software projects and my move from business administration to software engineering.">
-<meta name="twitter:image" content="https://dimariowray.com/og-image.png?v=8">
+<meta name="twitter:image" content="https://dimariowray.com/og-image.png?v=9">
 <meta name="description" content="Dimario Wray's portfolio and build journal: software projects documented in detail, and the journey from admin work to software engineering.">
-<meta name="theme-color" content="#1a110b">
+<meta name="theme-color" content="#0b0c0a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Ctext%20y='.9em'%20font-size='90'%3E%F0%9F%91%A8%F0%9F%8F%BD%E2%80%8D%F0%9F%92%BB%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Great+Vibes&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=VT323&display=swap">
 <style>
 
 :root { --bg: #1a110b; --text: #f6ecdc; --soft: #d1bfa6; --dim: #a08a70; --ink: #e3a64e; --ink-2: #f3c987;
@@ -413,6 +413,136 @@ html.locked, html.locked body { overflow: hidden; }
 .join-modal { visibility: hidden; transition: opacity .3s, visibility 0s .3s; }
 .join-modal.open { visibility: visible; transition: opacity .3s, visibility 0s 0s; }
 
+/* ================= retro terminal: amber phosphor on a dark glass screen ================= */
+:root { --bg: #0b0c0a; --text: #f2e8d5; --soft: #cbbd9f; --dim: #a39477; --ink: #ffb000; --ink-2: #ffc94d;
+  --line: rgba(255,176,0,.17); --card: rgba(19,17,11,.9); --radius: 4px; --glass-b: rgba(255,176,0,.3);
+  --blue: #ffb000; --blue-2: #ffc94d; --cyan: #ffb000; --deep: #ffb000;
+  --body: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; --display: 'VT323', ui-monospace, monospace;
+  --script: 'VT323', ui-monospace, monospace; --hand: 'VT323', ui-monospace, monospace;
+  --mono: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace; }
+body { font-size: 16.5px; }
+::selection { background: rgba(255,176,0,.35); color: #fff; }
+:focus-visible { outline-color: var(--ink); border-radius: 2px; }
+
+/* the screen: a faint glow at the top, scanlines over everything, darker corners */
+.bg { background: radial-gradient(1200px 700px at 70% -10%, rgba(255,176,0,.09), transparent 60%), radial-gradient(900px 600px at 0% 100%, rgba(255,120,0,.05), transparent 60%), #0b0c0a; }
+.bg b { display: block; background: repeating-linear-gradient(180deg, rgba(0,0,0,.32) 0 1px, transparent 1px 3px); opacity: .55; mix-blend-mode: normal; }
+.bg i { background: radial-gradient(140% 100% at 50% 40%, transparent 55%, rgba(0,0,0,.6)); }
+
+/* nav: a prompt, and paths */
+.nav { background: rgba(11,12,10,.9); border-bottom: 1px solid var(--line); }
+.brand { font: 500 1rem/1 var(--mono); letter-spacing: -.01em; color: var(--text); display: inline-flex; align-items: center; }
+.brand b { color: var(--ink); font-weight: 500; }
+.blink { display: inline-block; width: .55em; height: 1.05em; margin-left: 3px; background: var(--ink); box-shadow: 0 0 8px rgba(255,176,0,.6); animation: blink 1.1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.nav nav a { font: 400 .86rem/1 var(--mono); border-radius: 3px; padding: 9px 10px; color: var(--soft); }
+.nav nav a::before { content: './'; color: var(--dim); }
+.nav nav a:hover { color: var(--ink); background: rgba(255,176,0,.07); }
+.icon-btn { border-radius: 3px; color: var(--soft); }
+.icon-btn:hover { color: var(--ink); }
+.pill { font: 600 .78rem/1 var(--mono); text-transform: uppercase; letter-spacing: .08em; border-radius: 3px; color: #1c1300; background: var(--ink); box-shadow: 0 0 16px -2px rgba(255,176,0,.45); }
+
+/* type */
+.label { font: 500 .78rem/1 var(--mono); letter-spacing: .02em; text-transform: none; color: var(--soft); }
+.label b { color: var(--ink); margin-right: 6px; }
+.label span { color: var(--dim); }
+.hand { font: 400 clamp(2.7rem, 7vw, 4.3rem)/.95 var(--display); letter-spacing: .01em; color: var(--ink); text-shadow: 0 0 14px rgba(255,176,0,.4), 0 0 42px rgba(255,140,0,.15); margin: 12px 0 18px; }
+.hand::before { content: '> '; color: var(--dim); text-shadow: none; }
+.lead { font-weight: 500; }
+
+/* buttons: square keys */
+.btn { border-radius: 3px; font: 600 .8rem/1 var(--mono); text-transform: uppercase; letter-spacing: .09em; min-height: 48px; padding: 0 22px; color: #1c1300; background: var(--ink); box-shadow: 0 0 0 1px var(--ink), 0 0 26px -6px rgba(255,176,0,.7); }
+.btn:hover { background: var(--ink-2); transform: translateY(-1px); }
+.btn-ghost { color: var(--ink); background: transparent; box-shadow: inset 0 0 0 1px rgba(255,176,0,.5); }
+.btn-ghost:hover { background: rgba(255,176,0,.09); }
+
+/* panels: flat glass with a thin phosphor edge */
+.glass { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: inset 0 1px 0 rgba(255,176,0,.06); }
+.stack > span { border-radius: 2px; font: 400 .74rem/1 var(--mono); color: var(--soft); box-shadow: inset 0 0 0 1px rgba(255,176,0,.22); }
+.badge { border-radius: 2px; font: 500 .68rem/1 var(--mono); letter-spacing: .06em; }
+.tile { transition: transform .25s, border-color .25s, box-shadow .25s; }
+.tile:hover { transform: translateY(-2px); border-color: rgba(255,176,0,.55); box-shadow: 0 0 0 1px rgba(255,176,0,.15), 0 0 40px -14px rgba(255,176,0,.45); }
+.tile h3 { font: 400 2rem/1 var(--display); letter-spacing: .01em; color: var(--text); }
+.tile.big h3 { font-size: 2.6rem; }
+.tile .num { color: var(--ink); }
+.tile .open { font: 500 .8rem/1 var(--mono); color: var(--ink); }
+.facts dd { font-weight: 500; }
+.steps h3 { font: 400 1.9rem/1 var(--display); }
+.steps h3 b { font-family: var(--mono); }
+.log li { border-top-color: var(--line); }
+.log li:last-child { border-bottom-color: var(--line); }
+.log h3 { font-weight: 600; }
+.end .hand { font-size: clamp(3.2rem, 9vw, 5.4rem); }
+.end .hand::before { content: none; }
+.copybtn { border-radius: 2px; font-family: var(--mono); }
+.footer { font-family: var(--mono); font-size: .82rem; }
+.footer .brand { font: 500 1rem/1 var(--mono); margin-bottom: 10px; display: block; color: var(--soft); }
+.footer a { color: var(--ink); text-underline-offset: 3px; }
+
+/* hero: the name on the left, the dot-matrix monogram on the right */
+.hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); align-items: center; gap: clamp(28px, 5vw, 76px);
+  width: min(1140px, 100%); margin-inline: auto; text-align: left; min-height: calc(100svh - 61px);
+  padding: 48px max(22px, env(safe-area-inset-right, 0px)) 96px max(22px, env(safe-area-inset-left, 0px)); overflow: visible; }
+.hero-txt { min-width: 0; }
+.hi { font: 400 clamp(.9rem, 1.5vw, 1.05rem)/1.4 var(--mono); color: var(--soft); rotate: none; animation: none; }
+.hi .pr { color: var(--ink); }
+.name { margin: .12em 0 .2em -.04em; font: 400 clamp(4.1rem, 11vw, 9rem)/.86 var(--display); color: var(--ink); letter-spacing: .005em;
+  text-shadow: 0 0 10px rgba(255,176,0,.55), 0 0 36px rgba(255,150,0,.28), 0 0 90px rgba(255,120,0,.14); }
+.name .w { white-space: nowrap; }
+.typing .ch { visibility: hidden; }
+.typing .ch.on { visibility: visible; }
+.cur { position: relative; display: inline-block; width: 0; height: .7em; vertical-align: -.02em; }
+.cur::after { content: ''; position: absolute; left: .06em; top: .06em; width: .36em; height: 100%; background: var(--ink); box-shadow: 0 0 14px rgba(255,176,0,.7); animation: blink 1.05s steps(1) infinite; }
+.typing:not(.typed-done) .cur::after { animation: none; }
+.tag { font: 500 clamp(.72rem, 1.3vw, .86rem)/1.5 var(--mono); letter-spacing: .2em; margin: 6px 0 0; color: var(--text); }
+.tag b { color: var(--ink); font-weight: 500; }
+.sub { margin-top: 10px; max-width: 34ch; }
+.hero .cta { justify-content: flex-start; }
+.hero-art { margin: 0; justify-self: end; width: 100%; max-width: 460px; border: 1px solid var(--line); border-radius: 4px; background: #080907; box-shadow: 0 0 0 1px rgba(0,0,0,.6), 0 0 70px -24px rgba(255,176,0,.35); }
+.art-bar { display: flex; align-items: center; gap: 6px; padding: 10px 12px; border-bottom: 1px solid var(--line); font: 400 .72rem/1 var(--mono); color: var(--dim); }
+.art-bar i { width: 9px; height: 9px; border-radius: 1px; background: rgba(255,176,0,.25); }
+.art-bar i:first-child { background: var(--ink); }
+.art-bar span { margin-left: 8px; }
+.hero-art canvas { display: block; width: 100%; height: auto; aspect-ratio: 1; touch-action: pan-y; cursor: crosshair; }
+.hero-art figcaption { padding: 9px 12px 11px; border-top: 1px solid var(--line); font: 400 .72rem/1.3 var(--mono); color: var(--dim); }
+.down { color: var(--ink); border-radius: 3px; }
+@media (max-width: 860px) {
+  .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-top: 34px; padding-bottom: 84px; gap: 34px; }
+  .hero-art { justify-self: start; max-width: 360px; }
+}
+
+/* the terminal window under "how I work" */
+.win { margin-top: 28px; border: 1px solid var(--line); border-radius: 4px; background: #080907; overflow: hidden; box-shadow: 0 0 60px -30px rgba(255,176,0,.4); }
+.win-cap { padding: 11px 16px; border-bottom: 1px solid var(--line); font: 400 .78rem/1.3 var(--mono); color: var(--soft); }
+.win-cap span { color: var(--ink); margin-right: 6px; }
+.win .screen { position: static; width: auto; height: auto; padding: 14px 16px 16px; border-radius: 0; background: transparent; box-shadow: none; font-size: 14px; }
+.win .screen .bar { font-size: .82rem; margin-bottom: 12px; }
+.win .screen .bar i { width: 10px; height: 10px; border-radius: 1px; background: rgba(255,176,0,.25); }
+.win .screen .bar i:nth-child(1) { background: var(--ink); }
+.win .screen .bar i:nth-child(3) { margin-right: 12px; background: rgba(255,176,0,.25); }
+.win .screen .bar span { color: var(--dim); }
+.win .run { font: 600 .74rem/1 var(--mono); padding: 8px 12px; border-radius: 2px; text-transform: uppercase; letter-spacing: .06em; color: #1c1300; }
+.win .code { font: 400 .9rem/1.55 var(--mono); color: #eadfc8; overflow-x: auto; }
+.win .code .k { color: #ffb000; } .win .code .f { color: #ffd77a; } .win .code .s { color: #e6c98d; } .win .code .b { color: #ffb000; } .win .code .c { color: #a39477; font-style: normal; }
+.win .code span.l::before { color: #7d715a; }
+.win .code span.l.hot { background: rgba(255,176,0,.13); }
+.win .tasks { gap: 6px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+.win .tasks button { font: 400 .78rem/1 var(--mono); padding: 8px 11px; border-radius: 2px; color: var(--soft); background: transparent; box-shadow: inset 0 0 0 1px rgba(255,176,0,.22); }
+.win .tasks button[aria-pressed="true"] { color: var(--ink); background: rgba(255,176,0,.09); box-shadow: inset 0 0 0 1px rgba(255,176,0,.6); }
+.win .term { font: 400 .84rem/1.6 var(--mono); min-height: 5.2em; margin-top: 12px; color: #eadfc8; }
+.win .term .dim { color: #a39477; } .win .term .ok { color: var(--ink); } .win .term .s { color: #e6c98d; }
+.caret { border-radius: 0; }
+
+/* pop-ups in the same phosphor */
+.join-modal { background: rgba(4,4,3,.78); }
+.modal-card { border-radius: 4px; }
+.modal-close { border-radius: 3px; }
+.modal-title { font: 400 2.5rem/1 var(--display); letter-spacing: .02em; text-transform: none; color: var(--ink); }
+.qnum { font: 500 .7rem/1 var(--mono); letter-spacing: .08em; }
+.qopt span, .qinput, .qarea { border-radius: 3px; }
+.kicker { font-family: var(--mono); letter-spacing: .08em; }
+.glow-text { background: none; -webkit-text-fill-color: currentColor; color: var(--ink); }
+
 </style>
 </head>
 <body>
@@ -423,30 +553,31 @@ html.locked, html.locked body { overflow: hidden; }
 </defs></svg>
 
 <header class="nav">
-  <a class="brand" href="#top" aria-label="Dimario Wray, back to top">Dimario Wray</a>
-  <nav aria-label="Sections"><a href="#about">About</a><a href="#work">Work</a><a href="#journal">Journal</a><a href="#contact">Contact</a></nav>
+  <a class="brand" href="#top" aria-label="Dimario Wray, back to top">dimario<b>@</b>wray<i class="blink" aria-hidden="true"></i></a>
+  <nav aria-label="Sections"><a href="#about">about</a><a href="#work">work</a><a href="#journal">journal</a><a href="#contact">contact</a><a href="/links">links</a></nav>
   <div class="nav-r"><a class="icon-btn" href="https://github.com/wraya2152-del" target="_blank" rel="noopener" aria-label="GitHub"><svg><use href="#ghIcon"/></svg></a><button class="pill" type="button" data-open>Say hi</button></div>
 </header>
 
 <main id="top">
-  <svg class="ink" id="inkSvg" aria-hidden="true"><path id="inkPath"/></svg>
-
+  
   <section class="hero">
-    <div class="prop p-plant" aria-hidden="true"><img src="/desk/plant.webp" alt="" width="600" height="600" decoding="async"></div>
-    <div class="prop p-cup" aria-hidden="true"><img src="/desk/cup.webp" alt="" width="520" height="520" decoding="async"></div>
-    <div class="prop p-book" aria-hidden="true"><img src="/desk/book.webp" alt="" width="840" height="700" decoding="async"></div>
-    <div class="prop p-tab"><div class="tablet" id="tablet"><div class="screen"><div class="bar"><i></i><i></i><i></i><span>transcripta.js</span><button class="run" type="button" id="runBtn" aria-label="Run the code">&#9654; Run</button></div><pre class="code" id="codePre"><span class="l"><span class="k">const</span> <span class="f">fixFriction</span> = (task) =&gt; {</span><span class="l">  <span class="k">if</span> (task.isManual) {</span><span class="l">    <span class="k">return</span> <span class="f">automate</span>(task);</span><span class="l">  }</span><span class="l">  <span class="c">// school + office admin</span></span><span class="l">  <span class="k">return</span> {</span><span class="l">    status: <span class="s">"done"</span>,</span><span class="l">    saved: <span class="b">true</span>,</span><span class="l">  };</span><span class="l">};</span><span class="l"><i class="caret"></i></span></pre><div class="tasks" role="group" aria-label="Pick a task"><button type="button" data-task="transcripts" data-proj="transcripta" data-name="Transcripta" aria-pressed="true">transcripts</button><button type="button" data-task="inventory" data-proj="inventoria" data-name="Inventoria" aria-pressed="false">inventory</button><button type="button" data-task="letters" data-proj="letterforge" data-name="LetterForge" aria-pressed="false">letters</button><button type="button" data-task="exam papers" data-proj="setwork" data-name="Setwork" aria-pressed="false">exam papers</button></div><div class="term" id="term" aria-live="polite"><span class="dim">pick a task, then press Run</span></div></div></div></div>
-    <p class="hi">hi, I'm</p>
-    <div class="write" id="write"><h1 class="sig"><span class="sr">Dimario Wray</span><svg class="sigsvg" id="sigSvg" viewBox="-36 -883 5606 1272" aria-hidden="true"><defs><linearGradient id="sigG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf1df"/><stop offset="1" stop-color="#efd8b0"/></linearGradient><mask id="sigM" maskUnits="userSpaceOnUse" x="-36" y="-883" width="5606" height="1272"><path class="sm" d="M196 43Q155 43 118 31Q81 19 57.5 -5Q34 -29 34 -65Q34 -102 66.5 -132Q99 -162 159 -162Q222 -162 278.5 -133.5Q335 -105 398 -72Q451 -123 492.5 -190.5Q534 -258 572.5 -333Q611 -408 652 -482.5Q693 -557 744 -621Q753 -632 762 -643.5Q771 -655 781 -666Q727 -698 665 -715.5Q603 -733 537 -733Q455 -733 385 -712Q315 -691 263.5 -655.5Q212 -620 183 -575.5Q154 -531 154 -484Q154 -442 171.5 -414.5Q189 -387 216 -374Q243 -361 269 -361Q304 -361 329 -374.5Q354 -388 370 -408Q386 -428 394 -447Q402 -466 403 -478Q403 -485 412 -485Q426 -485 423 -468Q418 -428 393 -398.5Q368 -369 333 -352.5Q298 -336 261 -336Q217 -336 181 -352.5Q145 -369 123.5 -402.5Q102 -436 102 -485Q102 -550 137 -601.5Q172 -653 233 -689Q294 -725 373 -744Q452 -763 540 -763Q608 -763 677 -746.5Q746 -730 808 -697Q834 -726 861.5 -748.5Q889 -771 918 -783Q931 -788 939 -788Q945 -788 945 -785Q945 -780 922 -760Q909 -748 891 -723.5Q873 -699 854 -670Q914 -631 960.5 -575.5Q1007 -520 1034 -449.5Q1061 -379 1061 -293Q1061 -209 1032 -146.5Q1003 -84 953 -43Q903 -2 838 18.5Q773 39 701 39Q616 39 543.5 16Q471 -7 409 -36Q360 3 307.5 23Q255 43 196 43Z"/><path class="sm" d="M786 -563Q765 -530 735 -479.5Q705 -429 668 -370Q631 -311 591 -252Q551 -193 510.5 -141.5Q470 -90 432 -55Q485 -29 549 -10Q613 9 694 9Q786 9 854 -29.5Q922 -68 960 -134.5Q998 -201 998 -285Q998 -394 952 -483.5Q906 -573 829 -633Q816 -612 805 -593.5Q794 -575 786 -563Z"/><path class="sm" d="M196 12Q247 15 295.5 -6.5Q344 -28 376 -53Q316 -82 265.5 -106Q215 -130 172 -130Q137 -130 118 -109.5Q99 -89 99 -64Q99 -32 124.5 -11Q150 10 196 12Z"/><path class="sm" d="M1170 0Q1133 0 1118 -21.5Q1103 -43 1103 -71Q1103 -86 1106.5 -101.5Q1110 -117 1115 -130L1182 -301Q1185 -309 1185 -315Q1185 -325 1180 -332.5Q1175 -340 1173 -343L1228 -345Q1243 -346 1249.5 -341.5Q1256 -337 1256 -331Q1256 -325 1249 -309Q1239 -285 1222 -249Q1205 -213 1188.5 -175Q1172 -137 1160.5 -104Q1149 -71 1149 -53Q1149 -40 1155.5 -31Q1162 -22 1178 -22Q1199 -22 1219.5 -38.5Q1240 -55 1258 -81Q1276 -107 1291.5 -137Q1307 -167 1318 -193Q1330 -193 1330 -184Q1320 -159 1304 -127Q1288 -95 1267.5 -66.5Q1247 -38 1222.5 -19Q1198 0 1170 0Z"/><path class="sm" d="M1259 -407Q1246 -407 1236.5 -417Q1227 -427 1227 -441Q1227 -458 1241 -471.5Q1255 -485 1272 -485Q1286 -485 1296 -476Q1306 -467 1306 -453Q1306 -435 1292 -421Q1278 -407 1259 -407Z"/><path class="sm" d="M1221 5Q1258 -66 1291 -137.5Q1324 -209 1358 -273Q1378 -309 1391.5 -323.5Q1405 -338 1428 -338Q1436 -338 1445 -335.5Q1454 -333 1463 -333Q1469 -333 1472 -334Q1458 -326 1436 -294.5Q1414 -263 1391 -222Q1368 -181 1350 -145Q1369 -168 1389.5 -191Q1410 -214 1435 -235Q1457 -254 1481.5 -276.5Q1506 -299 1530 -315Q1554 -331 1572 -331Q1579 -331 1581 -330Q1600 -322 1600 -304Q1600 -298 1595 -286Q1582 -252 1561.5 -216.5Q1541 -181 1523 -145Q1538 -163 1560.5 -189Q1583 -215 1606 -235Q1628 -255 1662 -277Q1696 -299 1729 -315Q1762 -331 1782 -331Q1789 -331 1792 -330Q1792 -330 1781 -310.5Q1770 -291 1753.5 -259.5Q1737 -228 1720 -192.5Q1703 -157 1689.5 -124.5Q1676 -92 1672 -70Q1669 -57 1669 -46Q1669 -30 1675 -25Q1681 -20 1688 -20Q1708 -20 1727.5 -37Q1747 -54 1766 -80.5Q1785 -107 1800.5 -137Q1816 -167 1827 -193Q1839 -193 1839 -184Q1828 -157 1811.5 -124.5Q1795 -92 1774 -63Q1753 -34 1728 -15Q1703 4 1674 4Q1653 4 1634.5 -10Q1616 -24 1616 -62Q1616 -103 1635.5 -144Q1655 -185 1676 -219Q1686 -236 1686 -246Q1686 -258 1674 -258Q1664 -258 1646.5 -248Q1629 -238 1603 -213Q1587 -198 1565.5 -171.5Q1544 -145 1522 -114Q1500 -83 1484 -53Q1468 -23 1463 0Q1448 0 1439 -12.5Q1430 -25 1430 -42Q1430 -45 1430 -48Q1430 -51 1431 -55Q1436 -86 1447 -107.5Q1458 -129 1472 -158Q1479 -171 1488 -188.5Q1497 -206 1504 -222.5Q1511 -239 1511 -250Q1511 -260 1503 -260Q1494 -260 1479.5 -251Q1465 -242 1452 -230.5Q1439 -219 1432 -213Q1407 -189 1371.5 -144Q1336 -99 1294 -16Q1288 -5 1280 -2.5Q1272 0 1255 0Q1244 0 1236.5 0.5Q1229 1 1221 5Z"/><path class="sm" d="M2044 3Q2021 3 2003.5 -10Q1986 -23 1986 -63Q1986 -80 1988.5 -95Q1991 -110 1995 -127Q1986 -112 1970 -90Q1954 -68 1934.5 -47Q1915 -26 1894.5 -12Q1874 2 1856 2Q1830 2 1814 -21.5Q1798 -45 1798 -83Q1798 -124 1817 -171Q1836 -218 1869 -261Q1902 -304 1945 -331Q1988 -358 2035 -358Q2058 -358 2079 -350.5Q2100 -343 2116 -326Q2123 -319 2123 -310Q2123 -304 2118 -300Q2113 -296 2105 -298Q2094 -333 2058 -333Q2041 -333 2019 -322Q1992 -308 1961.5 -277.5Q1931 -247 1904.5 -208.5Q1878 -170 1861 -131Q1844 -92 1844 -60Q1844 -27 1869 -27Q1891 -27 1914.5 -48Q1938 -69 1959.5 -100.5Q1981 -132 1999 -163Q2017 -194 2027 -213Q2042 -240 2055 -258Q2068 -276 2092 -276Q2103 -276 2114 -273Q2125 -270 2137 -272Q2107 -242 2084.5 -201Q2062 -160 2050 -120.5Q2038 -81 2038 -54Q2038 -24 2058 -24Q2074 -24 2092.5 -42Q2111 -60 2128.5 -87.5Q2146 -115 2161 -143.5Q2176 -172 2185 -193Q2190 -193 2193.5 -192Q2197 -191 2197 -184Q2196 -180 2193.5 -175.5Q2191 -171 2186 -160Q2178 -144 2164 -117Q2150 -90 2131 -62.5Q2112 -35 2090 -16Q2068 3 2044 3Z"/><path class="sm" d="M2186 -196Q2194 -213 2207 -250.5Q2220 -288 2234 -334Q2248 -380 2255 -421Q2258 -437 2266 -444.5Q2274 -452 2283 -452Q2296 -452 2307 -439.5Q2318 -427 2318 -404Q2318 -376 2301.5 -356Q2285 -336 2261 -318Q2271 -317 2282 -316.5Q2293 -316 2306 -316Q2353 -316 2399 -322Q2401 -316 2401 -313Q2401 -300 2393.5 -280Q2386 -260 2378 -244Q2374 -235 2362 -211.5Q2350 -188 2336 -158.5Q2322 -129 2312.5 -100.5Q2303 -72 2303 -52Q2303 -26 2323 -26Q2342 -26 2376 -70.5Q2410 -115 2444 -193Q2456 -193 2456 -184Q2445 -157 2428.5 -125Q2412 -93 2392 -64.5Q2372 -36 2349 -17.5Q2326 1 2301 1Q2282 1 2263 -14.5Q2244 -30 2244 -65Q2244 -96 2256 -125.5Q2268 -155 2283 -181Q2298 -207 2310 -227Q2322 -247 2322 -259Q2322 -277 2299.5 -285Q2277 -293 2241 -294Q2223 -248 2214 -226Q2205 -204 2197 -184Q2181 -184 2186 -196Z"/><path class="sm" d="M2472 0Q2435 0 2420 -21.5Q2405 -43 2405 -71Q2405 -86 2408.5 -101.5Q2412 -117 2417 -130L2484 -301Q2487 -309 2487 -315Q2487 -325 2482 -332.5Q2477 -340 2475 -343L2530 -345Q2545 -346 2551.5 -341.5Q2558 -337 2558 -331Q2558 -325 2551 -309Q2541 -285 2524 -249Q2507 -213 2490.5 -175Q2474 -137 2462.5 -104Q2451 -71 2451 -53Q2451 -40 2457.5 -31Q2464 -22 2480 -22Q2501 -22 2521.5 -38.5Q2542 -55 2560 -81Q2578 -107 2593.5 -137Q2609 -167 2620 -193Q2632 -193 2632 -184Q2622 -159 2606 -127Q2590 -95 2569.5 -66.5Q2549 -38 2524.5 -19Q2500 0 2472 0Z"/><path class="sm" d="M2561 -407Q2548 -407 2538.5 -417Q2529 -427 2529 -441Q2529 -458 2543 -471.5Q2557 -485 2574 -485Q2588 -485 2598 -476Q2608 -467 2608 -453Q2608 -435 2594 -421Q2580 -407 2561 -407Z"/><path class="sm" d="M2680 0Q2639 0 2619.5 -29.5Q2600 -59 2600 -101Q2600 -140 2615 -182Q2631 -228 2659.5 -266Q2688 -304 2722.5 -327.5Q2757 -351 2791 -351Q2832 -351 2851.5 -323Q2871 -295 2871 -252Q2871 -222 2861 -189Q2851 -156 2834 -124Q2847 -111 2871 -111Q2899 -111 2919 -129Q2939 -147 2958 -193Q2970 -193 2970 -184Q2951 -138 2926.5 -116.5Q2902 -95 2864 -96Q2841 -96 2826 -109Q2798 -63 2759.5 -31.5Q2721 0 2680 0Z"/><path class="sm" d="M2694 -22Q2717 -22 2740 -41.5Q2763 -61 2782 -86Q2801 -111 2809 -129Q2793 -158 2790.5 -172.5Q2788 -187 2788 -194Q2788 -213 2798 -223Q2808 -233 2818 -233Q2832 -233 2842 -221Q2844 -232 2845 -241.5Q2846 -251 2846 -260Q2846 -286 2836.5 -302.5Q2827 -319 2807 -319Q2786 -319 2763 -301Q2740 -283 2719.5 -253Q2699 -223 2684 -186Q2671 -155 2664 -127.5Q2657 -100 2657 -77Q2657 -52 2666 -37Q2675 -22 2694 -22Z"/><path class="sm" d="M3588 125Q3558 125 3538.5 103Q3519 81 3523 20Q3527 -43 3562 -142Q3597 -241 3653 -375Q3671 -418 3689.5 -471Q3708 -524 3721 -577.5Q3734 -631 3734 -674Q3734 -704 3726.5 -726.5Q3719 -749 3700 -760Q3678 -774 3653 -780Q3628 -786 3600 -786Q3537 -786 3467.5 -757Q3398 -728 3333.5 -677.5Q3269 -627 3218.5 -563Q3168 -499 3142 -430Q3127 -389 3120 -353Q3113 -317 3113 -288Q3113 -233 3133.5 -196.5Q3154 -160 3187.5 -142.5Q3221 -125 3260 -125Q3297 -125 3330 -138Q3373 -154 3407 -192Q3441 -230 3461 -276.5Q3481 -323 3481 -362Q3481 -396 3463.5 -419Q3446 -442 3406 -442Q3400 -442 3394.5 -442Q3389 -442 3382 -440Q3378 -439 3375 -439Q3372 -439 3370 -439Q3361 -439 3361 -443Q3361 -449 3380 -456Q3411 -466 3438 -466Q3485 -466 3508 -438.5Q3531 -411 3531 -369Q3531 -327 3508 -278.5Q3485 -230 3440.5 -186Q3396 -142 3329 -114Q3293 -99 3255 -99Q3203 -99 3157 -126Q3111 -153 3082 -203Q3053 -253 3053 -321Q3053 -354 3061 -390Q3069 -426 3086 -466Q3119 -543 3176 -606.5Q3233 -670 3303.5 -716.5Q3374 -763 3448 -788Q3522 -813 3589 -813Q3648 -813 3696 -792Q3749 -769 3770.5 -726.5Q3792 -684 3792 -631Q3792 -573 3772.5 -507.5Q3753 -442 3725 -379Q3694 -308 3664 -231Q3634 -154 3612 -85Q3590 -16 3581 30Q3579 41 3578 49.5Q3577 58 3577 64Q3577 99 3600 99Q3614 99 3633 87Q3670 65 3708 21Q3746 -23 3783.5 -79.5Q3821 -136 3856 -195.5Q3891 -255 3923 -308Q3955 -361 3981 -398Q3997 -420 4011 -430.5Q4025 -441 4035 -441Q4056 -441 4056 -409Q4056 -390 4047 -363Q4034 -325 4012 -276.5Q3990 -228 3971 -178.5Q3952 -129 3946 -86Q3945 -75 3944.5 -66.5Q3944 -58 3944 -49Q3944 3 3965 25.5Q3986 48 4020 48Q4059 48 4108.5 23Q4158 -2 4208 -43.5Q4258 -85 4298.5 -135Q4339 -185 4360 -235Q4383 -290 4395 -342Q4407 -394 4407 -437Q4407 -506 4377 -549.5Q4347 -593 4283 -593Q4278 -593 4272 -592.5Q4266 -592 4259 -591Q4235 -585 4224 -585Q4211 -585 4211 -591Q4211 -599 4231 -609Q4251 -619 4273 -615Q4321 -619 4363.5 -593.5Q4406 -568 4432 -517.5Q4458 -467 4458 -395Q4458 -358 4450 -315Q4442 -272 4423 -225Q4398 -162 4353 -108Q4308 -54 4252.5 -13Q4197 28 4139.5 50.5Q4082 73 4032 73Q3975 73 3936.5 37.5Q3898 2 3898 -77Q3898 -110 3904 -144Q3910 -178 3918 -204Q3901 -176 3873 -134.5Q3845 -93 3809.5 -48Q3774 -3 3736 36.5Q3698 76 3660 100.5Q3622 125 3588 125Z"/><path class="sm" d="M4491 -196Q4499 -213 4512 -250.5Q4525 -288 4539 -334Q4553 -380 4560 -421Q4563 -437 4571 -444.5Q4579 -452 4588 -452Q4601 -452 4612 -439.5Q4623 -427 4623 -404Q4623 -376 4606.5 -356Q4590 -336 4566 -318Q4576 -317 4587 -316.5Q4598 -316 4611 -316Q4658 -316 4704 -322Q4706 -316 4706 -313Q4706 -300 4698.5 -280Q4691 -260 4683 -244Q4679 -235 4667 -211.5Q4655 -188 4641 -158.5Q4627 -129 4617.5 -100.5Q4608 -72 4608 -52Q4608 -26 4628 -26Q4647 -26 4681 -70.5Q4715 -115 4749 -193Q4761 -193 4761 -184Q4750 -157 4733.5 -125Q4717 -93 4697 -64.5Q4677 -36 4654 -17.5Q4631 1 4606 1Q4587 1 4568 -14.5Q4549 -30 4549 -65Q4549 -96 4561 -125.5Q4573 -155 4588 -181Q4603 -207 4615 -227Q4627 -247 4627 -259Q4627 -277 4604.5 -285Q4582 -293 4546 -294Q4528 -248 4519 -226Q4510 -204 4502 -184Q4486 -184 4491 -196Z"/><path class="sm" d="M4966 3Q4943 3 4925.5 -10Q4908 -23 4908 -63Q4908 -80 4910.5 -95Q4913 -110 4917 -127Q4908 -112 4892 -90Q4876 -68 4856.5 -47Q4837 -26 4816.5 -12Q4796 2 4778 2Q4752 2 4736 -21.5Q4720 -45 4720 -83Q4720 -124 4739 -171Q4758 -218 4791 -261Q4824 -304 4867 -331Q4910 -358 4957 -358Q4980 -358 5001 -350.5Q5022 -343 5038 -326Q5045 -319 5045 -310Q5045 -304 5040 -300Q5035 -296 5027 -298Q5016 -333 4980 -333Q4963 -333 4941 -322Q4914 -308 4883.5 -277.5Q4853 -247 4826.5 -208.5Q4800 -170 4783 -131Q4766 -92 4766 -60Q4766 -27 4791 -27Q4813 -27 4836.5 -48Q4860 -69 4881.5 -100.5Q4903 -132 4921 -163Q4939 -194 4949 -213Q4964 -240 4977 -258Q4990 -276 5014 -276Q5025 -276 5036 -273Q5047 -270 5059 -272Q5029 -242 5006.5 -201Q4984 -160 4972 -120.5Q4960 -81 4960 -54Q4960 -24 4980 -24Q4996 -24 5014.5 -42Q5033 -60 5050.5 -87.5Q5068 -115 5083 -143.5Q5098 -172 5107 -193Q5112 -193 5115.5 -192Q5119 -191 5119 -184Q5118 -180 5115.5 -175.5Q5113 -171 5108 -160Q5100 -144 5086 -117Q5072 -90 5053 -62.5Q5034 -35 5012 -16Q4990 3 4966 3Z"/><path class="sm" d="M4969 319Q4917 319 4895 298.5Q4873 278 4873 250Q4873 207 4904.5 170.5Q4936 134 4982 112Q5034 88 5100.5 73Q5167 58 5228 40Q5247 7 5263 -35.5Q5279 -78 5292 -118.5Q5305 -159 5313 -185Q5301 -163 5282.5 -131.5Q5264 -100 5241 -70Q5218 -40 5191.5 -20Q5165 0 5136 0Q5125 0 5109.5 -5Q5094 -10 5082.5 -23.5Q5071 -37 5071 -64Q5071 -90 5087 -121.5Q5103 -153 5119 -184Q5114 -184 5110.5 -185Q5107 -186 5107 -193Q5110 -199 5119 -219Q5128 -239 5139.5 -263Q5151 -287 5160 -305Q5171 -328 5184.5 -337Q5198 -346 5211 -346H5273Q5266 -340 5255.5 -332.5Q5245 -325 5236 -310Q5209 -264 5189 -221.5Q5169 -179 5146 -131Q5135 -108 5130 -89Q5125 -70 5125 -56Q5125 -23 5147 -23Q5171 -23 5205 -62Q5233 -95 5261.5 -140.5Q5290 -186 5316.5 -234.5Q5343 -283 5363 -324Q5374 -346 5402 -346H5457Q5428 -326 5412.5 -294Q5397 -262 5378 -212Q5357 -157 5338 -98Q5319 -39 5296 23Q5345 6 5378 -21Q5411 -48 5436.5 -90.5Q5462 -133 5488 -193Q5500 -193 5500 -184Q5478 -138 5460 -103Q5442 -68 5420 -41.5Q5398 -15 5365 7.5Q5332 30 5280 51Q5256 94 5225.5 140.5Q5195 187 5156.5 227.5Q5118 268 5071.5 293.5Q5025 319 4969 319Z"/><path class="sm" d="M4945 299Q4978 299 5013 279Q5048 259 5081 228.5Q5114 198 5141.5 166.5Q5169 135 5186 111Q5191 104 5197 93Q5203 82 5209 72Q5160 85 5101.5 100.5Q5043 116 5000 135Q4952 155 4924.5 192Q4897 229 4897 258Q4897 276 4908.5 287.5Q4920 299 4945 299Z"/></mask></defs><path d="M196 43Q155 43 118 31Q81 19 57.5 -5Q34 -29 34 -65Q34 -102 66.5 -132Q99 -162 159 -162Q222 -162 278.5 -133.5Q335 -105 398 -72Q451 -123 492.5 -190.5Q534 -258 572.5 -333Q611 -408 652 -482.5Q693 -557 744 -621Q753 -632 762 -643.5Q771 -655 781 -666Q727 -698 665 -715.5Q603 -733 537 -733Q455 -733 385 -712Q315 -691 263.5 -655.5Q212 -620 183 -575.5Q154 -531 154 -484Q154 -442 171.5 -414.5Q189 -387 216 -374Q243 -361 269 -361Q304 -361 329 -374.5Q354 -388 370 -408Q386 -428 394 -447Q402 -466 403 -478Q403 -485 412 -485Q426 -485 423 -468Q418 -428 393 -398.5Q368 -369 333 -352.5Q298 -336 261 -336Q217 -336 181 -352.5Q145 -369 123.5 -402.5Q102 -436 102 -485Q102 -550 137 -601.5Q172 -653 233 -689Q294 -725 373 -744Q452 -763 540 -763Q608 -763 677 -746.5Q746 -730 808 -697Q834 -726 861.5 -748.5Q889 -771 918 -783Q931 -788 939 -788Q945 -788 945 -785Q945 -780 922 -760Q909 -748 891 -723.5Q873 -699 854 -670Q914 -631 960.5 -575.5Q1007 -520 1034 -449.5Q1061 -379 1061 -293Q1061 -209 1032 -146.5Q1003 -84 953 -43Q903 -2 838 18.5Q773 39 701 39Q616 39 543.5 16Q471 -7 409 -36Q360 3 307.5 23Q255 43 196 43ZM786 -563Q765 -530 735 -479.5Q705 -429 668 -370Q631 -311 591 -252Q551 -193 510.5 -141.5Q470 -90 432 -55Q485 -29 549 -10Q613 9 694 9Q786 9 854 -29.5Q922 -68 960 -134.5Q998 -201 998 -285Q998 -394 952 -483.5Q906 -573 829 -633Q816 -612 805 -593.5Q794 -575 786 -563ZM196 12Q247 15 295.5 -6.5Q344 -28 376 -53Q316 -82 265.5 -106Q215 -130 172 -130Q137 -130 118 -109.5Q99 -89 99 -64Q99 -32 124.5 -11Q150 10 196 12ZM1170 0Q1133 0 1118 -21.5Q1103 -43 1103 -71Q1103 -86 1106.5 -101.5Q1110 -117 1115 -130L1182 -301Q1185 -309 1185 -315Q1185 -325 1180 -332.5Q1175 -340 1173 -343L1228 -345Q1243 -346 1249.5 -341.5Q1256 -337 1256 -331Q1256 -325 1249 -309Q1239 -285 1222 -249Q1205 -213 1188.5 -175Q1172 -137 1160.5 -104Q1149 -71 1149 -53Q1149 -40 1155.5 -31Q1162 -22 1178 -22Q1199 -22 1219.5 -38.5Q1240 -55 1258 -81Q1276 -107 1291.5 -137Q1307 -167 1318 -193Q1330 -193 1330 -184Q1320 -159 1304 -127Q1288 -95 1267.5 -66.5Q1247 -38 1222.5 -19Q1198 0 1170 0ZM1259 -407Q1246 -407 1236.5 -417Q1227 -427 1227 -441Q1227 -458 1241 -471.5Q1255 -485 1272 -485Q1286 -485 1296 -476Q1306 -467 1306 -453Q1306 -435 1292 -421Q1278 -407 1259 -407ZM1221 5Q1258 -66 1291 -137.5Q1324 -209 1358 -273Q1378 -309 1391.5 -323.5Q1405 -338 1428 -338Q1436 -338 1445 -335.5Q1454 -333 1463 -333Q1469 -333 1472 -334Q1458 -326 1436 -294.5Q1414 -263 1391 -222Q1368 -181 1350 -145Q1369 -168 1389.5 -191Q1410 -214 1435 -235Q1457 -254 1481.5 -276.5Q1506 -299 1530 -315Q1554 -331 1572 -331Q1579 -331 1581 -330Q1600 -322 1600 -304Q1600 -298 1595 -286Q1582 -252 1561.5 -216.5Q1541 -181 1523 -145Q1538 -163 1560.5 -189Q1583 -215 1606 -235Q1628 -255 1662 -277Q1696 -299 1729 -315Q1762 -331 1782 -331Q1789 -331 1792 -330Q1792 -330 1781 -310.5Q1770 -291 1753.5 -259.5Q1737 -228 1720 -192.5Q1703 -157 1689.5 -124.5Q1676 -92 1672 -70Q1669 -57 1669 -46Q1669 -30 1675 -25Q1681 -20 1688 -20Q1708 -20 1727.5 -37Q1747 -54 1766 -80.5Q1785 -107 1800.5 -137Q1816 -167 1827 -193Q1839 -193 1839 -184Q1828 -157 1811.5 -124.5Q1795 -92 1774 -63Q1753 -34 1728 -15Q1703 4 1674 4Q1653 4 1634.5 -10Q1616 -24 1616 -62Q1616 -103 1635.5 -144Q1655 -185 1676 -219Q1686 -236 1686 -246Q1686 -258 1674 -258Q1664 -258 1646.5 -248Q1629 -238 1603 -213Q1587 -198 1565.5 -171.5Q1544 -145 1522 -114Q1500 -83 1484 -53Q1468 -23 1463 0Q1448 0 1439 -12.5Q1430 -25 1430 -42Q1430 -45 1430 -48Q1430 -51 1431 -55Q1436 -86 1447 -107.5Q1458 -129 1472 -158Q1479 -171 1488 -188.5Q1497 -206 1504 -222.5Q1511 -239 1511 -250Q1511 -260 1503 -260Q1494 -260 1479.5 -251Q1465 -242 1452 -230.5Q1439 -219 1432 -213Q1407 -189 1371.5 -144Q1336 -99 1294 -16Q1288 -5 1280 -2.5Q1272 0 1255 0Q1244 0 1236.5 0.5Q1229 1 1221 5ZM2044 3Q2021 3 2003.5 -10Q1986 -23 1986 -63Q1986 -80 1988.5 -95Q1991 -110 1995 -127Q1986 -112 1970 -90Q1954 -68 1934.5 -47Q1915 -26 1894.5 -12Q1874 2 1856 2Q1830 2 1814 -21.5Q1798 -45 1798 -83Q1798 -124 1817 -171Q1836 -218 1869 -261Q1902 -304 1945 -331Q1988 -358 2035 -358Q2058 -358 2079 -350.5Q2100 -343 2116 -326Q2123 -319 2123 -310Q2123 -304 2118 -300Q2113 -296 2105 -298Q2094 -333 2058 -333Q2041 -333 2019 -322Q1992 -308 1961.5 -277.5Q1931 -247 1904.5 -208.5Q1878 -170 1861 -131Q1844 -92 1844 -60Q1844 -27 1869 -27Q1891 -27 1914.5 -48Q1938 -69 1959.5 -100.5Q1981 -132 1999 -163Q2017 -194 2027 -213Q2042 -240 2055 -258Q2068 -276 2092 -276Q2103 -276 2114 -273Q2125 -270 2137 -272Q2107 -242 2084.5 -201Q2062 -160 2050 -120.5Q2038 -81 2038 -54Q2038 -24 2058 -24Q2074 -24 2092.5 -42Q2111 -60 2128.5 -87.5Q2146 -115 2161 -143.5Q2176 -172 2185 -193Q2190 -193 2193.5 -192Q2197 -191 2197 -184Q2196 -180 2193.5 -175.5Q2191 -171 2186 -160Q2178 -144 2164 -117Q2150 -90 2131 -62.5Q2112 -35 2090 -16Q2068 3 2044 3ZM2186 -196Q2194 -213 2207 -250.5Q2220 -288 2234 -334Q2248 -380 2255 -421Q2258 -437 2266 -444.5Q2274 -452 2283 -452Q2296 -452 2307 -439.5Q2318 -427 2318 -404Q2318 -376 2301.5 -356Q2285 -336 2261 -318Q2271 -317 2282 -316.5Q2293 -316 2306 -316Q2353 -316 2399 -322Q2401 -316 2401 -313Q2401 -300 2393.5 -280Q2386 -260 2378 -244Q2374 -235 2362 -211.5Q2350 -188 2336 -158.5Q2322 -129 2312.5 -100.5Q2303 -72 2303 -52Q2303 -26 2323 -26Q2342 -26 2376 -70.5Q2410 -115 2444 -193Q2456 -193 2456 -184Q2445 -157 2428.5 -125Q2412 -93 2392 -64.5Q2372 -36 2349 -17.5Q2326 1 2301 1Q2282 1 2263 -14.5Q2244 -30 2244 -65Q2244 -96 2256 -125.5Q2268 -155 2283 -181Q2298 -207 2310 -227Q2322 -247 2322 -259Q2322 -277 2299.5 -285Q2277 -293 2241 -294Q2223 -248 2214 -226Q2205 -204 2197 -184Q2181 -184 2186 -196ZM2472 0Q2435 0 2420 -21.5Q2405 -43 2405 -71Q2405 -86 2408.5 -101.5Q2412 -117 2417 -130L2484 -301Q2487 -309 2487 -315Q2487 -325 2482 -332.5Q2477 -340 2475 -343L2530 -345Q2545 -346 2551.5 -341.5Q2558 -337 2558 -331Q2558 -325 2551 -309Q2541 -285 2524 -249Q2507 -213 2490.5 -175Q2474 -137 2462.5 -104Q2451 -71 2451 -53Q2451 -40 2457.5 -31Q2464 -22 2480 -22Q2501 -22 2521.5 -38.5Q2542 -55 2560 -81Q2578 -107 2593.5 -137Q2609 -167 2620 -193Q2632 -193 2632 -184Q2622 -159 2606 -127Q2590 -95 2569.5 -66.5Q2549 -38 2524.5 -19Q2500 0 2472 0ZM2561 -407Q2548 -407 2538.5 -417Q2529 -427 2529 -441Q2529 -458 2543 -471.5Q2557 -485 2574 -485Q2588 -485 2598 -476Q2608 -467 2608 -453Q2608 -435 2594 -421Q2580 -407 2561 -407ZM2680 0Q2639 0 2619.5 -29.5Q2600 -59 2600 -101Q2600 -140 2615 -182Q2631 -228 2659.5 -266Q2688 -304 2722.5 -327.5Q2757 -351 2791 -351Q2832 -351 2851.5 -323Q2871 -295 2871 -252Q2871 -222 2861 -189Q2851 -156 2834 -124Q2847 -111 2871 -111Q2899 -111 2919 -129Q2939 -147 2958 -193Q2970 -193 2970 -184Q2951 -138 2926.5 -116.5Q2902 -95 2864 -96Q2841 -96 2826 -109Q2798 -63 2759.5 -31.5Q2721 0 2680 0ZM2694 -22Q2717 -22 2740 -41.5Q2763 -61 2782 -86Q2801 -111 2809 -129Q2793 -158 2790.5 -172.5Q2788 -187 2788 -194Q2788 -213 2798 -223Q2808 -233 2818 -233Q2832 -233 2842 -221Q2844 -232 2845 -241.5Q2846 -251 2846 -260Q2846 -286 2836.5 -302.5Q2827 -319 2807 -319Q2786 -319 2763 -301Q2740 -283 2719.5 -253Q2699 -223 2684 -186Q2671 -155 2664 -127.5Q2657 -100 2657 -77Q2657 -52 2666 -37Q2675 -22 2694 -22ZM3588 125Q3558 125 3538.5 103Q3519 81 3523 20Q3527 -43 3562 -142Q3597 -241 3653 -375Q3671 -418 3689.5 -471Q3708 -524 3721 -577.5Q3734 -631 3734 -674Q3734 -704 3726.5 -726.5Q3719 -749 3700 -760Q3678 -774 3653 -780Q3628 -786 3600 -786Q3537 -786 3467.5 -757Q3398 -728 3333.5 -677.5Q3269 -627 3218.5 -563Q3168 -499 3142 -430Q3127 -389 3120 -353Q3113 -317 3113 -288Q3113 -233 3133.5 -196.5Q3154 -160 3187.5 -142.5Q3221 -125 3260 -125Q3297 -125 3330 -138Q3373 -154 3407 -192Q3441 -230 3461 -276.5Q3481 -323 3481 -362Q3481 -396 3463.5 -419Q3446 -442 3406 -442Q3400 -442 3394.5 -442Q3389 -442 3382 -440Q3378 -439 3375 -439Q3372 -439 3370 -439Q3361 -439 3361 -443Q3361 -449 3380 -456Q3411 -466 3438 -466Q3485 -466 3508 -438.5Q3531 -411 3531 -369Q3531 -327 3508 -278.5Q3485 -230 3440.5 -186Q3396 -142 3329 -114Q3293 -99 3255 -99Q3203 -99 3157 -126Q3111 -153 3082 -203Q3053 -253 3053 -321Q3053 -354 3061 -390Q3069 -426 3086 -466Q3119 -543 3176 -606.5Q3233 -670 3303.5 -716.5Q3374 -763 3448 -788Q3522 -813 3589 -813Q3648 -813 3696 -792Q3749 -769 3770.5 -726.5Q3792 -684 3792 -631Q3792 -573 3772.5 -507.5Q3753 -442 3725 -379Q3694 -308 3664 -231Q3634 -154 3612 -85Q3590 -16 3581 30Q3579 41 3578 49.5Q3577 58 3577 64Q3577 99 3600 99Q3614 99 3633 87Q3670 65 3708 21Q3746 -23 3783.5 -79.5Q3821 -136 3856 -195.5Q3891 -255 3923 -308Q3955 -361 3981 -398Q3997 -420 4011 -430.5Q4025 -441 4035 -441Q4056 -441 4056 -409Q4056 -390 4047 -363Q4034 -325 4012 -276.5Q3990 -228 3971 -178.5Q3952 -129 3946 -86Q3945 -75 3944.5 -66.5Q3944 -58 3944 -49Q3944 3 3965 25.5Q3986 48 4020 48Q4059 48 4108.5 23Q4158 -2 4208 -43.5Q4258 -85 4298.5 -135Q4339 -185 4360 -235Q4383 -290 4395 -342Q4407 -394 4407 -437Q4407 -506 4377 -549.5Q4347 -593 4283 -593Q4278 -593 4272 -592.5Q4266 -592 4259 -591Q4235 -585 4224 -585Q4211 -585 4211 -591Q4211 -599 4231 -609Q4251 -619 4273 -615Q4321 -619 4363.5 -593.5Q4406 -568 4432 -517.5Q4458 -467 4458 -395Q4458 -358 4450 -315Q4442 -272 4423 -225Q4398 -162 4353 -108Q4308 -54 4252.5 -13Q4197 28 4139.5 50.5Q4082 73 4032 73Q3975 73 3936.5 37.5Q3898 2 3898 -77Q3898 -110 3904 -144Q3910 -178 3918 -204Q3901 -176 3873 -134.5Q3845 -93 3809.5 -48Q3774 -3 3736 36.5Q3698 76 3660 100.5Q3622 125 3588 125ZM4491 -196Q4499 -213 4512 -250.5Q4525 -288 4539 -334Q4553 -380 4560 -421Q4563 -437 4571 -444.5Q4579 -452 4588 -452Q4601 -452 4612 -439.5Q4623 -427 4623 -404Q4623 -376 4606.5 -356Q4590 -336 4566 -318Q4576 -317 4587 -316.5Q4598 -316 4611 -316Q4658 -316 4704 -322Q4706 -316 4706 -313Q4706 -300 4698.5 -280Q4691 -260 4683 -244Q4679 -235 4667 -211.5Q4655 -188 4641 -158.5Q4627 -129 4617.5 -100.5Q4608 -72 4608 -52Q4608 -26 4628 -26Q4647 -26 4681 -70.5Q4715 -115 4749 -193Q4761 -193 4761 -184Q4750 -157 4733.5 -125Q4717 -93 4697 -64.5Q4677 -36 4654 -17.5Q4631 1 4606 1Q4587 1 4568 -14.5Q4549 -30 4549 -65Q4549 -96 4561 -125.5Q4573 -155 4588 -181Q4603 -207 4615 -227Q4627 -247 4627 -259Q4627 -277 4604.5 -285Q4582 -293 4546 -294Q4528 -248 4519 -226Q4510 -204 4502 -184Q4486 -184 4491 -196ZM4966 3Q4943 3 4925.5 -10Q4908 -23 4908 -63Q4908 -80 4910.5 -95Q4913 -110 4917 -127Q4908 -112 4892 -90Q4876 -68 4856.5 -47Q4837 -26 4816.5 -12Q4796 2 4778 2Q4752 2 4736 -21.5Q4720 -45 4720 -83Q4720 -124 4739 -171Q4758 -218 4791 -261Q4824 -304 4867 -331Q4910 -358 4957 -358Q4980 -358 5001 -350.5Q5022 -343 5038 -326Q5045 -319 5045 -310Q5045 -304 5040 -300Q5035 -296 5027 -298Q5016 -333 4980 -333Q4963 -333 4941 -322Q4914 -308 4883.5 -277.5Q4853 -247 4826.5 -208.5Q4800 -170 4783 -131Q4766 -92 4766 -60Q4766 -27 4791 -27Q4813 -27 4836.5 -48Q4860 -69 4881.5 -100.5Q4903 -132 4921 -163Q4939 -194 4949 -213Q4964 -240 4977 -258Q4990 -276 5014 -276Q5025 -276 5036 -273Q5047 -270 5059 -272Q5029 -242 5006.5 -201Q4984 -160 4972 -120.5Q4960 -81 4960 -54Q4960 -24 4980 -24Q4996 -24 5014.5 -42Q5033 -60 5050.5 -87.5Q5068 -115 5083 -143.5Q5098 -172 5107 -193Q5112 -193 5115.5 -192Q5119 -191 5119 -184Q5118 -180 5115.5 -175.5Q5113 -171 5108 -160Q5100 -144 5086 -117Q5072 -90 5053 -62.5Q5034 -35 5012 -16Q4990 3 4966 3ZM4969 319Q4917 319 4895 298.5Q4873 278 4873 250Q4873 207 4904.5 170.5Q4936 134 4982 112Q5034 88 5100.5 73Q5167 58 5228 40Q5247 7 5263 -35.5Q5279 -78 5292 -118.5Q5305 -159 5313 -185Q5301 -163 5282.5 -131.5Q5264 -100 5241 -70Q5218 -40 5191.5 -20Q5165 0 5136 0Q5125 0 5109.5 -5Q5094 -10 5082.5 -23.5Q5071 -37 5071 -64Q5071 -90 5087 -121.5Q5103 -153 5119 -184Q5114 -184 5110.5 -185Q5107 -186 5107 -193Q5110 -199 5119 -219Q5128 -239 5139.5 -263Q5151 -287 5160 -305Q5171 -328 5184.5 -337Q5198 -346 5211 -346H5273Q5266 -340 5255.5 -332.5Q5245 -325 5236 -310Q5209 -264 5189 -221.5Q5169 -179 5146 -131Q5135 -108 5130 -89Q5125 -70 5125 -56Q5125 -23 5147 -23Q5171 -23 5205 -62Q5233 -95 5261.5 -140.5Q5290 -186 5316.5 -234.5Q5343 -283 5363 -324Q5374 -346 5402 -346H5457Q5428 -326 5412.5 -294Q5397 -262 5378 -212Q5357 -157 5338 -98Q5319 -39 5296 23Q5345 6 5378 -21Q5411 -48 5436.5 -90.5Q5462 -133 5488 -193Q5500 -193 5500 -184Q5478 -138 5460 -103Q5442 -68 5420 -41.5Q5398 -15 5365 7.5Q5332 30 5280 51Q5256 94 5225.5 140.5Q5195 187 5156.5 227.5Q5118 268 5071.5 293.5Q5025 319 4969 319ZM4945 299Q4978 299 5013 279Q5048 259 5081 228.5Q5114 198 5141.5 166.5Q5169 135 5186 111Q5191 104 5197 93Q5203 82 5209 72Q5160 85 5101.5 100.5Q5043 116 5000 135Q4952 155 4924.5 192Q4897 229 4897 258Q4897 276 4908.5 287.5Q4920 299 4945 299Z" fill="url(#sigG)" mask="url(#sigM)"/></svg></h1></div>
-    <span class="rule"></span>
-    <p class="tag">Business Administration · Software</p>
-    <p class="sub">Finding and fixing friction in school and office admin.</p>
-    <div class="cta"><a class="btn" href="#work">See my work</a><a class="btn btn-ghost" href="#journal">Read the journal</a></div>
+    <div class="hero-txt">
+      <p class="hi"><span class="pr">&gt;</span> hello, world. I'm</p>
+      <h1 class="name"><span class="sr">Dimario Wray</span><span class="typed" id="typed" aria-hidden="true">Dimario Wray</span><i class="cur" id="cur" aria-hidden="true"></i></h1>
+      <p class="tag">Business Administration <b>/</b> Software</p>
+      <p class="sub">Finding and fixing friction in school and office admin.</p>
+      <div class="cta"><a class="btn" href="#work">See my work</a><a class="btn btn-ghost" href="#journal">Read the journal</a></div>
+    </div>
+    <figure class="hero-art">
+      <div class="art-bar" aria-hidden="true"><i></i><i></i><i></i><span>monogram.dat</span></div>
+      <canvas id="dots" width="440" height="440" role="img" aria-label="The letters DW drawn in glowing amber dots, with a blinking cursor"></canvas>
+      <figcaption>fig. 01 · move through the dots</figcaption>
+    </figure>
     <a class="down" href="#about" aria-label="Scroll to about"><svg><use href="#chev"/></svg></a>
   </section>
 
   <section class="sec" id="about"><div class="col">
-    <p class="label reveal"><b>01</b> · about</p>
+    <p class="label reveal"><b>01</b> <span>~/</span>about</p>
     <h2 class="hand">Hi, I'm Mario.</h2>
     <p class="lead reveal">I'm still early on this road, and I'm learning as I go.</p>
     <p class="soft reveal">I did a HEART/NSTA traineeship in a school office: front desk, vouchers and receipts, inventory, filing and records. A lot of that work took longer than it needed to, so I started trying to build small tools to help. Some of them work well. Some are still rough around the edges.</p>
@@ -463,26 +594,27 @@ html.locked, html.locked body { overflow: hidden; }
   </div></section>
 
   <section class="sec" id="how"><div class="col wide">
-    <p class="label reveal"><b>02</b> · how I work</p>
+    <p class="label reveal"><b>02</b> <span>~/</span>how-i-work</p>
     <h2 class="hand">Notice, plan, build, launch.</h2>
     <ol class="steps"><li class="glass reveal"><svg viewBox="0 0 48 48"><circle cx="21" cy="21" r="12"/><path d="M30 30l11 11"/><path d="M15 20c2-4 7-5 10-2"/></svg><h3><b>01</b>Notice</h3><p>Spot the part of the work that slows everybody down.</p></li><li class="glass reveal"><svg viewBox="0 0 48 48"><path d="M8 40l4-12L32 8l8 8-20 20z"/><path d="M28 12l8 8"/><path d="M8 40l10-3"/></svg><h3><b>02</b>Plan</h3><p>Work out what the tool should do, and keep it simple.</p></li><li class="glass reveal"><svg viewBox="0 0 48 48"><path d="M16 14L6 24l10 10"/><path d="M32 14l10 10-10 10"/><path d="M27 9l-6 30"/></svg><h3><b>03</b>Build</h3><p>Build it one step at a time, and make sure I understand every part.</p></li><li class="glass reveal"><svg viewBox="0 0 48 48"><path d="M24 4c8 6 10 16 6 26H18C14 20 16 10 24 4z"/><circle cx="24" cy="18" r="3"/><path d="M18 30l-6 6 7-1M30 30l6 6-7-1"/><path d="M22 38l2 6 2-6"/></svg><h3><b>04</b>Launch</h3><p>Put it out early, hear what people think, and keep fixing it.</p></li></ol>
+    <div class="win reveal"><p class="win-cap"><span>$</span> try it: pick a task, then press Run</p><div class="screen"><div class="bar"><i></i><i></i><i></i><span>transcripta.js</span><button class="run" type="button" id="runBtn" aria-label="Run the code">&#9654; Run</button></div><pre class="code" id="codePre"><span class="l"><span class="k">const</span> <span class="f">fixFriction</span> = (task) =&gt; {</span><span class="l">  <span class="k">if</span> (task.isManual) {</span><span class="l">    <span class="k">return</span> <span class="f">automate</span>(task);</span><span class="l">  }</span><span class="l">  <span class="c">// school + office admin</span></span><span class="l">  <span class="k">return</span> {</span><span class="l">    status: <span class="s">"done"</span>,</span><span class="l">    saved: <span class="b">true</span>,</span><span class="l">  };</span><span class="l">};</span><span class="l"><i class="caret"></i></span></pre><div class="tasks" role="group" aria-label="Pick a task"><button type="button" data-task="transcripts" data-proj="transcripta" data-name="Transcripta" aria-pressed="true">transcripts</button><button type="button" data-task="inventory" data-proj="inventoria" data-name="Inventoria" aria-pressed="false">inventory</button><button type="button" data-task="letters" data-proj="letterforge" data-name="LetterForge" aria-pressed="false">letters</button><button type="button" data-task="exam papers" data-proj="setwork" data-name="Setwork" aria-pressed="false">exam papers</button></div><div class="term" id="term" aria-live="polite"><span class="dim">pick a task, then press Run</span></div></div></div>
   </div></section>
 
   <section class="sec" id="work"><div class="col wide">
-    <p class="label reveal"><b>03</b> · work</p>
+    <p class="label reveal"><b>03</b> <span>~/</span>work</p>
     <h2 class="hand">Things I've built so far.</h2>
     <p class="soft reveal">Some are live, some are still in progress. Tap any of them for a small demo and the full story: how it's built, how it's kept secure, and what's next.</p>
-    <div class="work"><article class="tile glass reveal big" data-proj="transcripta"><div class="row"><span class="num">01</span><span class="badge live"><i></i>Live · one school</span></div><h3>Transcripta</h3><p>Turns a student's grades into a finished school transcript, working out yearly GPAs and CSEC/CAPE pass codes, then filling the school's own Word template.</p><div class="stack"><span>JavaScript</span><span>Supabase</span><span>Word .docx</span><span>Vercel</span></div><button class="open" type="button">Try the demo <b>→</b></button></article><article class="tile glass reveal" data-proj="inventoria"><div class="row"><span class="num">02</span><span class="badge live"><i></i>Deployed</span></div><h3>Inventoria</h3><p>Inventory management that replaces the spreadsheets admin offices use to track what they own: one master list with numbering that looks after itself.</p><div class="stack"><span>React</span><span>Vite</span><span>Tailwind CSS</span><span>Vercel</span></div><button class="open" type="button">Try the demo <b>→</b></button></article><article class="tile glass reveal" data-proj="setwork"><div class="row"><span class="num">03</span><span class="badge">V1 built · paused</span></div><h3>Setwork</h3><p>Exam and test paper formatting for teachers: type the questions in and get a clean, properly laid-out paper out, in PDF or Word.</p><div class="stack"><span>React</span><span>Vite</span><span>Tailwind CSS</span></div><button class="open" type="button">Try the demo <b>→</b></button></article><article class="tile glass reveal" data-proj="letterforge"><div class="row"><span class="num">04</span><span class="badge">In progress</span></div><h3>LetterForge</h3><p>Reusable letter templates: upload a Word letter once, mark the parts that change, then fill it and export it with the formatting untouched.</p><div class="stack"><span>React</span><span>Vite</span><span>Tailwind CSS</span></div><button class="open" type="button">Try the demo <b>→</b></button></article><article class="tile glass reveal" data-proj="site"><div class="row"><span class="num">05</span><span class="badge live"><i></i>You're on it</span></div><h3>dimariowray.com</h3><p>This site: one hand-written page with no framework and strict security settings. A pen writes the name, and the ink follows you down.</p><div class="stack"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Vercel</span></div><button class="open" type="button">See how it's built <b>→</b></button></article></div>
+    <div class="work"><article class="tile glass reveal big" data-proj="transcripta"><div class="row"><span class="num">01</span><span class="badge live"><i></i>Live · one school</span></div><h3>Transcripta</h3><p>Turns a student's grades into a finished school transcript, working out yearly GPAs and CSEC/CAPE pass codes, then filling the school's own Word template.</p><div class="stack"><span>JavaScript</span><span>Supabase</span><span>Word .docx</span><span>Vercel</span></div><button class="open" type="button">Try the demo <b>→</b></button></article><article class="tile glass reveal" data-proj="inventoria"><div class="row"><span class="num">02</span><span class="badge live"><i></i>Deployed</span></div><h3>Inventoria</h3><p>Inventory management that replaces the spreadsheets admin offices use to track what they own: one master list with numbering that looks after itself.</p><div class="stack"><span>React</span><span>Vite</span><span>Tailwind CSS</span><span>Vercel</span></div><button class="open" type="button">Try the demo <b>→</b></button></article><article class="tile glass reveal" data-proj="setwork"><div class="row"><span class="num">03</span><span class="badge">V1 built · paused</span></div><h3>Setwork</h3><p>Exam and test paper formatting for teachers: type the questions in and get a clean, properly laid-out paper out, in PDF or Word.</p><div class="stack"><span>React</span><span>Vite</span><span>Tailwind CSS</span></div><button class="open" type="button">Try the demo <b>→</b></button></article><article class="tile glass reveal" data-proj="letterforge"><div class="row"><span class="num">04</span><span class="badge">In progress</span></div><h3>LetterForge</h3><p>Reusable letter templates: upload a Word letter once, mark the parts that change, then fill it and export it with the formatting untouched.</p><div class="stack"><span>React</span><span>Vite</span><span>Tailwind CSS</span></div><button class="open" type="button">Try the demo <b>→</b></button></article><article class="tile glass reveal" data-proj="site"><div class="row"><span class="num">05</span><span class="badge live"><i></i>You're on it</span></div><h3>dimariowray.com</h3><p>This site: one hand-written page with no framework and strict security settings, styled like an old terminal.</p><div class="stack"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Vercel</span></div><button class="open" type="button">See how it's built <b>→</b></button></article></div>
   </div></section>
 
   <section class="sec" id="journal"><div class="col">
-    <p class="label reveal"><b>04</b> · journal</p>
+    <p class="label reveal"><b>04</b> <span>~/</span>journal</p>
     <h2 class="hand">The journey so far.</h2>
     <ul class="log"><li class="reveal"><span class="when">Next</span><div><h3>Keep learning</h3><p>Keep building, keep writing it down, and keep getting better. Cloud and security is where I hope to end up.</p></div></li><li class="reveal"><span class="when">Dec 2026</span><div><h3>Launched this portfolio and build journal</h3><p>A home for every project and a record of how each one gets made.</p></div></li><li class="reveal"><span class="when">Dec 2026</span><div><h3>Completed the admin traineeship</h3><p>Finished the HEART/NSTA traineeship and sat the NVQ-J Business Administration Level 2 exams; certificate pending.</p></div></li><li class="reveal"><span class="when">2026</span><div><h3>Transcripta went live</h3><p>Its own site and app went up, it's in use at one school, and a second school's template was tested end to end.</p></div></li><li class="reveal"><span class="when">2026</span><div><h3>Inventoria deployed</h3><p>The inventory tool went from running on my laptop to a live link on Vercel.</p></div></li><li class="reveal"><span class="when">Sept 2026</span><div><h3>Started a BSc in Information Technology</h3><p>University of the Commonwealth Caribbean, studied asynchronously.</p></div></li><li class="reveal"><span class="when">2026</span><div><h3>Setwork version 1</h3><p>The first tool I built: an exam-paper formatter for teachers, with a CSEC-style template and PDF and Word export.</p></div></li><li class="reveal"><span class="when">Dec 2025</span><div><h3>Started the HEART/NSTA traineeship</h3><p>Front desk, reconciliation, inventory, records and correspondence: where the problems I build for came from.</p></div></li></ul>
   </div></section>
 
   <section class="sec end" id="contact"><div class="col">
-    <p class="label reveal"><b>05</b> · contact</p>
+    <p class="label reveal"><b>05</b> <span>~/</span>contact</p>
     <h2 class="hand">Say hi.</h2>
     <p class="soft reveal">Got a question, some feedback, or an opportunity? I'd really like to hear it. Feedback helps me get better.</p>
     <div class="cta reveal"><button class="btn" type="button" data-open>Send a message</button><a class="btn btn-ghost" href="https://github.com/wraya2152-del" target="_blank" rel="noopener">GitHub ↗</a></div>
@@ -490,12 +622,8 @@ html.locked, html.locked body { overflow: hidden; }
   </div></section>
 </main>
 
-<div class="pen" id="pen" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><linearGradient id="barrel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1a120c"/><stop offset=".45" stop-color="#4a3424"/><stop offset="1" stop-color="#140d08"/></linearGradient><linearGradient id="gold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8f6a2a"/><stop offset=".5" stop-color="#f1d28a"/><stop offset="1" stop-color="#8f6a2a"/></linearGradient></defs>
-<g transform="rotate(40 60 60)"><path d="M60 118 L52 96 L68 96 Z" fill="url(#gold)"/><line x1="60" y1="117" x2="60" y2="102" stroke="#3a2a0e" stroke-width="1"/><circle cx="60" cy="101" r="1.6" fill="#3a2a0e"/>
-<rect x="51" y="86" width="18" height="11" rx="2" fill="#1a120c"/><rect x="50" y="18" width="20" height="70" rx="9" fill="url(#barrel)"/><rect x="49.5" y="60" width="21" height="5" fill="url(#gold)"/>
-<rect x="66" y="22" width="4" height="34" rx="2" fill="url(#gold)"/><rect x="50" y="6" width="20" height="16" rx="8" fill="url(#barrel)"/></g></svg></div>
 
-<footer class="footer"><span class="brand">Dimario Wray</span><p>© 2026 · Built in Jamaica</p></footer>
+<footer class="footer"><span class="brand">dimario<b>@</b>wray</span><p><a href="/links">all my links</a> · © 2026 · Built in Jamaica</p></footer>
 
 <div class="join-modal" id="joinModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
   <div class="modal-card glass">
@@ -627,10 +755,10 @@ html.locked, html.locked body { overflow: hidden; }
     },
     site: {
       num: '05', badge: "You're on it", live: true, title: 'dimariowray.com',
-      sum: 'This site: a desk, a pen and the journal, hand-written from scratch and locked down tight.',
-      overview: ['A place to show the work and keep a record of how each project gets made.', 'It is one hand-written page with no framework. The desk is drawn in CSS, a pen writes the name, and an ink line follows you down the page, all kept light so it stays smooth on phones.'],
-      features: ['Opening screen that scales to fit any window, from phones to big monitors', 'Every project with a live demo and a full breakdown', 'A dated journal of milestones', 'A one-question-at-a-time contact form', 'Finger-sized buttons and a layout that reads well on phones'],
-      build: [['Framework', 'None: plain HTML, CSS and JavaScript in a single page'], ['Build step', 'A small Python script that writes the page and its security settings'], ['Animation', 'CSS for the writing; one SVG ink line that follows the scroll'], ['Hosting', 'Vercel, with the domain on Cloudflare'], ['Contact', 'Formspree, delivering to email']],
+      sum: 'This site: an old-terminal look, a dot-matrix monogram and the journal, hand-written from scratch and locked down tight.',
+      overview: ['A place to show the work and keep a record of how each project gets made.', 'It is one hand-written page with no framework. The name types itself out, the DW monogram is drawn dot by dot on a canvas and scatters when you move through it, and a link page sits at /links for Instagram, all kept light so it stays smooth on phones.'],
+      features: ['Opening screen that scales to fit any window, from phones to big monitors', 'A link-in-bio page at /links for Instagram', 'Every project with a live demo and a full breakdown', 'A dated journal of milestones', 'A one-question-at-a-time contact form', 'Finger-sized buttons and a layout that reads well on phones'],
+      build: [['Framework', 'None: plain HTML, CSS and JavaScript in a single page'], ['Build step', 'A small Python script that writes the page and its security settings'], ['Animation', 'A typed-out name and one small canvas for the dot-matrix monogram, paused when off screen'], ['Hosting', 'Vercel, with the domain on Cloudflare'], ['Contact', 'Formspree, delivering to email']],
       security: ["<b>Only this page's own code can run.</b> A strict Content Security Policy allows the exact script and styles of each build, matched by fingerprint (hash).", "<b>Can't be framed or sniffed.</b> Headers block other sites from embedding it and stop browsers guessing file types.", '<b>Private by default.</b> No cookies and no tracking; the referrer is trimmed and device features like camera and location are switched off.', '<b>Isolated</b> from other sites with cross-origin protections.', '<b>Protected domain.</b> DNSSEC is on, and email is guarded with SPF and DMARC so no one can easily send mail pretending to be the site.', '<b>Spam-guarded form</b> with a hidden trap field, plus a published security contact (security.txt).'],
       status: 'Live, and growing with every project and journal entry.',
       next: ['More projects and journal entries as they ship', 'Screenshots and recordings from the real tools'],
@@ -898,129 +1026,155 @@ html.locked, html.locked body { overflow: hidden; }
       .then(function () { clearTimeout(slow); clearTimeout(cut); sendBtn.disabled = false; });
   });
 
-  // ================= the pen: writes the name, then rides the ink line down the page =================
+  // ---------- dot-matrix monogram: "DW_" on an amber pixel grid ----------
+  function dotMatrix(cv, opt) {
+    if (!cv || !cv.getContext) return;
+    opt = opt || {};
+    var ctx = cv.getContext('2d'), N = opt.grid || 44, lit = [], curDots = [], grid = null;
+    var hideCur = false, S = 0, cell = 0, dpr = 1, mx = -1e4, my = -1e4, raf = 0, onScreen = true, t0 = 0, built = false;
+    var still = !opt.animate || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+    function sample() {
+      var o = document.createElement('canvas'), c = o.getContext('2d'), R = 4;
+      o.width = o.height = N * R;
+      c.font = '100px VT323, ui-monospace, monospace';
+      var w = c.measureText('DW_').width || 150, fs = Math.floor(100 * (N * R * .9) / w);
+      c.font = fs + 'px VT323, ui-monospace, monospace';
+      c.textBaseline = 'middle'; c.fillStyle = '#fff';
+      var dwW = c.measureText('DW').width, all = c.measureText('DW_').width, x0 = (N * R - all) / 2;
+      c.fillText('DW_', x0, N * R * .5);
+      var d = c.getImageData(0, 0, N * R, N * R).data, out = [];
+      for (var gy = 0; gy < N; gy++) for (var gx = 0; gx < N; gx++) {
+        var a = d[((gy * R + R / 2) * N * R + gx * R + R / 2) * 4 + 3];
+        if (a > 120) out.push({ gx: gx, gy: gy, cur: gx * R > x0 + dwW + R });
+      }
+      if (out.length) { // centre the monogram on the grid
+        var y0 = 1e9, y1 = -1e9; out.forEach(function (p) { y0 = Math.min(y0, p.gy); y1 = Math.max(y1, p.gy); });
+        var sh = Math.round((N - 1 - y1 - y0) / 2); out.forEach(function (p) { p.gy += sh; });
+      }
+      return out;
+    }
+
+    function layout() {
+      var r = cv.getBoundingClientRect();
+      S = Math.max(40, Math.round(r.width)); dpr = Math.min(2, window.devicePixelRatio || 1);
+      cv.width = Math.round(S * dpr); cv.height = Math.round(S * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      cell = S / N;
+      grid = document.createElement('canvas'); grid.width = cv.width; grid.height = cv.height;
+      var g = grid.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.fillStyle = 'rgba(255,176,0,.09)';
+      var q = cell * .62, o = (cell - q) / 2;
+      for (var y = 0; y < N; y++) for (var x = 0; x < N; x++) g.fillRect(x * cell + o, y * cell + o, q, q);
+      lit.forEach(function (p) { p.hx = p.gx * cell; p.hy = p.gy * cell; if (still || !built) { p.x = p.hx; p.y = p.hy; } });
+    }
+
+    function build() {
+      var pts = sample();
+      lit = []; curDots = [];
+      pts.forEach(function (p) {
+        p.ph = Math.random() * 6.28; p.sp = .6 + Math.random() * 1.2; p.vx = 0; p.vy = 0;
+        (p.cur ? curDots : lit).push(p);
+      });
+      lit = lit.concat(curDots);
+      layout();
+      if (!still) lit.forEach(function (p) {
+        var a = Math.random() * 6.28, d = S * (.35 + Math.random() * .5);
+        p.x = S / 2 + Math.cos(a) * d; p.y = S / 2 + Math.sin(a) * d;
+      });
+      built = true; t0 = performance.now();
+      draw(t0);
+      if (!still) loop();
+    }
+
+    function draw(now) {
+      var t = (now - t0) / 1000, q = cell * .62, o = (cell - q) / 2;
+      ctx.clearRect(0, 0, S, S);
+      ctx.drawImage(grid, 0, 0, S, S);
+      var scan = (t * .22 % 1.4 - .2) * S, blinkOn = still ? true : (Math.floor(t * 1.9) % 2 === 0);
+      ctx.fillStyle = '#ffb000';
+      for (var i = 0; i < lit.length; i++) {
+        var p = lit[i];
+        if (p.cur && (hideCur || !blinkOn)) continue;
+        var a = still ? .95 : .78 + .22 * Math.sin(t * p.sp * 2 + p.ph);
+        var dy = Math.abs(p.y - scan); if (!still && dy < cell * 3) a = Math.min(1, a + .35 * (1 - dy / (cell * 3)));
+        ctx.globalAlpha = a * .22; ctx.fillRect(p.x + o - cell * .22, p.y + o - cell * .22, q + cell * .44, q + cell * .44);
+        ctx.globalAlpha = a; ctx.fillRect(p.x + o, p.y + o, q, q);
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    function step(now) {
+      raf = 0;
+      if (!onScreen || document.hidden) return;
+      var R = cell * 7, R2 = R * R;
+      for (var i = 0; i < lit.length; i++) {
+        var p = lit[i];
+        p.vx += (p.hx - p.x) * .045; p.vy += (p.hy - p.y) * .045;
+        var dx = p.x + cell / 2 - mx, dy = p.y + cell / 2 - my, d2 = dx * dx + dy * dy;
+        if (d2 < R2 && d2 > .01) { var d = Math.sqrt(d2), f = (1 - d / R) * cell * .9; p.vx += dx / d * f; p.vy += dy / d * f; }
+        p.vx *= .82; p.vy *= .82; p.x += p.vx; p.y += p.vy;
+      }
+      draw(now);
+      loop();
+    }
+    function loop() { if (!raf) raf = requestAnimationFrame(step); }
+
+    if (!still) {
+      cv.addEventListener('pointermove', function (e) { var r = cv.getBoundingClientRect(); mx = (e.clientX - r.left) * S / r.width; my = (e.clientY - r.top) * S / r.height; });
+      cv.addEventListener('pointerleave', function () { mx = my = -1e4; });
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { onScreen = es[0].isIntersecting; if (onScreen && built) loop(); }).observe(cv);
+      document.addEventListener('visibilitychange', function () { if (!document.hidden && built) loop(); });
+    } else if (opt.blink) {
+      // a still monogram can still blink its cursor, cheaply
+      setInterval(function () { if (!built || document.hidden) return; hideCur = !hideCur; draw(performance.now()); }, 650);
+    }
+    var rt = 0;
+    addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (built) { layout(); draw(performance.now()); } }, 120); });
+    var go = function () { if (!built) build(); };
+    if (document.fonts && document.fonts.load) document.fonts.load("40px VT323").then(go, go); else go();
+    setTimeout(go, 1500);
+  }
+
+  dotMatrix(document.getElementById('dots'), { animate: true, grid: 44 });
+
+  // ---------- the name types itself out; letters keep their space so nothing moves ----------
   (function () {
-    var pen = document.getElementById('pen'), penBody = pen && pen.firstElementChild, svgName = document.getElementById('sigSvg');
-    var main = document.getElementById('top'), inkSvg = document.getElementById('inkSvg'), inkPath = document.getElementById('inkPath');
-    if (!pen || !svgName) return;
-
-    // ---- a hand holding the pen: a soft spring (it builds speed and settles), a lean into the motion,
-    //      a small lift when it travels rather than writes, and a faint tremor so it is never machine-still ----
-    var P = null, V = [0, 0], lean = 0, lift = 0, born = performance.now();
-    function hand(tx, ty, dt, stiff, stick) {          // tx, ty: target on the page (not the screen), so scrolling carries the pen with the page
-      if (!P) { P = [tx, ty]; }
-      var w = stiff || 14, z = .82, h = Math.max(1, Math.min(dt, 32)) / 1000, gx = tx - P[0], gy = ty - P[1];
-      if (gx * gx + gy * gy < (stick || 14) * (stick || 14)) {
-        // close to the ink: the nib sits exactly on it, so it goes round every loop and curve the line makes
-        V[0] += (gx / h - V[0]) * .35; V[1] += (gy / h - V[1]) * .35; P[0] = tx; P[1] = ty;
-      } else {
-        // travelling between strokes: a soft spring, so it builds speed and settles like a hand
-        var steps = Math.max(1, Math.ceil(h / .008)), s = h / steps;
-        for (var i = 0; i < steps; i++) {
-          V[0] += (w * w * (tx - P[0]) - 2 * z * w * V[0]) * s; V[1] += (w * w * (ty - P[1]) - 2 * z * w * V[1]) * s;
-          P[0] += V[0] * s; P[1] += V[1] * s;
-        }
-      }
-      var speed = Math.sqrt(V[0] * V[0] + V[1] * V[1]), gap = Math.sqrt((tx - P[0]) * (tx - P[0]) + (ty - P[1]) * (ty - P[1]));
-      lean += (Math.max(-7, Math.min(7, V[0] / 60)) - lean) * Math.min(1, dt / 120);
-      lift += ((gap > 18 ? Math.min(1, (gap - 18) / 50) : 0) - lift) * Math.min(1, dt / 90);
-      var t = (performance.now() - born) / 1000, jx = Math.sin(t * 7.3) * .35 + Math.sin(t * 13.1) * .2, jy = Math.sin(t * 6.1 + 1) * .3 + Math.sin(t * 11.7) * .2;
-      pen.style.transform = 'translate(' + (P[0] + jx).toFixed(2) + 'px,' + (P[1] + jy - lift * 7).toFixed(2) + 'px) translate(-19%, -87%) rotate(' + (lean + Math.sin(t * 2.3) * .6).toFixed(2) + 'deg) scale(' + (1 + lift * .05).toFixed(3) + ')';
-      pen.style.setProperty('--lift', lift.toFixed(3));
-      if (!pen.classList.contains('on')) pen.classList.add('on');
-      return speed + gap;
+    var h = document.getElementById('typed'), cur = document.getElementById('cur');
+    if (!h || !cur || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+    var txt = h.textContent, chars = [];
+    h.textContent = '';
+    // each word is kept whole, so the moving cursor can never change where the line breaks
+    var word = null;
+    for (var i = 0; i < txt.length; i++) {
+      var c = document.createElement('span'); c.className = 'ch'; c.textContent = txt[i]; chars.push(c);
+      if (txt[i] === ' ') { h.appendChild(c); word = null; continue; }
+      if (!word) { word = document.createElement('span'); word.className = 'w'; h.appendChild(word); }
+      word.appendChild(c);
     }
-    function onPage(path, l) { var p = path.getPointAtLength(l), m = path.ownerSVGElement.getScreenCTM(); return [m.a * p.x + m.c * p.y + m.e + scrollX, m.b * p.x + m.d * p.y + m.f + scrollY]; }
-
-    // ---- 1. the name, written on open ----
-    var segs = [], lens = [], starts = [], total = 0;
-    Array.prototype.forEach.call(svgName.querySelectorAll('.sm'), function (p) {
-      var l = p.getTotalLength(); segs.push(p); lens.push(l); starts.push(total); total += l;
-      p.style.strokeDasharray = l + ' ' + (l + 1); p.style.strokeDashoffset = l; p.style.visibility = 'hidden';
-    });
-    var DUR = 4300, t0 = 0, last = 0, done = false;
-    function ease(t) { return .3 * t + .7 * (1 - Math.cos(Math.PI * t)) / 2; }   // settles in gently, never a slow wind-up
-    function nameFrame(now) {
-      if (!t0) t0 = now;
-      if (last && now - last > 50) t0 += now - last - 16;
-      var dt = Math.min(48, now - (last || now)); last = now;
-      var t = Math.min(1, Math.max(0, (now - t0) / DUR)), s = ease(t) * total, tip = null;
-      for (var k = 0; k < segs.length; k++) {
-        var d = Math.min(lens[k], Math.max(0, s - starts[k]));
-        segs[k].style.strokeDashoffset = (lens[k] - d).toFixed(1); segs[k].style.visibility = d > 0 ? 'visible' : 'hidden';
-        if (s >= starts[k]) tip = [segs[k], d];
-      }
-      if (tip) { var q = onPage(tip[0], tip[1]); hand(q[0], q[1], dt, 30); }
-      if (t < 1) requestAnimationFrame(nameFrame);
-      else { segs.forEach(function (p) { p.style.strokeDasharray = 'none'; }); svgName.classList.add('lit'); done = true; startLine(); }
-    }
-    requestAnimationFrame(nameFrame);
-
-    // ---- 2. the ink line: the pen rides it. Scroll down and it draws on; scroll up and the pen slides back along it (nothing is erased) ----
-    var tabX = [], tabY = [], tabL = [], len = 0, drawn = 0, at = 0, goalL = 0, running = false, prev = 0, ready = false;
-    function layoutLine() {
-      var Wd = main.clientWidth, H = main.scrollHeight, mob = Wd < 760, mr = main.getBoundingClientRect();
-      inkSvg.setAttribute('viewBox', '0 0 ' + Wd + ' ' + H); inkSvg.setAttribute('width', Wd); inkSvg.setAttribute('height', H);
-      var hero = main.querySelector('.hero').getBoundingClientRect(), x = Wd / 2, y = hero.bottom - mr.top - 26, cs = [];
-      function C(x1, y1, x2, y2, x3, y3) { cs.push([x, y, x1, y1, x2, y2, x3, y3]); x = x3; y = y3; }
-      Array.prototype.forEach.call(main.querySelectorAll('.sec'), function (s, i) {
-        var r = s.getBoundingClientRect(), top = r.top - mr.top, bot = r.bottom - mr.top, cr = s.querySelector('.col').getBoundingClientRect();
-        var left = mob ? 10 : Math.max(24, cr.left - mr.left - 40), right = mob ? Wd - 10 : Math.min(Wd - 24, cr.right - mr.left + 40), side = i % 2 ? right : left;
-        var y1 = top + (mob ? 34 : 60), sx = x, sy = y;
-        C(sx, sy + (y1 - sy) * .55, side, y1 - (y1 - sy) * .45, side, y1);
-        if (!mob) { var d1 = i % 2 ? -26 : 26, d2 = i % 2 ? -14 : 14; C(side + d1, y1, side + d1, y1 - 30, side, y1 - 30); C(side - d1, y1 - 30, side + d2, y1 + 10, side, y1 + 22); }
-        var yb = bot - (mob ? 24 : 50), wob = mob ? 4 : 10, ys = y;
-        C(side, ys + (yb - ys) * .33, side + wob, ys + (yb - ys) * .66, side, yb);
-      });
-      C(x, y + 40, Wd / 2, y + 20, Wd / 2, y + 70);
-      var d = 'M' + cs[0][0].toFixed(1) + ' ' + cs[0][1].toFixed(1), L = 0;
-      tabX = [cs[0][0]]; tabY = [cs[0][1]]; tabL = [0];
-      cs.forEach(function (q) {
-        d += ' C' + q.slice(2).map(function (v) { return v.toFixed(1); }).join(' ');
-        var lx = q[0], ly = q[1];
-        for (var k = 1; k <= 24; k++) {
-          var u = k / 24, v = 1 - u, X = v*v*v*q[0] + 3*v*v*u*q[2] + 3*v*u*u*q[4] + u*u*u*q[6], Y = v*v*v*q[1] + 3*v*v*u*q[3] + 3*v*u*u*q[5] + u*u*u*q[7];
-          L += Math.sqrt((X - lx) * (X - lx) + (Y - ly) * (Y - ly)); lx = X; ly = Y; tabX.push(X); tabY.push(Y); tabL.push(L);
-        }
-      });
-      len = L; inkPath.setAttribute('d', d);
-      inkPath.style.strokeDasharray = (len * 1.02) + ' ' + (len * 1.02); inkPath.style.strokeDashoffset = (len * 1.02 - drawn).toFixed(1);
-    }
-    function lineAt(l) {
-      var lo = 0, hi = tabL.length - 1;
-      while (hi - lo > 1) { var m = (lo + hi) >> 1; if (tabL[m] < l) lo = m; else hi = m; }
-      var f = tabL[hi] > tabL[lo] ? (l - tabL[lo]) / (tabL[hi] - tabL[lo]) : 0; f = f < 0 ? 0 : f > 1 ? 1 : f;
-      var mt = main.getBoundingClientRect().top + scrollY;
-      return [tabX[lo] + (tabX[hi] - tabX[lo]) * f + main.getBoundingClientRect().left + scrollX, tabY[lo] + (tabY[hi] - tabY[lo]) * f + mt];
-    }
-    function aim() {     // the pen sits where the line crosses a little below the middle of the screen
-      var yw = scrollY + innerHeight * .66, mt = main.getBoundingClientRect().top + scrollY, best = 0;
-      if (scrollY + innerHeight >= document.documentElement.scrollHeight - 4) best = len;
-      else for (var i = 0; i < tabL.length; i++) if (tabY[i] + mt <= yw) best = tabL[i];
-      goalL = best;
-    }
-    function frame(now) {
-      var dt = Math.min(50, now - (prev || now)); prev = now;
-      // glide along the line toward the goal: quick enough to stay with you, eased so it never jerks
-      var diff = goalL - at, step = diff * (1 - Math.exp(-dt / 260));
-      var maxStep = (700 + Math.abs(diff) * 1.2) * dt / 1000;   // along the line: the nib follows every curve of it if (Math.abs(step) > maxStep) step = maxStep * (step > 0 ? 1 : -1);
-      at += step;
-      if (at > drawn) { drawn = at; inkPath.style.strokeDashoffset = (len * 1.02 - drawn).toFixed(1); }
-      var q = lineAt(Math.max(.1, at)), moving = hand(q[0], q[1], dt, 13, 90);
-      if (Math.abs(goalL - at) > .3 || moving > .6) requestAnimationFrame(frame); else { running = false; prev = 0; }
-    }
-    function kick() { if (!ready) return; aim(); if (!running) { running = true; prev = 0; requestAnimationFrame(frame); } }
-    function startLine() {
-      layoutLine(); ready = true; kick();      // the pen glides from the end of the name down to the start of the line
-      addEventListener('scroll', kick, { passive: true });
-      var lastW = innerWidth;
-      addEventListener('resize', function () { if (innerWidth !== lastW) { lastW = innerWidth; layoutLine(); kick(); } });
-      if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { layoutLine(); kick(); });
-      addEventListener('load', function () { layoutLine(); kick(); });
-    }
+    h.parentNode.classList.add('typing');
+    chars[0].parentNode.insertBefore(cur, chars[0]);
+    var k = 0;
+    (function next() {
+      chars[k].classList.add('on'); k++;
+      if (chars[k]) chars[k].parentNode.insertBefore(cur, chars[k]); else chars[k - 1].parentNode.appendChild(cur);
+      if (k < chars.length) setTimeout(next, txt[k - 1] === ' ' ? 200 : 70 + Math.random() * 70);
+      else h.parentNode.classList.add('typed-done');
+    })();
   })();
 
-  // ---------- the tablet: pick a task, run fixFriction on it ----------
+  // ---------- links from /links: open a project window or the contact form ----------
+  (function () {
+    function go() {
+      var m = /^#(p-([a-z]+)|say-hi)$/.exec(location.hash); if (!m) return;
+      if (m[1] === 'say-hi') { var b = document.querySelector('[data-open]'); if (b) b.click(); return; }
+      var t = document.querySelector('.work .tile[data-proj="' + m[2] + '"]');
+      if (t) { t.scrollIntoView({ block: 'center', behavior: 'instant' }); t.click(); }
+    }
+    setTimeout(go, 60);
+    addEventListener('hashchange', go);
+  })();
+
+  // ---------- the terminal: pick a task, run fixFriction on it ----------
   (function () {
     var run = document.getElementById('runBtn'), term = document.getElementById('term'), pre = document.getElementById('codePre');
     if (!run) return;
