@@ -493,9 +493,9 @@ body { font-size: 16.5px; }
 .name .w { white-space: nowrap; }
 .typing .ch { visibility: hidden; }
 .typing .ch.on { visibility: visible; }
-.cur { position: relative; display: inline-block; width: 0; height: .7em; vertical-align: -.02em; }
-.cur::after { content: ''; position: absolute; left: .06em; top: .06em; width: .36em; height: 100%; background: var(--ink); box-shadow: 0 0 14px rgba(255,176,0,.7); animation: blink 1.05s steps(1) infinite; }
-.typing:not(.typed-done) .cur::after { animation: none; }
+.tcur { position: relative; display: inline-block; width: 0; height: .7em; vertical-align: -.02em; }
+.tcur::after { content: ''; position: absolute; left: .06em; top: .06em; width: .36em; height: 100%; background: var(--ink); box-shadow: 0 0 14px rgba(255,176,0,.7); animation: blink 1.05s steps(1) infinite; }
+.typing:not(.typed-done) .tcur::after { animation: none; }
 .tag { font: 500 clamp(.72rem, 1.3vw, .86rem)/1.5 var(--mono); letter-spacing: .2em; margin: 6px 0 0; color: var(--text); }
 .tag b { color: var(--ink); font-weight: 500; }
 .sub { margin-top: 10px; max-width: 34ch; }
@@ -581,7 +581,7 @@ body { font-size: 16.5px; }
   <section class="hero">
     <div class="hero-txt">
       <p class="hi"><span class="pr">&gt;</span> hello, world. I'm</p>
-      <h1 class="name"><span class="sr">Dimario Wray</span><span class="typed" id="typed" aria-hidden="true">Dimario Wray</span><i class="cur" id="cur" aria-hidden="true"></i></h1>
+      <h1 class="name"><span class="sr">Dimario Wray</span><span class="typed" id="typed" aria-hidden="true">Dimario Wray</span><i class="tcur" id="cur" aria-hidden="true"></i></h1>
       <p class="tag">Business Administration <b>/</b> Software</p>
       <p class="sub">Finding and fixing friction in school and office admin.</p>
       <div class="cta"><a class="btn" href="#work">See my work</a><a class="btn btn-ghost" href="#journal">Read the journal</a></div>
