@@ -550,6 +550,11 @@ body { font-size: 16.5px; }
 /* four projects: the lead one wide, then three across */
 @media (min-width: 1000px) { .work { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
+/* project groups */
+.group { margin: 30px 0 14px; font: 500 .82rem/1 var(--mono); letter-spacing: .04em; color: var(--soft); display: flex; align-items: center; gap: 12px; }
+.group span { color: var(--ink); }
+.group::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+
 /* ================= soft paper theme: cream page, ink blue, a dark navy terminal ================= */
 :root { color-scheme: light; --line: rgba(34,45,70,.13); --glass-b: rgba(34,45,70,.16); }
 .bg { background: radial-gradient(1200px 700px at 75% -15%, rgba(47,95,167,.09), transparent 60%), radial-gradient(900px 600px at 0% 110%, rgba(47,95,167,.05), transparent 60%), #f4efe6; }
@@ -627,7 +632,7 @@ body { font-size: 16.5px; }
 
 <header class="nav">
   <a class="brand" href="#top" aria-label="Dimario Wray, back to top">Dimario Wray<i class="blink" aria-hidden="true"></i></a>
-  <nav aria-label="Sections"><a href="#work">work</a><a href="#contact">contact</a><a href="/links">links</a></nav>
+  <nav aria-label="Sections"><a href="#work">projects</a><a href="#contact">contact</a><a href="/links">links</a></nav>
   <div class="nav-r"><a class="icon-btn" href="https://github.com/wraya2152-del" target="_blank" rel="noopener" aria-label="GitHub"><svg><use href="#ghIcon"/></svg></a><button class="pill" type="button" data-open>Say hi</button></div>
 </header>
 
@@ -645,9 +650,10 @@ body { font-size: 16.5px; }
   </section>
 
   <section class="sec" id="work"><div class="col wide">
-    <p class="label reveal"><b>01</b> <span>~/</span>work</p>
-    <h2 class="hand">Things I've built so far.</h2>
-    <p class="soft reveal">Tools built for real admin work, from live products to works in progress. Open any of them for a demo and the full breakdown: how it's built, how it's secured, and what's next.</p>
+    <p class="label reveal"><b>01</b> <span>~/</span>projects</p>
+    <h2 class="hand">Things I've built.</h2>
+    <p class="soft reveal">Open any of them for a live demo and how it was built.</p>
+    <h3 class="group reveal"><span>//</span> School &amp; office admin</h3>
     <div class="work"><article class="tile glass reveal big" data-proj="transcripta"><div class="row"><span class="num">01</span><span class="badge live"><i></i>Live · one school</span></div><h3>Transcripta</h3><p>A web app that turns students' grades into finished high school transcripts in each school's own Word format, with yearly GPAs and CSEC/CAPE pass codes worked out automatically.</p><div class="stack"><span>JavaScript</span><span>Supabase</span><span>Word .docx</span><span>Vercel</span></div><button class="open" type="button">Try the demo <b>→</b></button></article><article class="tile glass reveal" data-proj="inventoria"><div class="row"><span class="num">02</span><span class="badge live"><i></i>Deployed</span></div><h3>Inventoria</h3><p>Replaces spreadsheet inventory tracking for admin offices: one master list, a filtered view for each office, and line numbers that update themselves.</p><div class="stack"><span>React</span><span>Vite</span><span>Tailwind CSS</span><span>Vercel</span></div><button class="open" type="button">Try the demo <b>→</b></button></article><article class="tile glass reveal" data-proj="setwork"><div class="row"><span class="num">03</span><span class="badge">V1 built · paused</span></div><h3>Setwork</h3><p>Exam and test paper formatting for teachers: type the questions in and get a properly laid-out paper out, in PDF or Word.</p><div class="stack"><span>React</span><span>Vite</span><span>Tailwind CSS</span></div><button class="open" type="button">Try the demo <b>→</b></button></article><article class="tile glass reveal" data-proj="letterforge"><div class="row"><span class="num">04</span><span class="badge">In progress</span></div><h3>LetterForge</h3><p>Reusable official letters: upload a Word letter once, tag the parts that change, then fill in new details and export with the formatting untouched.</p><div class="stack"><span>React</span><span>Vite</span><span>Tailwind CSS</span></div><button class="open" type="button">Try the demo <b>→</b></button></article></div>
   </div></section>
 
