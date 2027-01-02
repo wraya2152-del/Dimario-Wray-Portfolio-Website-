@@ -9,17 +9,17 @@
 <meta property="og:url" content="https://dimariowray.com/">
 <meta property="og:site_name" content="Dimario Wray">
 <meta property="og:title" content="Dimario Wray | Portfolio">
-<meta property="og:description" content="Portfolio and build journal: software projects and my move from business administration to software engineering.">
-<meta property="og:image" content="https://dimariowray.com/og-image.png?v=13">
+<meta property="og:description" content="Dimario Wray: business administration and software. Small tools for school and office admin, each with a live demo.">
+<meta property="og:image" content="https://dimariowray.com/og-image.png?v=14">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Dimario Wray portfolio">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Dimario Wray | Portfolio">
-<meta name="twitter:description" content="Portfolio and build journal: software projects and my move from business administration to software engineering.">
-<meta name="twitter:image" content="https://dimariowray.com/og-image.png?v=13">
-<meta name="description" content="Dimario Wray's portfolio and build journal: software projects documented in detail, and the journey from admin work to software engineering.">
+<meta name="twitter:description" content="Dimario Wray: business administration and software. Small tools for school and office admin, each with a live demo.">
+<meta name="twitter:image" content="https://dimariowray.com/og-image.png?v=14">
+<meta name="description" content="Dimario Wray: business administration and software. Small tools for school and office admin, each with a live demo.">
 <meta name="theme-color" content="#f4efe6">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Ctext%20y='.9em'%20font-size='90'%3E%F0%9F%91%A8%F0%9F%8F%BD%E2%80%8D%F0%9F%92%BB%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -627,7 +627,7 @@ body { font-size: 16.5px; }
 
 <header class="nav">
   <a class="brand" href="#top" aria-label="Dimario Wray, back to top">Dimario Wray<i class="blink" aria-hidden="true"></i></a>
-  <nav aria-label="Sections"><a href="#about">about</a><a href="#work">work</a><a href="#journal">journal</a><a href="#contact">contact</a><a href="/links">links</a></nav>
+  <nav aria-label="Sections"><a href="#work">work</a><a href="#contact">contact</a><a href="/links">links</a></nav>
   <div class="nav-r"><a class="icon-btn" href="https://github.com/wraya2152-del" target="_blank" rel="noopener" aria-label="GitHub"><svg><use href="#ghIcon"/></svg></a><button class="pill" type="button" data-open>Say hi</button></div>
 </header>
 
@@ -638,51 +638,22 @@ body { font-size: 16.5px; }
       <p class="hi"><span class="pr">&gt;</span> hello, world. I'm</p>
       <h1 class="name"><span class="sr">Dimario Wray</span><span class="typed" id="typed" aria-hidden="true">Dimario Wray</span><i class="tcur" id="cur" aria-hidden="true"></i></h1>
       <p class="tag">Business Administration <b>/</b> Software</p>
-      <p class="sub">Finding and fixing friction in school and office admin.</p>
-      <div class="cta"><a class="btn" href="#work">See my work</a><a class="btn btn-ghost" href="#journal">Read the journal</a></div>
+      <p class="sub">Learning by building, one tool at a time. I make small tools for school and office admin.</p>
+      <div class="cta"><a class="btn" href="#work">See my work</a><button class="btn btn-ghost" type="button" data-open>Say hi</button></div>
     </div>
     <div class="hero-art win"><p class="win-cap"><span>$</span> try it: pick a task, then press Run</p><div class="screen"><div class="bar"><i></i><i></i><i></i><span>transcripta.js</span><button class="run" type="button" id="runBtn" aria-label="Run the code">&#9654; Run</button></div><pre class="code" id="codePre"><span class="l"><span class="k">const</span> <span class="f">fixFriction</span> = (task) =&gt; {</span><span class="l">  <span class="k">if</span> (task.isManual) {</span><span class="l">    <span class="k">return</span> <span class="f">automate</span>(task);</span><span class="l">  }</span><span class="l">  <span class="c">// school + office admin</span></span><span class="l">  <span class="k">return</span> {</span><span class="l">    status: <span class="s">"done"</span>,</span><span class="l">    saved: <span class="b">true</span>,</span><span class="l">  };</span><span class="l">};</span><span class="l"><i class="caret"></i></span></pre><div class="tasks" role="group" aria-label="Pick a task"><button type="button" data-task="transcripts" data-proj="transcripta" data-name="Transcripta" aria-pressed="true">transcripts</button><button type="button" data-task="inventory" data-proj="inventoria" data-name="Inventoria" aria-pressed="false">inventory</button><button type="button" data-task="letters" data-proj="letterforge" data-name="LetterForge" aria-pressed="false">letters</button><button type="button" data-task="exam papers" data-proj="setwork" data-name="Setwork" aria-pressed="false">exam papers</button></div><div class="term" id="term" aria-live="polite"><span class="dim">pick a task, then press Run</span></div></div></div>
-    <a class="down" href="#about" aria-label="Scroll to about"><svg><use href="#chev"/></svg></a>
+    <a class="down" href="#work" aria-label="Scroll to my work"><svg><use href="#chev"/></svg></a>
   </section>
 
-  <section class="sec" id="about"><div class="col">
-    <p class="label reveal"><b>01</b> <span>~/</span>about</p>
-    <h2 class="hand">Hi, I'm Mario.</h2>
-    <p class="lead reveal">I build software that takes the manual work out of school and office administration.</p>
-    <p class="soft reveal">I spent a year as an administrative assistant at York Castle High School through the HEART/NSTA Trust: reception, receipt and voucher reconciliation, inventory, data entry and official correspondence. That work showed me exactly where admin time goes, so I started building tools to win it back.</p>
-    <p class="soft reveal">Today I'm the founder of Transcripta, a web app that turns students' grades into finished high school transcripts in each school's own Word format. It's live and in use at one school. Alongside it, I'm studying for a BSc in Information Technology at the University of the Commonwealth Caribbean, building toward software engineering and cloud security.</p>
-    <dl class="facts">
-      <div class="glass reveal"><dt class="label">Based in</dt><dd>St. Ann, Jamaica</dd></div>
-      <div class="glass reveal"><dt class="label">Building</dt><dd>Transcripta</dd></div>
-      <div class="glass reveal"><dt class="label">Studying</dt><dd>BSc Information Technology, University of the Commonwealth Caribbean</dd></div>
-    </dl>
-    <div class="kits">
-      <div class="glass reveal"><span class="label">Admin experience</span><div class="stack"><span>Office administration</span><span>Correspondence</span><span>Reconciliation</span><span>Records & transcripts</span><span>Document templates</span><span>Data entry</span></div></div>
-      <div class="glass reveal"><span class="label">What I'm learning</span><div class="stack"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Python</span><span>React</span><span>Supabase</span><span>Vercel</span><span>GitHub</span></div></div>
-    </div>
-  </div></section>
-
-  <section class="sec" id="how"><div class="col wide">
-    <p class="label reveal"><b>02</b> <span>~/</span>how-i-work</p>
-    <h2 class="hand">Notice, plan, build, launch.</h2>
-    <ol class="steps"><li class="glass reveal"><svg viewBox="0 0 48 48"><circle cx="21" cy="21" r="12"/><path d="M30 30l11 11"/><path d="M15 20c2-4 7-5 10-2"/></svg><h3><b>01</b>Notice</h3><p>Find the task that eats the most time when it's done by hand.</p></li><li class="glass reveal"><svg viewBox="0 0 48 48"><path d="M8 40l4-12L32 8l8 8-20 20z"/><path d="M28 12l8 8"/><path d="M8 40l10-3"/></svg><h3><b>02</b>Plan</h3><p>Decide exactly what the tool must do, and keep the scope tight.</p></li><li class="glass reveal"><svg viewBox="0 0 48 48"><path d="M16 14L6 24l10 10"/><path d="M32 14l10 10-10 10"/><path d="M27 9l-6 30"/></svg><h3><b>03</b>Build</h3><p>Build it step by step, leading every product and design decision.</p></li><li class="glass reveal"><svg viewBox="0 0 48 48"><path d="M24 4c8 6 10 16 6 26H18C14 20 16 10 24 4z"/><circle cx="24" cy="18" r="3"/><path d="M18 30l-6 6 7-1M30 30l6 6-7-1"/><path d="M22 38l2 6 2-6"/></svg><h3><b>04</b>Launch</h3><p>Ship it to real users, gather feedback, and keep improving it.</p></li></ol>
-  </div></section>
-
   <section class="sec" id="work"><div class="col wide">
-    <p class="label reveal"><b>03</b> <span>~/</span>work</p>
+    <p class="label reveal"><b>01</b> <span>~/</span>work</p>
     <h2 class="hand">Things I've built so far.</h2>
     <p class="soft reveal">Tools built for real admin work, from live products to works in progress. Open any of them for a demo and the full breakdown: how it's built, how it's secured, and what's next.</p>
     <div class="work"><article class="tile glass reveal big" data-proj="transcripta"><div class="row"><span class="num">01</span><span class="badge live"><i></i>Live · one school</span></div><h3>Transcripta</h3><p>A web app that turns students' grades into finished high school transcripts in each school's own Word format, with yearly GPAs and CSEC/CAPE pass codes worked out automatically.</p><div class="stack"><span>JavaScript</span><span>Supabase</span><span>Word .docx</span><span>Vercel</span></div><button class="open" type="button">Try the demo <b>→</b></button></article><article class="tile glass reveal" data-proj="inventoria"><div class="row"><span class="num">02</span><span class="badge live"><i></i>Deployed</span></div><h3>Inventoria</h3><p>Replaces spreadsheet inventory tracking for admin offices: one master list, a filtered view for each office, and line numbers that update themselves.</p><div class="stack"><span>React</span><span>Vite</span><span>Tailwind CSS</span><span>Vercel</span></div><button class="open" type="button">Try the demo <b>→</b></button></article><article class="tile glass reveal" data-proj="setwork"><div class="row"><span class="num">03</span><span class="badge">V1 built · paused</span></div><h3>Setwork</h3><p>Exam and test paper formatting for teachers: type the questions in and get a properly laid-out paper out, in PDF or Word.</p><div class="stack"><span>React</span><span>Vite</span><span>Tailwind CSS</span></div><button class="open" type="button">Try the demo <b>→</b></button></article><article class="tile glass reveal" data-proj="letterforge"><div class="row"><span class="num">04</span><span class="badge">In progress</span></div><h3>LetterForge</h3><p>Reusable official letters: upload a Word letter once, tag the parts that change, then fill in new details and export with the formatting untouched.</p><div class="stack"><span>React</span><span>Vite</span><span>Tailwind CSS</span></div><button class="open" type="button">Try the demo <b>→</b></button></article></div>
   </div></section>
 
-  <section class="sec" id="journal"><div class="col">
-    <p class="label reveal"><b>04</b> <span>~/</span>journal</p>
-    <h2 class="hand">The journey so far.</h2>
-    <ul class="log"><li class="reveal"><span class="when">Next</span><div><h3>Grow Transcripta, keep shipping</h3><p>Take Transcripta to more schools, keep building new tools, and work toward software engineering and cloud security.</p></div></li><li class="reveal"><span class="when">Dec 2026</span><div><h3>Launched this portfolio</h3><p>Every project in one place, with live demos and a record of how each one was built.</p></div></li><li class="reveal"><span class="when">Dec 2026</span><div><h3>Completed the HEART/NSTA traineeship</h3><p>Finished a year as an administrative assistant at York Castle High School and sat the NVQ-J Business Administration Level 2 exams; certificate pending.</p></div></li><li class="reveal"><span class="when">2026</span><div><h3>Transcripta went live</h3><p>Launched at transcriptaforschools.com and put into use at one school, with a second school's template tested end to end.</p></div></li><li class="reveal"><span class="when">2026</span><div><h3>Inventoria deployed</h3><p>Inventoria went live on Vercel.</p></div></li><li class="reveal"><span class="when">Sept 2026</span><div><h3>Started a BSc in Information Technology</h3><p>University of the Commonwealth Caribbean, studied asynchronously.</p></div></li><li class="reveal"><span class="when">2026</span><div><h3>Setwork version 1</h3><p>The first tool I built: an exam-paper formatter for teachers, with a CSEC-style template and PDF and Word export.</p></div></li><li class="reveal"><span class="when">Dec 2025</span><div><h3>Joined York Castle High School as an administrative assistant</h3><p>Reception, reconciliation, inventory, records and correspondence: the work behind every tool I build.</p></div></li></ul>
-  </div></section>
-
   <section class="sec end" id="contact"><div class="col">
-    <p class="label reveal"><b>05</b> <span>~/</span>contact</p>
+    <p class="label reveal"><b>02</b> <span>~/</span>contact</p>
     <h2 class="hand">Say hi.</h2>
     <p class="soft reveal">Have a question, an opportunity or a project in mind? Send a message and I'll get back to you.</p>
     <div class="cta reveal"><button class="btn" type="button" data-open>Send a message</button><a class="btn btn-ghost" href="https://github.com/wraya2152-del" target="_blank" rel="noopener">GitHub ↗</a></div>
@@ -823,13 +794,13 @@ body { font-size: 16.5px; }
     },
     site: {
       num: '05', badge: "You're on it", live: true, title: 'dimariowray.com',
-      sum: 'This site: an old-terminal look, a live code window and the journal, hand-written from scratch and locked down tight.',
+      sum: 'This site: an old-terminal look and a live code window, hand-written from scratch and locked down tight.',
       overview: ['A place to show the work and keep a record of how each project gets made.', 'It is one hand-written page with no framework. The name types itself out, the code window on the opening screen runs a little program that opens each project, and a link page sits at /links for Instagram, all kept light so it stays smooth on phones.'],
-      features: ['Opening screen that scales to fit any window, from phones to big monitors', 'A link-in-bio page at /links for Instagram', 'Every project with a live demo and a full breakdown', 'A dated journal of milestones', 'A one-question-at-a-time contact form', 'Finger-sized buttons and a layout that reads well on phones'],
+      features: ['Opening screen that scales to fit any window, from phones to big monitors', 'A link-in-bio page at /links for Instagram', 'Every project with a live demo and a full breakdown', 'A one-question-at-a-time contact form', 'Finger-sized buttons and a layout that reads well on phones'],
       build: [['Framework', 'None: plain HTML, CSS and JavaScript in a single page'], ['Build step', 'A small Python script that writes the page and its security settings'], ['Animation', 'A typed-out name and a small scripted terminal; no animation runs while you scroll'], ['Hosting', 'Vercel, with the domain on Cloudflare'], ['Contact', 'Formspree, delivering to email']],
       security: ["<b>Only this page's own code can run.</b> A strict Content Security Policy allows the exact script and styles of each build, matched by fingerprint (hash).", "<b>Can't be framed or sniffed.</b> Headers block other sites from embedding it and stop browsers guessing file types.", '<b>Private by default.</b> No cookies and no tracking; the referrer is trimmed and device features like camera and location are switched off.', '<b>Isolated</b> from other sites with cross-origin protections.', '<b>Protected domain.</b> DNSSEC is on, and email is guarded with SPF and DMARC so no one can easily send mail pretending to be the site.', '<b>Spam-guarded form</b> with a hidden trap field, plus a published security contact (security.txt).'],
-      status: 'Live, and growing with every project and journal entry.',
-      next: ['More projects and journal entries as they ship', 'Screenshots and recordings from the real tools'],
+      status: 'Live, and growing with every project.',
+      next: ['More projects as they ship', 'Screenshots and recordings from the real tools'],
       learned: 'Smooth beats flashy. Cutting the heaviest effects made the site feel better, not worse.',
       link: ['See the code on GitHub ↗', 'https://github.com/wraya2152-del/Dimario-Wray-Portfolio-Website-'], demo: 'site'
     }
